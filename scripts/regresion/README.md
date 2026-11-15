@@ -22,12 +22,15 @@ node regresion.mjs                    # solo la regresión en escritorio (1440 p
 node regresion.mjs --movil            # en celular (390 px): sin desborde horizontal y con menú hamburguesa
 node regresion.mjs --solo=metas       # solo un archivo de casos/ (por nombre)
 node regresion.mjs --capturas         # además guarda una captura por caso en capturas/
+node regresion.mjs --progreso         # muestra el nombre de cada caso mientras corre
 node comparar.mjs metas               # compara el DOM con el prototipo (usa pares/metas.mjs)
 node menu-movil.mjs                   # abre y cierra el menú hamburguesa en varias rutas
 node captura.mjs nombre nuevo /metas  # captura de una ruta (o "viejo" y una página del prototipo)
 ```
 
 **Desde Git Bash:** los argumentos que empiezan con "/" (como `/metas`) se convierten en rutas de Windows. Antepón `MSYS_NO_PATHCONV=1`, por ejemplo `MSYS_NO_PATHCONV=1 node captura.mjs editar nuevo /metas/1/editar`.
+
+Cada caso tiene un límite de 60 segundos: si una página se traba, ese caso se marca como falla y la corrida sigue.
 
 Cada corrida termina con `RESULTADO n/m comprobaciones pasan`. Si algo falla, se imprime `FALLA [archivo] caso -> comprobación: detalle`.
 

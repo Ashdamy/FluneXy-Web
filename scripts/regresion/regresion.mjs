@@ -36,11 +36,30 @@ await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: AYUDAS })
 await cdp.send('Emulation.setDeviceMetricsOverride', movil ? { width: 390, height: 844, deviceScaleFactor: 2, mobile: true } : { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
 if (capturas) fs.mkdirSync(path.join(aqui, 'capturas'), { recursive: true })
 
+// Un caso que se traba (pagina que no responde) no debe colgar toda la corrida:
+// cada caso tiene un limite y, si se pasa, se marca como falla y se sigue.
+const LIMITE_CASO = 60000
+const conLimite = (promesa) =>
+  Promise.race([promesa, new Promise((_, rechazar) => setTimeout(() => rechazar(new Error(`el caso pasó de ${LIMITE_CASO / 1000} s`)), LIMITE_CASO))])
+const progreso = args.includes('--progreso')
+
 const resultados = []
 for (const caso of casos) {
   errores = []
   const filas = []
+  if (progreso) console.error(`→ [${caso.archivo}] ${caso.nombre}`)
   try {
+    await conLimite(probarCaso(caso, filas))
+  } catch (e) {
+    filas.push(['carga de la página', false, e.message])
+  }
+  const reales = errores.filter((e) => !/Download the React DevTools|React Router Future Flag/i.test(e))
+  filas.push(['sin errores de consola', reales.length === 0, reales.slice(0, 2).join(' | ').slice(0, 300)])
+  resultados.push({ caso, filas })
+}
+
+async function probarCaso(caso, filas) {
+  {
     await cdp.ir(vite.url + caso.ruta)
     await cdp.evaluar(`__t.espera(() => document.getElementById('root')?.children.length > 0 && document.title !== 'FluneXy', 5000)`)
     const info = await cdp.evaluar(`({ titulo: document.title, body: document.body.className, h1: __t.txt('h1'), ruta: location.pathname + location.search })`)
@@ -57,12 +76,7 @@ for (const caso of casos) {
       filas.push(...r)
     }
     if (capturas) await cdp.captura(path.join(aqui, 'capturas', `${movil ? 'movil-' : ''}${caso.archivo.replace('.mjs', '')}-${caso.nombre.replace(/[^\w]+/g, '_')}.png`))
-  } catch (e) {
-    filas.push(['carga de la página', false, e.message])
   }
-  const reales = errores.filter((e) => !/Download the React DevTools|React Router Future Flag/i.test(e))
-  filas.push(['sin errores de consola', reales.length === 0, reales.slice(0, 2).join(' | ').slice(0, 300)])
-  resultados.push({ caso, filas })
 }
 
 await chrome.cerrar()
