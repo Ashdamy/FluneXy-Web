@@ -235,3 +235,10 @@ Las 4 páginas marcan "Mi perfil" en la barra lateral, como decidió Santiago: `
 **Por qué:** RN05.3.2 y RN06.2.7 permiten cambiar el tipo, y HU05.3 existe para corregir errores. Al cambiar el tipo se muestran solo las categorías del tipo nuevo; si la elegida no es de ese tipo, queda marcada la primera, como en Nuevo Movimiento. El saldo se valida con `errorSaldo(nuevo, anterior)`, que deshace el efecto anterior y aplica el nuevo: pasar un ingreso a gasto mueve el saldo el doble del monto, y si deja el fondo en negativo no se guarda (RN05.3.4, RN05.3.5, RN05.0.1). En plantillas solo afecta las ejecuciones futuras (RN06.2.4).
 
 **Concepto de React:** *valor derivado del estado.* `categoriaElegida` no es otro `useState`: se calcula en cada render a partir de `tipo` y `categoria`. Si el tipo cambia y la categoría ya no aplica, el valor mostrado se corrige solo, sin tener que "acordarse" de actualizar dos estados a la vez.
+
+## Autenticación: registro sin código de verificación (conflicto 03)
+**Archivo:** `paginas/autenticacion/Registro.jsx`.
+
+**Por qué:** Santiago decidió que el código de verificación es solo para recuperar la contraseña. "Crear cuenta gratis" ahora lleva a Iniciar sesión (HU02.1, RN02.1.4). Si el correo ya está registrado, el formulario no sigue y avisa "Ya existe una cuenta con este correo" (RN02.1.1, RN02.1.5). Sin backend, se compara con el usuario de prueba de `datos/usuario.js`; la revisión real contra la BD la hará la API. El texto de ayuda del correo sigue siendo el del prototipo hasta que se defina uno nuevo.
+
+**Concepto de React:** *limpiar un error propio al escribir.* `setCustomValidity('mensaje')` deja el campo inválido hasta que se le pase `''`. Por eso el campo de correo tiene `onInput={(evento) => evento.target.setCustomValidity('')}`: cuando el usuario corrige el correo, el aviso viejo desaparece y se vuelve a revisar al enviar.

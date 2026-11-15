@@ -20,7 +20,7 @@ Sigue el prototipo: Crear cuenta lleva a la pantalla de verificación, y de ahí
 **Recomendación (no es una decisión):** opción 1, porque es lo que está documentado y no depende de enviar correos.
 
 ## Estado
-Decidido por Santiago el 2026-11-13: opción 1. Falta aplicarlo en la aplicación.
+Decidido por Santiago el 2026-11-13: opción 1. **Aplicado el 2026-11-15** (puntos 1, 2 y 5); quedan el texto de ayuda del correo (punto 3) y el mensaje de confirmación (punto 4), que dependen de diseño.
 
 ## Solución decidida
 - **El código de verificación es solo para recuperar la contraseña** (HU01.3: Recuperar contraseña → código → Nueva contraseña).

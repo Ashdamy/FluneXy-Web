@@ -9,7 +9,7 @@ Total: 67 pendientes (30 conflictos, 1 error, 36 de diseño). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
-| Autenticación | [03](conflictos/03-registro-verificacion-codigo.md): registro con verificación de código (HU02.1, RN02.1.4). Decidido por Santiago: sin código al registrarse, solo se valida que el correo no exista; falta aplicarlo | conflicto | no |
+| Autenticación | [03](conflictos/03-registro-verificacion-codigo.md): registro sin código de verificación (HU02.1, RN02.1.4). **Aplicado el 2026-11-15:** Crear cuenta lleva a Iniciar sesión y un correo ya registrado no pasa (RN02.1.5). Falta definir el texto de ayuda del correo ("Usaremos este correo para verificar tu cuenta.") y el mensaje de confirmación del registro | conflicto | no |
 | Autenticación | [06](conflictos/06-texto-requisitos-contrasena.md): texto de requisitos de la contraseña (RN01.3.5, RN02.1.2) | conflicto | no |
 | Fondos, Movimientos | [04](conflictos/04-movimientos-automaticos-fondo.md): movimientos de saldo inicial y ajuste frente a `ck_monto_movimiento`. Además, hoy esos movimientos se suman como ingresos y gastos en Flujo de Caja, Inicio y el reporte de Flujo | conflicto | no |
 | Fondos, Pagos | [05](conflictos/05-saldo-fondo-calculado.md): saldo del fondo calculado o almacenado (RN04.2.1). Decidido por Santiago: saldo guardado (opción 1), con transacción en el backend, consulta de control y datos de ejemplo corregidos; falta aplicarlo | conflicto | no |

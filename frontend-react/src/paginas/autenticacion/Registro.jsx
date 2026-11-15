@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { obtenerUsuario } from '../../datos/usuario.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { AYUDA_CONTRASENA, PATRON_CONTRASENA } from '../../utilidades/validacion.js'
 
@@ -15,8 +16,15 @@ export default function Registro() {
     confirmar.setCustomValidity(
       confirmar.value === formulario.elements.contrasena.value ? '' : 'Las contraseñas no coinciden',
     )
+    // RN02.1.1 y RN02.1.5: el correo no puede estar registrado. Sin backend se
+    // compara con el usuario de prueba; la revision real la hara la API contra la BD.
+    const correo = formulario.elements.correo
+    const repetido = correo.value.trim().toLowerCase() === obtenerUsuario().correo.toLowerCase()
+    correo.setCustomValidity(repetido ? 'Ya existe una cuenta con este correo' : '')
     if (!formulario.reportValidity()) return
-    navigate('/autenticacion/verificacion-contrasena')
+    // Conflicto 03: el registro no envia codigo de verificacion (solo la
+    // recuperacion de contrasena lo usa); termina en Iniciar sesion (HU02.1, RN02.1.4).
+    navigate('/autenticacion/iniciar-sesion')
   }
 
   return (
@@ -42,7 +50,15 @@ export default function Registro() {
           </div>
           <div className="grupo-formulario">
             <label htmlFor="correo">Correo electrónico</label>
-            <input type="email" id="correo" name="correo" placeholder="anamilena@ejemplo.com" required />
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              placeholder="anamilena@ejemplo.com"
+              required
+              onInput={(evento) => evento.target.setCustomValidity('')}
+            />
+            {/* ponytail: texto del prototipo; con el conflicto 03 ya no hay verificacion, el texto nuevo esta por definir */}
             <p className="mensaje-ayuda">Usaremos este correo para verificar tu cuenta.</p>
           </div>
           <div className="grupo-formulario">
