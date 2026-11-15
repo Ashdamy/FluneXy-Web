@@ -242,3 +242,10 @@ Las 4 páginas marcan "Mi perfil" en la barra lateral, como decidió Santiago: `
 **Por qué:** Santiago decidió que el código de verificación es solo para recuperar la contraseña. "Crear cuenta gratis" ahora lleva a Iniciar sesión (HU02.1, RN02.1.4). Si el correo ya está registrado, el formulario no sigue y avisa "Ya existe una cuenta con este correo" (RN02.1.1, RN02.1.5). Sin backend, se compara con el usuario de prueba de `datos/usuario.js`; la revisión real contra la BD la hará la API. El texto de ayuda del correo sigue siendo el del prototipo hasta que se defina uno nuevo.
 
 **Concepto de React:** *limpiar un error propio al escribir.* `setCustomValidity('mensaje')` deja el campo inválido hasta que se le pase `''`. Por eso el campo de correo tiene `onInput={(evento) => evento.target.setCustomValidity('')}`: cuando el usuario corrige el correo, el aviso viejo desaparece y se vuelve a revisar al enviar.
+
+## BD: datos de ejemplo que cuadran y consulta de control (conflicto 05)
+**Archivos:** `bd/02_insert_data.sql` (columna `saldo_inicial` de 8 fondos) y `bd/consultas/03_05_fondos.sql` (consulta de control nueva).
+
+**Por qué:** con el saldo guardado (opción 1 del conflicto 05), el `saldo_actual` debe ser igual a saldo inicial + ingresos activos − gastos activos − pagos − aportes. En los datos de ejemplo solo cuadraban 4 de los 12 fondos. Se ajustó solo `saldo_inicial`, sin tocar `saldo_actual`, movimientos, pagos ni aportes, así que el resto de los datos de ejemplo no cambia. La consulta de control lista los fondos que no cuadren; con los datos corregidos no devuelve ninguna fila. No se pudo correr en PostgreSQL desde este equipo (no hay `psql`); el cálculo se comprobó con un script que lee el mismo archivo.
+
+**Queda pendiente** (fila "error" de Fondos en `pendientes.md`): la cronología de los datos de ejemplo. Dos fondos pasan por saldo negativo a mitad del historial y dos tienen pagos con fecha anterior a su creación. Corregirlo implica mover fechas o movimientos, y lo decide quien maneja la BD.

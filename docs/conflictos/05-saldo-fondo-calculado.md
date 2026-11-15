@@ -23,7 +23,7 @@ Guarda el saldo en el fondo, como la BD, y lo actualiza con movimientos, pagos y
 **Recomendación (no es una decisión):** opción 1, porque coincide con la BD.
 
 ## Estado
-Decidido por Santiago el 2026-11-13: opción 1. Falta aplicar los cambios de abajo.
+Decidido por Santiago el 2026-11-13: opción 1. **Aplicados el 2026-11-15 los puntos 2 y 3:** consulta de control en `bd/consultas/03_05_fondos.sql` y `saldo_inicial` de los 12 fondos ajustado para que cuadren con su `saldo_actual` (que no cambia). Falta el punto 1 (transacción en el backend). La cronología de los datos de ejemplo sigue con problemas; ver la fila "error" de Fondos en `docs/pendientes.md`.
 
 ## Solución decidida
 El saldo se queda **guardado** en `fondos.saldo_actual`, como en la BD actual, y se actualiza con cada operación que mueve dinero: movimientos, pagos y aportes (RN05.0.1). RN04.2.1 ("se calcula automáticamente") se cumple recalculándolo y guardándolo en cada operación. Se conserva el CHECK `ck_saldo_no_negativo`, así la BD sigue impidiendo saldos negativos.

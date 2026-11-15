@@ -83,3 +83,20 @@ SELECT fondos.nombre, categorias.nombre AS categoria, fondos.saldo_actual
 FROM fondos
 INNER JOIN categorias ON fondos.id_categoria = categorias.id_categoria
 WHERE fondos.id_usuario = 1;
+
+-- [RN04.2.1 - RN05.0.1, conflicto 05] Control: fondos cuyo saldo guardado no coincide
+-- con el calculado (saldo inicial + ingresos activos - gastos activos - pagos - aportes).
+-- Si devuelve filas, hay un descuadre que revisar.
+SELECT id_fondo, nombre, saldo_actual, saldo_calculado
+FROM (
+    SELECT fondos.id_fondo, fondos.nombre, fondos.saldo_actual,
+           fondos.saldo_inicial
+           + COALESCE((SELECT SUM(CASE WHEN movimientos.es_ingreso THEN movimientos.monto ELSE -movimientos.monto END)
+                       FROM movimientos
+                       WHERE movimientos.id_fondo = fondos.id_fondo AND movimientos.estado = TRUE), 0)
+           - COALESCE((SELECT SUM(pagos.monto_pago) FROM pagos WHERE pagos.id_fondo = fondos.id_fondo), 0)
+           - COALESCE((SELECT SUM(aportes.monto_aporte) FROM aportes WHERE aportes.id_fondo = fondos.id_fondo), 0)
+           AS saldo_calculado
+    FROM fondos
+) AS control
+WHERE saldo_actual <> saldo_calculado;
