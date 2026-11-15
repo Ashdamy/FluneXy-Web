@@ -14,4 +14,20 @@ ok('no guarda con saldo insuficiente', location.pathname === '/movimientos/nuevo
   },
   { nombre: 'Detalle movimiento', ruta: '/movimientos/1', titulo: 'Detalle del Movimiento', body: 'mod-detalle-movimiento', h1: 'Detalle del Movimiento' },
   { nombre: 'Editar movimiento', ruta: '/movimientos/1/editar', titulo: 'Editar Movimiento', body: 'mod-editar-movimiento', h1: 'Editar Movimiento' },
+  {
+    nombre: 'Cambiar tipo sin saldo (conflicto 08)', ruta: '/movimientos/1/editar', h1: 'Editar Movimiento',
+    js: `ok('selector con el tipo actual', $$('.opcion-alternador').length === 2 && $('.opcion-alternador.activo-ingreso'))
+clic($$('.opcion-alternador')[1]); await pausa(30)
+ok('cambia a gasto: badge y categorías de gasto', txt('.badge-tipo') === 'GASTO' && $('.opcion-alternador.activo-gasto'))
+clic('.boton-guardar'); await pausa(80)
+ok('ingreso de $2.500.000 a gasto deja Bancolombia en negativo: no se guarda (RN05.0.1)', location.pathname === '/movimientos/1/editar')`,
+  },
+  {
+    nombre: 'Cambiar tipo (conflicto 08)', ruta: '/movimientos/2/editar', h1: 'Editar Movimiento',
+    js: `const [mov, fon] = await Promise.all(['movimientos', 'fondos'].map((m) => import('/src/datos/' + m + '.js')))
+const antes = fon.obtenerFondo(2).saldo
+clic($$('.opcion-alternador')[0]); await pausa(30); clic('.boton-guardar'); await espera(() => location.pathname === '/movimientos/2')
+ok('se guarda como ingreso con categoría de ingreso', mov.obtenerMovimiento(2).tipo === 'ingreso' && mov.obtenerMovimiento(2).categoria === 'Salario', mov.obtenerMovimiento(2).categoria)
+ok('el saldo sube el doble del monto (RN05.3.4)', fon.obtenerFondo(2).saldo === antes + 90000, antes + ' -> ' + fon.obtenerFondo(2).saldo)`,
+  },
 ]

@@ -21,14 +21,19 @@ export default function EditarMovimiento() {
   const navigate = useNavigate()
   const { id } = useParams()
   const movimiento = obtenerMovimiento(id)
+  // Conflicto 08: el tipo se puede cambiar al editar (RN05.3.2).
+  const [tipo, setTipo] = useState(movimiento?.tipo)
   const [categoria, setCategoria] = useState(movimiento?.categoria)
   const [fondoId, setFondoId] = useState(movimiento?.fondoId)
 
   if (!movimiento) return <Navigate to="/movimientos" replace />
   if (!movimiento.activo) return <Navigate to={`/movimientos/${movimiento.id}`} replace />
 
-  const esIngreso = movimiento.tipo === 'ingreso'
-  const signo = esIngreso ? '+' : '-'
+  const signo = movimiento.tipo === 'ingreso' ? '+' : '-'
+  // Si la categoria elegida no es del tipo actual (por ejemplo, despues de
+  // cambiar de Gasto a Ingreso), se usa la primera del tipo, como en Nuevo Movimiento.
+  const categorias = CATEGORIAS_MOVIMIENTO[tipo]
+  const categoriaElegida = categorias.some((opcion) => opcion.nombre === categoria) ? categoria : categorias[0].nombre
   // Fondos activos, mas el del movimiento aunque ya este inactivo.
   const fondos = listarFondos().filter((fondo) => fondo.activo || fondo.id === movimiento.fondoId)
   const volverAlDetalle = () => navigate(`/movimientos/${movimiento.id}`)
@@ -39,16 +44,18 @@ export default function EditarMovimiento() {
     const campoMonto = formulario.elements.monto
     const monto = leerPesos(campoMonto.value)
     // Sin aviso-saldo en el diseño de editar: se usa el aviso nativo del campo.
-    // Cubre gastos que no alcanzan e ingresos que al bajar (o cambiar de
-    // fondo) dejarian un fondo en negativo.
-    const error = monto > 0 ? errorSaldo({ fondoId, tipo: movimiento.tipo, monto }, movimiento) : ''
+    // Cubre gastos que no alcanzan, ingresos que al bajar (o cambiar de
+    // fondo) dejarian un fondo en negativo y el cambio de tipo, que deshace
+    // el efecto anterior y aplica el nuevo (RN05.3.4, RN05.3.5, RN05.0.1).
+    const error = monto > 0 ? errorSaldo({ fondoId, tipo, monto }, movimiento) : ''
     campoMonto.setCustomValidity(
       monto <= 0 ? 'El monto debe ser mayor a cero' : error ? `No se puede guardar: ${error}.` : '',
     )
     if (!formulario.reportValidity()) return
     const datos = new FormData(formulario)
     actualizarMovimiento(movimiento.id, {
-      categoria,
+      tipo,
+      categoria: categoriaElegida,
       fondoId,
       monto,
       // Se cambia el dia y se conserva la hora original.
@@ -73,6 +80,28 @@ export default function EditarMovimiento() {
         </div>
       </section>
       <form className="formulario-editar" onSubmit={enviar}>
+        {/* Conflicto 08: el mismo selector de Nuevo Movimiento. */}
+        <div className="grupo-formulario gap-tipo">
+          <label>TIPO DE MOVIMIENTO</label>
+          <div className="alternador-tipo">
+            <button
+              type="button"
+              className={tipo === 'ingreso' ? 'opcion-alternador activo-ingreso' : 'opcion-alternador'}
+              aria-pressed={tipo === 'ingreso'}
+              onClick={() => setTipo('ingreso')}
+            >
+              <i className="ph ph-arrow-up-right"></i> Ingreso
+            </button>
+            <button
+              type="button"
+              className={tipo === 'gasto' ? 'opcion-alternador activo-gasto' : 'opcion-alternador'}
+              aria-pressed={tipo === 'gasto'}
+              onClick={() => setTipo('gasto')}
+            >
+              <i className="ph ph-arrow-down-left"></i> Gasto
+            </button>
+          </div>
+        </div>
         <div className="fila-monto-fecha">
           <div className="grupo-formulario">
             <label htmlFor="monto">MONTO</label>
@@ -89,7 +118,7 @@ export default function EditarMovimiento() {
                 required
                 onInput={(evento) => evento.target.setCustomValidity('')}
               />
-              <span className={`badge-tipo badge-${movimiento.tipo}`}>{esIngreso ? 'INGRESO' : 'GASTO'}</span>
+              <span className={`badge-tipo badge-${tipo}`}>{tipo === 'ingreso' ? 'INGRESO' : 'GASTO'}</span>
             </div>
           </div>
           <div className="grupo-formulario">
@@ -106,9 +135,9 @@ export default function EditarMovimiento() {
           <div className="grupo-formulario grupo-categorias">
             <label>CATEGORÍA</label>
             <div className="grid-categorias row">
-              {CATEGORIAS_MOVIMIENTO[movimiento.tipo].map((opcion) => (
+              {categorias.map((opcion) => (
                 <div key={opcion.nombre} className="col-12 col-md-6">
-                  <BotonCategoria categoria={opcion} elegida={opcion.nombre === categoria} onElegir={setCategoria} />
+                  <BotonCategoria categoria={opcion} elegida={opcion.nombre === categoriaElegida} onElegir={setCategoria} />
                 </div>
               ))}
             </div>

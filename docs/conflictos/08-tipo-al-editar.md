@@ -20,7 +20,7 @@ Sigue los prototipos: el tipo no se puede cambiar al editar. El equipo indicó e
 **Recomendación (no es una decisión):** opción 1.
 
 ## Estado
-Decidido por Santiago el 2026-11-13: opción 1 (el tipo **sí** se puede cambiar). Falta aplicarlo en la aplicación. Se corrige una primera anotación del mismo día que decía lo contrario por una confusión con la numeración de las opciones.
+Decidido por Santiago el 2026-11-13: opción 1 (el tipo **sí** se puede cambiar). **Aplicado el 2026-11-15.** Se corrige una primera anotación del mismo día que decía lo contrario por una confusión con la numeración de las opciones.
 
 ## Solución decidida
 Al editar un movimiento o una plantilla **se puede cambiar el tipo** (ingreso o gasto), como dicen RN05.3.2 y RN06.2.7.

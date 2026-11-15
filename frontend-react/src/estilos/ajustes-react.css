@@ -181,3 +181,47 @@ body.mod-meta-editar .check-fondo {
   flex-shrink: 0;
 }
 body.mod-meta-editar .fila-fondo.activa .check-fondo { color: #ffffff; }
+
+/* Selector Ingreso/Gasto en Editar Movimiento (conflicto 08). El prototipo solo lo
+   tiene en Nuevo Movimiento (body.mod-form-movimiento); se copian sus reglas tal cual. */
+body.mod-editar-movimiento .grupo-formulario.gap-tipo {
+  margin-bottom: 20px;
+}
+
+body.mod-editar-movimiento .alternador-tipo {
+  display: flex;
+  width: 500px;
+  height: 56px;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+body.mod-editar-movimiento .opcion-alternador {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--slate-400);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.mod-editar-movimiento .opcion-alternador.activo-ingreso {
+  background-color: rgba(52, 211, 153, 0.18);
+  color: var(--green);
+}
+
+body.mod-editar-movimiento .opcion-alternador.activo-gasto {
+  background-color: rgba(248, 113, 113, 0.18);
+  color: var(--red);
+}
+

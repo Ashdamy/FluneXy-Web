@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual) o *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 66 pendientes (30 conflictos, 1 error, 35 de diseño). Bloquean: 0.
+Total: 67 pendientes (30 conflictos, 1 error, 36 de diseño). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -17,7 +17,8 @@ Total: 66 pendientes (30 conflictos, 1 error, 35 de diseño). Bloquean: 0.
 | Fondos | Los fondos de prueba no traen su movimiento de "Saldo inicial", así que su saldo no se puede reconstruir desde Movimientos (ver conflicto 05). Los fondos nuevos sí lo generan | error | no |
 | Fondos, Activos, Pasivos, Metas | El botón "Todos" o "Todas" de los listados es decorativo, como en el prototipo: falta el diseño del menú | diseño | no |
 | Fondos | El chip "Inactivo" del detalle del fondo se ve en verde, igual que "Activo": el prototipo no trae un estilo para el detalle inactivo | diseño | no |
-| Movimientos, Plantillas | [08](conflictos/08-tipo-al-editar.md): cambiar el tipo al editar (RN05.3.2, RN06.2.7). Decidido por Santiago: el tipo sí se puede cambiar (opción 1), con el selector de Nuevo Movimiento y Nueva Plantilla, recalculando el saldo; falta aplicarlo | conflicto | no |
+| Movimientos, Plantillas | [08](conflictos/08-tipo-al-editar.md): cambiar el tipo al editar (RN05.3.2, RN06.2.7). **Aplicado el 2026-11-15:** Editar Movimiento y Editar Plantilla tienen el selector Ingreso/Gasto; al cambiar el tipo se muestran sus categorías y el saldo se valida con el tipo nuevo | conflicto | no |
+| Movimientos | Editar Movimiento solo tiene el diseño de un gasto: el monto del encabezado ("Monto actual") y la etiqueta del tipo se ven en rojo también cuando es un ingreso. Con el tipo editable (conflicto 08) se nota más | diseño | no |
 | Movimientos | El filtro de Mis Movimientos (RN05.5.3) es decorativo, como en el prototipo: falta el diseño del menú de filtros | diseño | no |
 | Plantillas | [07](conflictos/07-plantilla-vencida.md): plantilla vencida o inactiva (RN06.0.6) | conflicto | no |
 | Plantillas | [09](conflictos/09-descripcion-plantilla.md): descripción de plantillas sin campo en el prototipo (RN06.1.7) | conflicto | no |

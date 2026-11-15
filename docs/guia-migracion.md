@@ -228,3 +228,10 @@ Las 4 páginas marcan "Mi perfil" en la barra lateral, como decidió Santiago: `
 **Por qué:** RN09.3.7 permite cambiar el fondo de una meta; los aportes futuros salen del fondo nuevo y los anteriores conservan el suyo. Solo se ofrecen fondos activos (RN09.1.1, RN04.4.4). Si el fondo de la meta quedó inactivo, viene marcado el primer fondo activo, así la meta no queda pegada a un fondo inactivo.
 
 **Concepto de React:** *reutilizar un componente en otra pantalla.* `ListaFondosMeta` (de `CamposMeta.jsx`) es el mismo que usa Nueva Meta; solo cambia el estado que recibe (`elegido` y `onElegir`). El CSS del prototipo estaba escrito solo para Nueva Meta (`body.mod-meta-crear`), así que en `ajustes-react.css` se copiaron sus reglas para `body.mod-meta-editar`, sin tocar los CSS originales.
+
+## Movimientos y Plantillas: el tipo se cambia al editar (conflicto 08)
+**Archivos:** `paginas/movimientos/EditarMovimiento.jsx`, `paginas/plantillas/EditarPlantilla.jsx` y `ajustes-react.css` (estilos del selector para `mod-editar-movimiento`, copiados de Nuevo Movimiento; Plantillas ya los compartía por `mod-plantilla-form`).
+
+**Por qué:** RN05.3.2 y RN06.2.7 permiten cambiar el tipo, y HU05.3 existe para corregir errores. Al cambiar el tipo se muestran solo las categorías del tipo nuevo; si la elegida no es de ese tipo, queda marcada la primera, como en Nuevo Movimiento. El saldo se valida con `errorSaldo(nuevo, anterior)`, que deshace el efecto anterior y aplica el nuevo: pasar un ingreso a gasto mueve el saldo el doble del monto, y si deja el fondo en negativo no se guarda (RN05.3.4, RN05.3.5, RN05.0.1). En plantillas solo afecta las ejecuciones futuras (RN06.2.4).
+
+**Concepto de React:** *valor derivado del estado.* `categoriaElegida` no es otro `useState`: se calcula en cada render a partir de `tipo` y `categoria`. Si el tipo cambia y la categoría ya no aplica, el valor mostrado se corrige solo, sin tener que "acordarse" de actualizar dos estados a la vez.
