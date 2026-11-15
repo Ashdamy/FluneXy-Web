@@ -23,7 +23,7 @@ Editar Fondo se abre también para fondos inactivos, con el mismo formulario del
 **Recomendación (no es una decisión):** opción 2.
 
 ## Estado
-Decidido por Santiago el 2026-11-13: **un fondo inactivo no se puede editar**. Reemplaza la opción 2 que había anotado Claude ese mismo día. Falta aplicarlo.
+Decidido por Santiago el 2026-11-13: un fondo inactivo no se puede editar. **Aplicado el 2026-11-15**; solo falta el cambio en la documentación (punto 6).
 
 ## Solución decidida
 Un fondo inactivo **no muestra Editar** ni se puede abrir su formulario de edición, igual que los registros inactivos de Activos, Pasivos, Movimientos, Plantillas y Metas. Como no se edita, tampoco se le puede cambiar el saldo ni generar un "Ajuste de saldo", y el choque entre RN04.3.4 y RN04.4.4 desaparece.

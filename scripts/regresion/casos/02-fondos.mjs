@@ -32,13 +32,12 @@ ok('aparece el fondo nuevo', $$('.tarjeta-activo h3').some((h) => h.textContent 
 ok('botones editar y desactivar', $('.btn-secundario') && $('.btn-peligro'))` },
   { nombre: 'Detalle fondo inexistente', ruta: '/fondos/99', redirige: '/fondos' },
   {
-    nombre: 'Fondo inactivo con Editar', ruta: '/fondos', h1: 'Mis Fondos',
+    nombre: 'Fondo inactivo sin Editar (conflicto 19)', ruta: '/fondos', h1: 'Mis Fondos',
     js: `const inactiva = $$('.tarjeta-activo')[3]
-ok('tarjeta inactiva: ver y editar', inactiva.querySelectorAll('.acciones-tarjeta button').length === 2)
-ok('tarjeta inactiva: sin desactivar', !inactiva.querySelector('[title="Desactivar"]'))
-clic(inactiva.querySelector('[title="Editar"]')); await espera(() => $('#nombre-fondo'))
-ok('editar inactivo abre el formulario', location.pathname === '/fondos/4/editar' && $('#nombre-fondo')?.value === 'Daviplata', location.pathname)`,
+ok('tarjeta inactiva: solo ver detalle', inactiva.querySelectorAll('.acciones-tarjeta button').length === 1 && inactiva.querySelector('[title="Ver detalle"]'))
+ok('tarjeta inactiva: sin editar ni desactivar', !inactiva.querySelector('[title="Editar"]') && !inactiva.querySelector('[title="Desactivar"]'))`,
   },
+  { nombre: 'Editar fondo inactivo', ruta: '/fondos/4/editar', redirige: '/fondos/4' },
   {
     nombre: 'Actividad del fondo', ruta: '/fondos/1', h1: 'Bancolombia',
     js: `ok('transacciones = movimientos activos del fondo', txt($$('.tile-info strong')[2]) === '2', txt($$('.tile-info strong')[2]))
@@ -60,7 +59,7 @@ await espera(() => $$('.item-transaccion').length === 2)
 ok('aparece "Ajuste de saldo" como gasto', $$('.item-transaccion').some((i) => i.classList.contains('gasto') && i.querySelector('p').textContent === 'Ajuste de saldo' && txt(i.querySelector('strong')) === '-$30.000'))
 ok('transacciones = 2', txt($$('.tile-info strong')[2]) === '2')`,
   },
-  { nombre: 'Detalle fondo inactivo', ruta: '/fondos/4', h1: 'Daviplata', js: `ok('botón editar', boton('Editar Fondo'))
+  { nombre: 'Detalle fondo inactivo', ruta: '/fondos/4', h1: 'Daviplata', js: `ok('sin botón editar', !boton('Editar Fondo'))
 ok('sin botón desactivar', !boton('Desactivar Fondo'))` },
   { nombre: 'Editar fondo', ruta: '/fondos/1/editar', titulo: 'Editar Fondo', body: 'mod-fondo-form mod-fondo-editar', h1: 'Editar Fondo', js: `ok('nombre precargado', $('#nombre-fondo').value === 'Bancolombia')` },
 ]

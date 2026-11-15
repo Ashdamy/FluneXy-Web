@@ -91,18 +91,18 @@ export default function DetalleFondo() {
           ))}
         </div>
       </section>
-      {/* HU04.3 permite editar cualquier fondo del usuario, activo o no.
-          RN04.4.2: solo un fondo activo se puede desactivar. */}
-      <div className="acciones-detalle">
-        <button type="button" className="btn-secundario" onClick={() => navigate(`/fondos/${fondo.id}/editar`)}>
-          <i className="ph ph-pencil-simple"></i> Editar Fondo
-        </button>
-        {fondo.activo && (
+      {/* Conflicto 19: un fondo inactivo no se edita ni se vuelve a desactivar (RN04.4.2),
+          igual que los registros inactivos de los demas modulos. */}
+      {fondo.activo && (
+        <div className="acciones-detalle">
+          <button type="button" className="btn-secundario" onClick={() => navigate(`/fondos/${fondo.id}/editar`)}>
+            <i className="ph ph-pencil-simple"></i> Editar Fondo
+          </button>
           <button type="button" className="btn-peligro" onClick={() => setConfirmando(true)}>
             <i className="ph ph-warning"></i> Desactivar Fondo
           </button>
-        )}
-      </div>
+        </div>
+      )}
       {confirmando && (
         <ModalDesactivarFondo fondo={fondo} onCancelar={() => setConfirmando(false)} onConfirmar={confirmarDesactivar} />
       )}

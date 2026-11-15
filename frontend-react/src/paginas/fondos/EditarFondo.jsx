@@ -18,8 +18,9 @@ export default function EditarFondo() {
   // El valor inicial del estado sale del fondo que se esta editando.
   const [tipo, setTipo] = useState(fondo?.tipo)
 
-  // Un fondo inactivo tambien se puede editar (HU04.3 no pide que este activo).
   if (!fondo) return <Navigate to="/fondos" replace />
+  // Conflicto 19: un fondo inactivo no se edita; se vuelve a su detalle.
+  if (!fondo.activo) return <Navigate to={`/fondos/${fondo.id}`} replace />
 
   function enviar(evento) {
     evento.preventDefault()

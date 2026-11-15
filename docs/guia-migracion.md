@@ -214,3 +214,10 @@ Las 4 páginas marcan "Mi perfil" en la barra lateral, como decidió Santiago: `
 - *Variables CSS en `style`.* Las barras de la maqueta del landing usaban `style="--h: 55%"`. En JSX se escribe `style={{ '--h': '55%' }}`, con el nombre entre comillas porque lleva guiones.
 
 **Comparado con el HTML viejo:** landing, 264 de 264 elementos; preguntas frecuentes, 26 de 26; política, 36 de 36. Además se revisó que las dos páginas estáticas carguen su CSS y su logo sin archivos rotos.
+
+## Fondos: un fondo inactivo ya no se edita (conflicto 19)
+**Archivos:** `paginas/fondos/MisFondos.jsx`, `DetalleFondo.jsx` y `EditarFondo.jsx`.
+
+**Por qué:** revierte la sección "Fondos: Editar en fondos inactivos". Santiago decidió que un fondo inactivo no se edita, porque los fondos no se reactivan y cambiar su saldo crearía un movimiento en un fondo inactivo (RN04.4.4). Ahora Fondos se comporta como Activos, Pasivos, Movimientos, Plantillas y Metas. La única excepción es Alertas (conflicto 26), porque una alerta se reactiva desde Editar.
+
+**Concepto de React:** *redirigir desde la ruta.* `EditarFondo` devuelve `<Navigate to={'/fondos/' + id} replace />` cuando el fondo está inactivo. Así, aunque alguien escriba la URL a mano, no llega al formulario. `replace` hace que el botón "Atrás" del navegador no vuelva a la URL bloqueada.
