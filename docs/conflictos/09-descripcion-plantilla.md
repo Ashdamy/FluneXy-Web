@@ -12,7 +12,7 @@
 ## Qué hace hoy la aplicación
 Nueva Plantilla y Editar Plantilla no tienen el campo, como el prototipo; la plantilla se muestra con su categoría. Se pospuso por decisión del equipo hasta que exista el diseño.
 
-**Relación con lo ya decidido:** el [conflicto 08](08-tipo-al-editar.md) (decidido) agrega el selector de tipo a Editar Plantilla. Si se elige la opción 1, conviene agregar la descripción en el mismo cambio.
+**Relación con lo ya decidido:** el [conflicto 08](resueltos/08-tipo-al-editar.md) (decidido) agrega el selector de tipo a Editar Plantilla. Si se elige la opción 1, conviene agregar la descripción en el mismo cambio.
 
 *Revisado el 2026-11-13, con todos los módulos migrados.*
 

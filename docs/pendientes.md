@@ -2,22 +2,21 @@
 
 Todo lo que quedó abierto durante la migración a React, para resolverlo al final con el equipo. Mientras tanto la aplicación se comporta como el prototipo.
 
-- **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual) o *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)).
+- **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 67 pendientes (30 conflictos, 1 error, 36 de diseño). Bloquean: 0.
+Total: 63 pendientes (23 conflictos, 1 error, 37 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
-| Autenticación | [03](conflictos/03-registro-verificacion-codigo.md): registro sin código de verificación (HU02.1, RN02.1.4). **Aplicado el 2026-11-15:** Crear cuenta lleva a Iniciar sesión y un correo ya registrado no pasa (RN02.1.5). Falta definir el texto de ayuda del correo ("Usaremos este correo para verificar tu cuenta.") y el mensaje de confirmación del registro | conflicto | no |
+| Autenticación | Registro (conflicto 03, resuelto): falta definir el texto de ayuda del correo ("Usaremos este correo para verificar tu cuenta.", que ya no aplica) y el mensaje de confirmación del registro | diseño | no |
 | Autenticación | [06](conflictos/06-texto-requisitos-contrasena.md): texto de requisitos de la contraseña (RN01.3.5, RN02.1.2) | conflicto | no |
 | Fondos, Movimientos | [04](conflictos/04-movimientos-automaticos-fondo.md): movimientos de saldo inicial y ajuste frente a `ck_monto_movimiento`. Además, hoy esos movimientos se suman como ingresos y gastos en Flujo de Caja, Inicio y el reporte de Flujo | conflicto | no |
-| Fondos, Pagos | [05](conflictos/05-saldo-fondo-calculado.md): saldo del fondo calculado o almacenado (RN04.2.1). Decidido por Santiago: saldo guardado (opción 1). **Aplicado el 2026-11-15:** los 12 fondos de `bd/02_insert_data.sql` cuadran (se ajustó `saldo_inicial`) y hay una consulta de control en `bd/consultas/03_05_fondos.sql`. Falta la transacción en el backend (punto 1) | conflicto | no |
-| Fondos | [19](conflictos/19-ajuste-fondo-inactivo.md): ajuste de saldo en un fondo inactivo. **Aplicado el 2026-11-15:** un fondo inactivo ya no muestra Editar y `/fondos/:id/editar` vuelve al detalle. Solo falta que el equipo agregue "el fondo debe estar activo" a HU04.3 | conflicto | no |
+| Fondos | Saldo de los fondos (conflicto 05, resuelto): en el backend, guardar cada movimiento, pago o aporte y actualizar `saldo_actual` en una misma transacción | backend | no |
+| Fondos | Fondo inactivo (conflicto 19, resuelto): agregar a las precondiciones de HU04.3 que el fondo debe estar activo | documentación | no |
 | Fondos | Datos de ejemplo de la BD (`bd/02_insert_data.sql`): desde el 2026-11-15 el saldo final de los 12 fondos cuadra (conflicto 05). Queda la cronología: los fondos 1 y 3 pasan por saldo negativo a mitad del historial (la nómina de junio llega después de los pagos y aportes), y los fondos 1 y 11 tienen pagos con fecha anterior a su creación (pago 7; pagos 5 y 6). Además los datos de prueba de la aplicación (`frontend-react/src/datos/fondos.js`) no traen su movimiento de "Saldo inicial" (ver conflicto 04). Lo decide quien maneja la BD | error | no |
 | Fondos, Activos, Pasivos, Metas | El botón "Todos" o "Todas" de los listados es decorativo, como en el prototipo: falta el diseño del menú | diseño | no |
 | Fondos | El chip "Inactivo" del detalle del fondo se ve en verde, igual que "Activo": el prototipo no trae un estilo para el detalle inactivo | diseño | no |
-| Movimientos, Plantillas | [08](conflictos/08-tipo-al-editar.md): cambiar el tipo al editar (RN05.3.2, RN06.2.7). **Aplicado el 2026-11-15:** Editar Movimiento y Editar Plantilla tienen el selector Ingreso/Gasto; al cambiar el tipo se muestran sus categorías y el saldo se valida con el tipo nuevo | conflicto | no |
 | Movimientos | Editar Movimiento solo tiene el diseño de un gasto: el monto del encabezado ("Monto actual") y la etiqueta del tipo se ven en rojo también cuando es un ingreso. Con el tipo editable (conflicto 08) se nota más | diseño | no |
 | Movimientos | El filtro de Mis Movimientos (RN05.5.3) es decorativo, como en el prototipo: falta el diseño del menú de filtros | diseño | no |
 | Plantillas | [07](conflictos/07-plantilla-vencida.md): plantilla vencida o inactiva (RN06.0.6) | conflicto | no |
@@ -29,8 +28,6 @@ Total: 67 pendientes (30 conflictos, 1 error, 36 de diseño). Bloquean: 0.
 | Pagos, Metas | [13](conflictos/13-fondo-del-aporte.md): fondo de un aporte (RN09.3.7, `aportes.id_fondo`). Decidido por Claude (derivado de 16), por revisar: el aporte sale siempre del fondo de la meta | conflicto | no |
 | Pagos | [14](conflictos/14-numeracion-rn11-1-2.md): código RN11.1.2 repetido | conflicto | no |
 | Metas | [11](conflictos/11-descripcion-meta.md): descripción de una meta (IEEE frente a HU09.1 y la BD). Decidido por Claude (derivado de 10), por revisar: sin descripción; la "descripción" del IEEE es el nombre | conflicto | no |
-| Metas | [15](conflictos/15-ahorro-mensual-meta.md): cálculo del ahorro mensual (RN09.1.5 frente a RN09.1.6). Decidido por Santiago: lo que falta ÷ meses restantes | conflicto | no |
-| Metas | [16](conflictos/16-editar-fondo-meta.md): cambiar el fondo al editar una meta (RN09.3.7). **Aplicado el 2026-11-15:** Editar Meta tiene la lista de fondos activos de Nueva Meta; si el fondo de la meta quedó inactivo, viene marcado el primero activo. Decidido por Claude (derivado de RN09.3.7 y RN04.4.4), por revisar | conflicto | no |
 | Metas | [17](conflictos/17-categoria-meta.md): categoría de una meta (RN03.1.1 frente a la BD). Decidido por Claude (derivado de 10), por revisar: las metas no tienen categoría | conflicto | no |
 | Metas, Pagos | [18](conflictos/18-ahorrado-al-desactivar-meta.md): dónde queda lo ahorrado al desactivar (modal frente a RN05.0.1) | conflicto | no |
 | Metas | [20](conflictos/20-fecha-al-editar-meta.md): editar una meta vencida obliga a cambiar su fecha (RN09.3.5) | conflicto | no |
@@ -50,7 +47,6 @@ Total: 67 pendientes (30 conflictos, 1 error, 36 de diseño). Bloquean: 0.
 | Flujo de caja | [25](conflictos/25-que-se-proyecta-en-el-flujo.md): "información proyectada" y "aportes programados" no están definidos y la BD no tiene aportes programados. Decidido por Claude (derivado de 10), por revisar: ahorro de metas = ahorro mensual; ingresos y gastos = lo real del mes + plantillas pendientes | conflicto | no |
 | Flujo de caja | El selector de periodo es decorativo, como en el prototipo: siempre muestra el mes actual (RN12.1.1 pide elegir el periodo). Falta el diseño del menú | diseño | no |
 | Flujo de caja | Saldo proyectado negativo: la etiqueta dice "Negativo" pero el CSS solo tiene el estilo de "Positivo" (`pill-saldo.positivo`) | diseño | no |
-| Alertas | [26](conflictos/26-activar-alerta.md): reactivar una alerta inactiva. Decidido por Santiago: ninguna RN15.x prohíbe editarla, así que la inactiva muestra Editar (sin Desactivar) y se reactiva con el interruptor | conflicto | no |
 | Alertas | [27](conflictos/27-tipos-de-alerta.md): los 3 tipos del prototipo no son los 5 de los datos de ejemplo de la BD, y la documentación no da la lista ni el rango del umbral | conflicto | no |
 | Alertas | Antes se había acordado que Alertas lo haría un compañero en otra rama. Se migró aquí por la nueva instrucción; hay que revisarlo antes de unir esa rama para no duplicar el trabajo | conflicto | no |
 | Alertas | La generación automática de alertas (RN15.6) y su notificación son del backend; el historial de prueba es fijo. El contador "3" de Alertas en la barra lateral también es fijo | diseño | no |

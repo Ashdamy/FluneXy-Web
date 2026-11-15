@@ -17,7 +17,7 @@ Las tres pantallas que piden una contraseña nueva validan la regla completa (8 
 
 En las dos últimas la pantalla pide menos de lo que se valida.
 
-**Relación con lo ya decidido:** el [conflicto 03](03-registro-verificacion-codigo.md) (decidido) cambia el texto de ayuda del correo en Registro; si se elige aquí la opción 1, se pueden corregir los textos de las tres pantallas en el mismo cambio.
+**Relación con lo ya decidido:** el [conflicto 03](resueltos/03-registro-verificacion-codigo.md) (decidido) cambia el texto de ayuda del correo en Registro; si se elige aquí la opción 1, se pueden corregir los textos de las tres pantallas en el mismo cambio.
 
 *Revisado el 2026-11-13, con todos los módulos migrados.*
 

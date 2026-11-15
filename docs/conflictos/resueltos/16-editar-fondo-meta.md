@@ -3,7 +3,7 @@
 ## Qué choca
 - `Documentacion_Casos_de_Uso_Financiero_SENA .docx`, MOD09, HU09.3: RN09.3.7 y el paso 3 del flujo principal.
 - `frontend/pages/metas/editar-meta.html` frente a `frontend/pages/metas/nueva-meta.html`.
-- Relacionado con el [conflicto 13](13-fondo-del-aporte.md) (fondo de un aporte).
+- Relacionado con el [conflicto 13](../13-fondo-del-aporte.md) (fondo de un aporte).
 
 ## Qué dice cada una
 - **RN09.3.7:** si se modifica el fondo asociado, los aportes futuros usarán el fondo nuevo y los anteriores quedan en el historial. Es decir, da por hecho que el fondo se puede cambiar.
@@ -15,8 +15,8 @@ Metas ya está migrado y sigue el prototipo, como pidió Santiago para este conf
 - **Nueva Meta:** el fondo se elige en la lista "Fondo de ahorro", con los fondos activos (RN09.1.1).
 - **Editar Meta:** solo cambia nombre, monto objetivo y fecha objetivo. No hay campo de fondo, así que el fondo de una meta no se puede cambiar después de crearla.
 - **Detalle de la meta:** muestra el fondo en el recuadro "FONDO ASOCIADO".
-- **Registrar Aporte:** empieza en el fondo de la meta y deja elegir otro fondo activo ([conflicto 13](13-fondo-del-aporte.md)). Si el fondo de la meta está inactivo, empieza en el primer fondo activo.
-- **Modal de desactivar:** nombra el fondo de la meta en su nota ([conflicto 18](18-ahorrado-al-desactivar-meta.md)).
+- **Registrar Aporte:** empieza en el fondo de la meta y deja elegir otro fondo activo ([conflicto 13](../13-fondo-del-aporte.md)). Si el fondo de la meta está inactivo, empieza en el primer fondo activo.
+- **Modal de desactivar:** nombra el fondo de la meta en su nota ([conflicto 18](../18-ahorrado-al-desactivar-meta.md)).
 
 **Consecuencia hoy:** si el fondo de una meta se desactiva, la meta queda asociada a un fondo inactivo para siempre. El usuario no puede cambiarlo, aunque RN04.4.4 dice que un fondo inactivo no se usa para metas. Los aportes igual se pueden hacer desde otro fondo, porque Registrar Aporte deja elegirlo.
 

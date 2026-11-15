@@ -27,7 +27,7 @@ Decidido por Claude el 2026-11-13, por encargo de Santiago ("en base a las decis
 ## Solución decidida
 El balance se calcula **solo a la fecha de hoy**, con los valores actuales. El selector de fecha muestra la de hoy y no despliega opciones.
 
-Por qué: con el [conflicto 05](05-saldo-fondo-calculado.md) la BD guarda solo el saldo y el valor actuales, sin historial. Un balance a una fecha pasada (opción 2) mezclaría registros filtrados por fecha con valores de hoy, y daría cifras que nunca existieron. Por eso se cambia la recomendación anterior (opción 2) por la opción 1.
+Por qué: con el [conflicto 05](resueltos/05-saldo-fondo-calculado.md) la BD guarda solo el saldo y el valor actuales, sin historial. Un balance a una fecha pasada (opción 2) mezclaría registros filtrados por fecha con valores de hoy, y daría cifras que nunca existieron. Por eso se cambia la recomendación anterior (opción 2) por la opción 1.
 
 ## Cambios por aplicar
 1. **Aplicación y BD:** ninguno; ya funciona así.

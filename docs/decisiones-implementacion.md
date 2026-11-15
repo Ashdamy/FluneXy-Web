@@ -16,7 +16,7 @@ Decisiones tomadas en la migración a React donde la documentación no da una re
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
 |---|---|---|---|
-| Ahorro mensual requerido | RN09.1.5, RN09.1.6, RN09.3.6 | Lo que falta por ahorrar ÷ meses completos restantes; con 0 meses, todo lo que falta. Se redondea hacia arriba al peso | Decidió Santiago ([conflicto 15](conflictos/15-ahorro-mensual-meta.md)). El redondeo hacia arriba lo eligió Claude, para que la suma alcance el objetivo |
+| Ahorro mensual requerido | RN09.1.5, RN09.1.6, RN09.3.6 | Lo que falta por ahorrar ÷ meses completos restantes; con 0 meses, todo lo que falta. Se redondea hacia arriba al peso | Decidió Santiago ([conflicto 15](conflictos/resueltos/15-ahorro-mensual-meta.md)). El redondeo hacia arriba lo eligió Claude, para que la suma alcance el objetivo |
 | Meta completada | RN09.2.4 | `montoAhorrado >= montoObjetivo` la marca Completada. No cuenta en "Metas activas" ni en "Total ahorrado" ni en "Objetivo total" del resumen, como el prototipo | Decidió Santiago |
 | Fechas de prueba | — | Las fechas objetivo de `datos/metas.js` se calculan desde hoy (6, 36 y 3 meses), porque las del prototipo (Dic 2025) ya pasaron | Decidió Santiago |
 | Conflictos 10, 11, 13 y 16 a 18 | — | Se quedan como el prototipo: sin cuotas de metas, sin descripción, aporte desde el fondo de la meta con opción de cambiarlo, sin editar el fondo, sin categoría (ícono `ph-target` para todas) y la nota del modal sin cambios | Decidió Santiago |

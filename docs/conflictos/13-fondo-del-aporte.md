@@ -13,7 +13,7 @@
 Registrar Aporte empieza en el fondo de la meta y deja elegir otro fondo activo, como el prototipo. Si el fondo de la meta está inactivo, empieza en el primer fondo activo. El aporte se descuenta del fondo elegido y queda guardado con ese fondo.
 
 **Relación con otros conflictos:**
-- Se decide junto con el [16](16-editar-fondo-meta.md) (cambiar el fondo al editar la meta), porque los dos tratan de qué fondo usa la meta. Mientras el 16 no permita cambiar el fondo, elegir otro fondo aquí es la única salida cuando el de la meta no tiene saldo o está inactivo.
+- Se decide junto con el [16](resueltos/16-editar-fondo-meta.md) (cambiar el fondo al editar la meta), porque los dos tratan de qué fondo usa la meta. Mientras el 16 no permita cambiar el fondo, elegir otro fondo aquí es la única salida cuando el de la meta no tiene saldo o está inactivo.
 - El [18](18-ahorrado-al-desactivar-meta.md) nombra el fondo de la meta en el modal de desactivar.
 
 *Revisado el 2026-11-13, con todos los módulos migrados.*
@@ -28,7 +28,7 @@ Registrar Aporte empieza en el fondo de la meta y deja elegir otro fondo activo,
 Decidido por Claude el 2026-11-13, por encargo de Santiago ("en base a las decisiones ya tomadas"). Revisar. Opción 2, derivada de 16 (ahora el fondo de la meta se puede cambiar).
 
 ## Solución decidida
-El aporte **sale siempre del fondo asociado a la meta**, como dicen RN09.3.7 y el Diccionario de datos. Para aportar desde otro fondo, se cambia primero el fondo de la meta en Editar Meta ([conflicto 16](16-editar-fondo-meta.md)).
+El aporte **sale siempre del fondo asociado a la meta**, como dicen RN09.3.7 y el Diccionario de datos. Para aportar desde otro fondo, se cambia primero el fondo de la meta en Editar Meta ([conflicto 16](resueltos/16-editar-fondo-meta.md)).
 
 Por qué: antes, elegir otro fondo al aportar era la única salida porque el fondo de la meta no se podía cambiar. Con el 16 decidido, ya no hace falta, y así se cumple la regla al pie de la letra. La columna `aportes.id_fondo` sigue siendo necesaria: guarda el fondo que se usó en cada aporte, para que los aportes anteriores conserven el suyo cuando la meta cambie de fondo (RN09.3.7).
 

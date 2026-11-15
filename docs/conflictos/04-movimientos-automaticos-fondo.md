@@ -26,9 +26,9 @@ Aplica la opción 1 mientras el equipo decide:
 - Con categorías propias (opción 2) se podrían excluir de esos totales.
 
 **Relación con lo ya decidido:**
-- [Conflicto 05](05-saldo-fondo-calculado.md) (decidido, saldo guardado): el "Ajuste de saldo" sigue siendo necesario, porque es el registro de por qué cambió el saldo guardado.
+- [Conflicto 05](resueltos/05-saldo-fondo-calculado.md) (decidido, saldo guardado): el "Ajuste de saldo" sigue siendo necesario, porque es el registro de por qué cambió el saldo guardado.
 - Los fondos de ejemplo de la BD no traen su movimiento "Saldo inicial"; se tiene en cuenta al corregir esos datos (punto 3 del 05).
-- El [19](19-ajuste-fondo-inactivo.md) trata el ajuste en un fondo inactivo.
+- El [19](resueltos/19-ajuste-fondo-inactivo.md) trata el ajuste en un fondo inactivo.
 
 *Revisado el 2026-11-13, con todos los módulos migrados.*
 

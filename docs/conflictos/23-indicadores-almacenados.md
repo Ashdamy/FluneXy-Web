@@ -25,7 +25,7 @@ Decidido por Claude el 2026-11-13, por encargo de Santiago ("en base a las decis
 ## Solución decidida
 Los indicadores (y el balance) **se calculan cada vez** con los datos registrados; no se guardan en una tabla.
 
-Por qué: como el balance del [conflicto 22](22-fecha-de-corte-balance.md), son resultados del momento y la BD no tiene tabla para ellos. Guardarlos crearía una segunda copia que podría descuadrarse con los datos, que es justo el riesgo que el [conflicto 05](05-saldo-fondo-calculado.md) pide controlar.
+Por qué: como el balance del [conflicto 22](22-fecha-de-corte-balance.md), son resultados del momento y la BD no tiene tabla para ellos. Guardarlos crearía una segunda copia que podría descuadrarse con los datos, que es justo el riesgo que el [conflicto 05](resueltos/05-saldo-fondo-calculado.md) pide controlar.
 
 ## Cambios por aplicar
 1. **Aplicación y BD:** ninguno.

@@ -15,7 +15,7 @@ Guarda centavos y muestra pesos enteros en todas las pantallas.
 - En Registrar Pago, el monto sugerido se muestra entero y, si no se cambia, se paga el valor exacto de la cuota.
 - En los módulos migrados después:
   - Balance, Flujo de Caja, Inicio y Reportes calculan con centavos y muestran enteros;
-  - el ahorro mensual de una meta se redondea hacia arriba al peso (decisión del [conflicto 15](15-ahorro-mensual-meta.md));
+  - el ahorro mensual de una meta se redondea hacia arriba al peso (decisión del [conflicto 15](resueltos/15-ahorro-mensual-meta.md));
   - el umbral de una alerta acepta decimales ("1,2" veces).
 
 *Revisado el 2026-11-13, con todos los módulos migrados.*
@@ -32,7 +32,7 @@ Decidido por Claude el 2026-11-13, por encargo de Santiago ("en base a las decis
 ## Solución decidida
 Se **guardan centavos** (`DECIMAL(12,2)`, RN04.1.3) y se **muestran pesos enteros** en todas las pantallas. El IEEE ("COP sin decimales") se entiende como la forma de mostrar.
 
-Por qué: el [conflicto 05](05-saldo-fondo-calculado.md) dejó el saldo guardado en la columna `DECIMAL(12,2)`, la tabla de amortización necesita centavos para que la suma de cuotas cuadre, y el [conflicto 15](15-ahorro-mensual-meta.md) ya muestra el ahorro mensual redondeado al peso.
+Por qué: el [conflicto 05](resueltos/05-saldo-fondo-calculado.md) dejó el saldo guardado en la columna `DECIMAL(12,2)`, la tabla de amortización necesita centavos para que la suma de cuotas cuadre, y el [conflicto 15](resueltos/15-ahorro-mensual-meta.md) ya muestra el ahorro mensual redondeado al peso.
 
 ## Cambios por aplicar
 1. **Aplicación y BD:** ninguno; ya funcionan así.
