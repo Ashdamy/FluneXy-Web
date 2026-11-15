@@ -101,8 +101,10 @@ export function crearMeta(datos) {
 }
 
 // RN09.3.8: editar no cambia el monto ahorrado (solo los aportes lo cambian).
-export function actualizarMeta(id, { nombre, montoObjetivo, fechaObjetivo }) {
-  metas = metas.map((meta) => (meta.id === Number(id) ? { ...meta, nombre, montoObjetivo, fechaObjetivo } : meta))
+// RN09.3.7 (conflicto 16): el fondo tambien se puede cambiar; los aportes ya
+// registrados conservan el fondo con que se hicieron.
+export function actualizarMeta(id, { nombre, montoObjetivo, fechaObjetivo, fondoId }) {
+  metas = metas.map((meta) => (meta.id === Number(id) ? { ...meta, nombre, montoObjetivo, fechaObjetivo, fondoId: fondoId ?? meta.fondoId } : meta))
 }
 
 // RN09.4.3 y RN09.4.6: solo cambia el estado; se conserva todo lo demas.

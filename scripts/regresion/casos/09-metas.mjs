@@ -97,7 +97,8 @@ ok('sin editar ni desactivar', !$('.btn-editar') && !$('.btn-desactivar'))` },
     js: `ok('franja', txt('.monto-saldo-franja') === '50% · $6M/$12M', txt('.monto-saldo-franja'))
 ok('valores precargados', $('#nombre-meta').value === 'Moto Nueva' && $('#monto-meta').value === '12.000.000')
 ok('meses restantes', txt('.chip-meses') === '6 meses restantes', txt('.chip-meses'))
-ok('sin campo de fondo (conflicto 16)', !$('.fila-fondo'))
+ok('lista de fondos activos (conflicto 16)', $$('.fila-fondo').length === 3, $$('.fila-fondo').length)
+ok('fondo actual marcado (Nequi)', txt('.fila-fondo.activa .nombre-fondo') === 'Nequi', txt('.fila-fondo.activa .nombre-fondo'))
 escribir('#monto-meta', '18.000.000'); await pausa(50)
 ok('recalcula el ahorro mensual (RN09.3.6)', txt('.c-monto') === '$2.000.000', txt('.c-monto'))
 ok('ahorro actual no cambia', txt('.meta-previa-monto') === '$1.000.000/mes')
@@ -109,6 +110,29 @@ const moto = $$('.tarjeta-meta').find((t) => t.querySelector('h3').textContent =
 ok('guarda el objetivo y conserva lo ahorrado (RN09.3.8)', moto && txt(moto.querySelector('.detalle-meta')) === '$6.000.000/ $18.000.000', moto && txt(moto.querySelector('.detalle-meta')))`,
   },
   { nombre: 'Editar meta inactiva', ruta: '/metas/5/editar', redirige: '/metas/5' },
+  {
+    nombre: 'Cambiar el fondo de la meta (conflicto 16)', ruta: '/metas/1/editar', h1: 'Editar Meta',
+    js: `clic($$('.fila-fondo').find((f) => txt(f.querySelector('.nombre-fondo')) === 'Efectivo')); await pausa(30)
+ok('se elige otro fondo', txt('.fila-fondo.activa .nombre-fondo') === 'Efectivo')
+clic('.btn-guardar'); await espera(() => location.pathname === '/metas')
+const { obtenerMeta } = await import('/src/datos/metas.js')
+ok('se guarda el fondo nuevo (RN09.3.7)', obtenerMeta(1).fondoId === 3, obtenerMeta(1).fondoId)
+ok('no cambia lo ahorrado (RN09.3.8)', obtenerMeta(1).montoAhorrado === 6000000)
+await espera(() => $$('.tarjeta-meta').length > 0)
+clic($$('.tarjeta-meta').find((t) => t.querySelector('h3').textContent === 'Moto Nueva')); await espera(() => $('.tile'))
+ok('el detalle muestra el fondo nuevo', $$('.tile strong')[2].textContent === 'Efectivo')`,
+  },
+  {
+    nombre: 'Meta con fondo inactivo', ruta: '/home',
+    js: `const [f, m] = await Promise.all(['fondos', 'metas'].map((x) => import('/src/datos/' + x + '.js')))
+f.desactivarFondo(2)
+clic('.navegacion-barra a[href="/metas"]'); await espera(() => $('.tarjeta-meta'))
+clic($$('.tarjeta-meta')[0].querySelector('[title="Editar"]')); await espera(() => $('.fila-fondo'))
+ok('el fondo inactivo no aparece', !$$('.nombre-fondo').some((n) => n.textContent === 'Nequi'))
+ok('queda marcado un fondo activo', txt('.fila-fondo.activa .nombre-fondo') === 'Bancolombia', txt('.fila-fondo.activa .nombre-fondo'))
+clic('.btn-guardar'); await espera(() => location.pathname === '/metas')
+ok('la meta sale del fondo inactivo', m.obtenerMeta(1).fondoId === 1, m.obtenerMeta(1).fondoId)`,
+  },
   {
     nombre: 'Aporte desde el detalle', ruta: '/metas/1', h1: 'Detalle de Meta',
     js: `clic('.aporte-banner'); await espera(() => location.pathname === '/pagos/registrar-aporte')

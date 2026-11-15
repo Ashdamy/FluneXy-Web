@@ -123,3 +123,61 @@ body.mod-meta-form .campo-fecha-meta-input input[type="date"] {
 .fund-card[role="button"] {
   cursor: pointer;
 }
+
+/* Lista de fondos en Editar Meta (conflicto 16). El prototipo solo la tiene en
+   Nueva Meta (body.mod-meta-crear); se copian sus reglas tal cual para Editar. */
+body.mod-meta-editar .lista-fondos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  width: 100%;
+}
+body.mod-meta-editar .fila-fondo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  font-family: var(--font-body);
+  text-align: left;
+}
+body.mod-meta-editar .fila-fondo > i {
+  font-size: 20px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+body.mod-meta-editar .info-fondo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+body.mod-meta-editar .nombre-fondo {
+  font-size: 14px;
+  font-weight: 600;
+  color: #94a3b8;
+  line-height: 18px;
+}
+body.mod-meta-editar .saldo-fondo {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 15px;
+}
+body.mod-meta-editar .fila-fondo.activa {
+  background-color: rgba(167, 139, 250, 0.10);
+  border-color: rgba(167, 139, 250, 0.40);
+}
+body.mod-meta-editar .fila-fondo.activa .nombre-fondo { color: #f1f5fa; }
+body.mod-meta-editar .fila-fondo.activa > i { color: #a78bfa; }
+body.mod-meta-editar .check-fondo {
+  margin-left: auto;
+  font-size: 24px;
+  color: transparent;
+  flex-shrink: 0;
+}
+body.mod-meta-editar .fila-fondo.activa .check-fondo { color: #ffffff; }

@@ -21,7 +21,7 @@ No se registra aquí el trabajo pendiente, es decir, lo que la documentación pi
 | [13](13-fondo-del-aporte.md) | Fondo de un aporte | RN09.3.7, `aportes.id_fondo` | Pagos, Metas | Decidido (opción 2, derivado), por aplicar |
 | [14](14-numeracion-rn11-1-2.md) | Código RN11.1.2 repetido | RN11.1.2 | Pagos | Abierto |
 | [15](15-ahorro-mensual-meta.md) | Cálculo del ahorro mensual de una meta | RN09.1.5, RN09.1.6, RN09.3.6 | Metas | Decidido (opción 1) |
-| [16](16-editar-fondo-meta.md) | Cambiar el fondo al editar una meta | RN09.3.7, HU09.3 | Metas | Decidido (opción 1, derivado), por aplicar |
+| [16](16-editar-fondo-meta.md) | Cambiar el fondo al editar una meta | RN09.3.7, HU09.3 | Metas | Aplicado (el fondo se cambia en Editar Meta) |
 | [17](17-categoria-meta.md) | Categoría de una meta | RN03.1.1, RN03.2.2, `categorias.aplica_a` | Metas | Decidido (opción 1, derivado), solo documentación |
 | [18](18-ahorrado-al-desactivar-meta.md) | Dónde queda lo ahorrado al desactivar una meta | RN05.0.1, RN09.4.6 | Metas, Pagos | Abierto |
 | [19](19-ajuste-fondo-inactivo.md) | Ajuste de saldo en un fondo inactivo | RN04.3.4, RN04.4.4 | Fondos | Aplicado (un fondo inactivo no se edita); falta HU04.3 en la documentación |

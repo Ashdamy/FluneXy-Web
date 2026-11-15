@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import CampoFecha from '../../componentes/CampoFecha.jsx'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
+import { listarFondos } from '../../datos/fondos.js'
 import { actualizarMeta, ahorroMensual, mesesRestantes, metasActivas, obtenerMeta, progresoMeta } from '../../datos/metas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { diaISO, formatoMesAnio } from '../../utilidades/fecha.js'
 import { formatoCorto, formatoPesos, leerPesos, PATRON_PESOS, pesosValidos } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
+import { ListaFondosMeta } from './CamposMeta.jsx'
 
 export default function EditarMeta() {
   useClaseBody('mod-meta-form mod-meta-editar')
@@ -24,6 +26,10 @@ function FormularioEditar({ meta }) {
   const navigate = useNavigate()
   const [monto, setMonto] = useState(meta.montoObjetivo.toLocaleString('es-CO'))
   const [fecha, setFecha] = useState(meta.fechaObjetivo)
+  // RN09.1.1 y RN04.4.4: solo fondos activos. Si el fondo actual quedo inactivo,
+  // se marca el primero activo para que la meta salga de ese fondo inactivo.
+  const fondos = listarFondos().filter((fondo) => fondo.activo)
+  const [fondoId, setFondoId] = useState(fondos.some((fondo) => fondo.id === meta.fondoId) ? meta.fondoId : fondos[0]?.id ?? meta.fondoId)
   const progreso = progresoMeta(meta)
   const actual = ahorroMensual(meta)
 
@@ -41,8 +47,8 @@ function FormularioEditar({ meta }) {
     elements.monto.setCustomValidity(!monto || leerPesos(monto) > 0 ? '' : 'El monto debe ser mayor a cero')
     // RN09.3.5: fecha objetivo hoy o posterior (atributo min).
     if (!evento.target.reportValidity()) return
-    // RN09.3.8: no cambia el monto ahorrado. El fondo no se edita (conflicto 16, como el prototipo).
-    actualizarMeta(meta.id, { nombre: elements.nombre.value.trim(), montoObjetivo: valor, fechaObjetivo: fecha })
+    // RN09.3.8: no cambia el monto ahorrado. RN09.3.7: los aportes futuros usan el fondo elegido.
+    actualizarMeta(meta.id, { nombre: elements.nombre.value.trim(), montoObjetivo: valor, fechaObjetivo: fecha, fondoId })
     navigate('/metas')
   }
 
@@ -108,6 +114,13 @@ function FormularioEditar({ meta }) {
               {/* ponytail: "Alcanzable" fijo como en el prototipo; la documentacion no define el criterio */}
               <span className="chip chip-alcanzable"><i className="ph ph-check"></i>Alcanzable</span>
             </div>
+            {/* Conflicto 16: el fondo se puede cambiar (RN09.3.7), con la misma lista de Nueva Meta. */}
+            {fondos.length > 0 && (
+              <section className="grupo-campo campo-fondos">
+                <label>FONDO DE AHORRO</label>
+                <ListaFondosMeta fondos={fondos} elegido={fondoId} onElegir={setFondoId} />
+              </section>
+            )}
           </div>
           <div className="meta-panel-col">
             <aside className="meta-panel-previa">

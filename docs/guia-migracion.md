@@ -221,3 +221,10 @@ Las 4 páginas marcan "Mi perfil" en la barra lateral, como decidió Santiago: `
 **Por qué:** revierte la sección "Fondos: Editar en fondos inactivos". Santiago decidió que un fondo inactivo no se edita, porque los fondos no se reactivan y cambiar su saldo crearía un movimiento en un fondo inactivo (RN04.4.4). Ahora Fondos se comporta como Activos, Pasivos, Movimientos, Plantillas y Metas. La única excepción es Alertas (conflicto 26), porque una alerta se reactiva desde Editar.
 
 **Concepto de React:** *redirigir desde la ruta.* `EditarFondo` devuelve `<Navigate to={'/fondos/' + id} replace />` cuando el fondo está inactivo. Así, aunque alguien escriba la URL a mano, no llega al formulario. `replace` hace que el botón "Atrás" del navegador no vuelva a la URL bloqueada.
+
+## Metas: cambiar el fondo al editar (conflicto 16)
+**Archivos:** `paginas/metas/EditarMeta.jsx`, `datos/metas.js` (`actualizarMeta` guarda `fondoId`) y `ajustes-react.css` (estilos de la lista de fondos para `mod-meta-editar`, copiados de los de Nueva Meta).
+
+**Por qué:** RN09.3.7 permite cambiar el fondo de una meta; los aportes futuros salen del fondo nuevo y los anteriores conservan el suyo. Solo se ofrecen fondos activos (RN09.1.1, RN04.4.4). Si el fondo de la meta quedó inactivo, viene marcado el primer fondo activo, así la meta no queda pegada a un fondo inactivo.
+
+**Concepto de React:** *reutilizar un componente en otra pantalla.* `ListaFondosMeta` (de `CamposMeta.jsx`) es el mismo que usa Nueva Meta; solo cambia el estado que recibe (`elegido` y `onElegir`). El CSS del prototipo estaba escrito solo para Nueva Meta (`body.mod-meta-crear`), así que en `ajustes-react.css` se copiaron sus reglas para `body.mod-meta-editar`, sin tocar los CSS originales.
