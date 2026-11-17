@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { listarHistorial } from '../../datos/pagos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
@@ -19,8 +19,6 @@ export default function HistorialPagos() {
   useClaseBody('mod-pagos')
   useTituloPagina('Historial de Pagos')
   const navigate = useNavigate()
-  // Confirmacion que deja el formulario al registrar (navigate con state).
-  const aviso = useLocation().state?.aviso
   const [periodo, setPeriodo] = useState('dias30')
   const filas = listarHistorial().filter((fila) => PERIODOS[periodo].incluye(fila.fecha))
 
@@ -40,12 +38,6 @@ export default function HistorialPagos() {
   return (
     <>
       <EncabezadoPagina titulo="Historial de Pagos" subtitulo="Pagos y aportes registrados" />
-      {aviso && (
-        <section className="aviso-pasivos-cuotas" role="status">
-          <span className="punto-aviso"></span>
-          <span>{aviso}</span>
-        </section>
-      )}
       {selectorPeriodo}
       {filas.length === 0 ? (
         <>

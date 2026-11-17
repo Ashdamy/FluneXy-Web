@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 62 pendientes (23 conflictos, 1 error, 36 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
+Total: 60 pendientes (21 conflictos, 1 error, 36 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -18,13 +18,11 @@ Total: 62 pendientes (23 conflictos, 1 error, 36 de diseño, 1 de backend, 1 de 
 | Fondos, Activos, Pasivos, Metas | El botón "Todos" o "Todas" de los listados es decorativo, como en el prototipo: falta el diseño del menú | diseño | no |
 | Movimientos | Editar Movimiento solo tiene el diseño de un gasto: el monto del encabezado ("Monto actual") y la etiqueta del tipo se ven en rojo también cuando es un ingreso. Con el tipo editable (conflicto 08) se nota más | diseño | no |
 | Movimientos | El filtro de Mis Movimientos (RN05.5.3) es decorativo, como en el prototipo: falta el diseño del menú de filtros | diseño | no |
-| Plantillas | [07](conflictos/07-plantilla-vencida.md): plantilla vencida o inactiva (RN06.0.6) | conflicto | no |
 | Plantillas | [09](conflictos/09-descripcion-plantilla.md): descripción de plantillas sin campo en el prototipo (RN06.1.7) | conflicto | no |
 | Plantillas | Las ejecuciones automáticas (RN06.0.9) necesitan un proceso del backend; hoy los contadores son datos fijos | diseño | no |
 | Pasivos | [01](conflictos/01-fecha-inicio-pasivo.md): fecha de inicio de un pasivo ya amortizado (RN08.1.7, RN08.1.11) | conflicto | no |
 | Pasivos | [02](conflictos/02-fecha-al-editar-pasivo.md): editar un pasivo antiguo obliga a cambiar su fecha (RN08.3.7) | conflicto | no |
 | Cuotas, Metas | [10](conflictos/10-cuotas-para-metas.md): cuotas para metas (CU10.2). Decidido por Santiago: error de la documentación; las metas tienen aportes, no cuotas. La aplicación no cambia; falta corregir CU10.2, HU10.1-10.3, HU11.6 y RN12.5.1/12.5.3 | conflicto | no |
-| Pagos, Metas | [13](conflictos/13-fondo-del-aporte.md): fondo de un aporte (RN09.3.7, `aportes.id_fondo`). Decidido por Claude (derivado de 16), por revisar: el aporte sale siempre del fondo de la meta | conflicto | no |
 | Pagos | [14](conflictos/14-numeracion-rn11-1-2.md): código RN11.1.2 repetido | conflicto | no |
 | Metas | [11](conflictos/11-descripcion-meta.md): descripción de una meta (IEEE frente a HU09.1 y la BD). Decidido por Claude (derivado de 10), por revisar: sin descripción; la "descripción" del IEEE es el nombre | conflicto | no |
 | Metas | [17](conflictos/17-categoria-meta.md): categoría de una meta (RN03.1.1 frente a la BD). Decidido por Claude (derivado de 10), por revisar: las metas no tienen categoría | conflicto | no |
@@ -69,7 +67,7 @@ Total: 62 pendientes (23 conflictos, 1 error, 36 de diseño, 1 de backend, 1 de 
 | Soporte, Legal | Las páginas estáticas no tienen enlace de vuelta a la aplicación (el logo de Política apunta a "#"), como en el prototipo. La página de soporte no lista las preguntas frecuentes de la BD; es solo un formulario de contacto | diseño | no |
 | Todos | [12](conflictos/12-decimales-en-pesos.md): pesos con o sin decimales (IEEE 3.13.2, RN04.1.3). Decidido por Claude (derivado de 15), por revisar: se guardan centavos y se muestran pesos enteros | conflicto | no |
 | Todos | **Reactivar registros inactivos.** Alertas ya se reactiva con Editar y el interruptor (conflicto 26, HU15.4). **Fondos y Plantillas: aplicado el 2026-11-17** con el diseño de Figma (botón en el detalle del inactivo y modal de confirmación; una plantilla vencida pasa por Editar Plantilla para elegir una fecha fin nueva). Faltan Activos, Pasivos, Metas y Movimientos, que no tienen diseño ni regla que lo pida | diseño | no |
-| Todos | Mensajes de confirmación de crear, editar y desactivar (por ejemplo HU09.1 paso 14, HU09.3 paso 13, HU09.4 paso 12). **Aplicados el 2026-11-17** con el diseño de Figma en Fondos, Movimientos, Plantillas, Activos, Pasivos, Metas, Alertas y Usuario (ver [guía](guia-migracion.md)). Faltan dos: Pagos, que sigue con su aviso propio en el historial y se revisa con Registrar Aporte, y Autenticación ("cuenta creada" y "contraseña actualizada"), que se hace con el rediseño | diseño | no |
+| Todos | Mensajes de confirmación de crear, editar y desactivar (por ejemplo HU09.1 paso 14, HU09.3 paso 13, HU09.4 paso 12). **Aplicados el 2026-11-17** con el diseño de Figma en Fondos, Movimientos, Plantillas, Activos, Pasivos, Metas, Alertas y Usuario, y en Pagos (pago y aporte; reemplaza el aviso que salía en el historial). Ver [guía](guia-migracion.md). Falta Autenticación ("cuenta creada" y "contraseña actualizada"), que se hace con el rediseño | diseño | no |
 | Todos | La ruta de página no encontrada ("*") sigue con el texto temporal "Página en construcción": el prototipo no tiene diseño de error 404 | diseño | no |
 
 ## Números en pantalla que no son calculados

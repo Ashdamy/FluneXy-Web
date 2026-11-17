@@ -373,3 +373,83 @@ body.mod-fondos .chip-estado.inactivo .punto,
 body.mod-plantilla-detalle .chip-estado.inactivo .punto {
   background-color: var(--slate-400);
 }
+
+/* Registrar Aporte con el fondo de la meta (conflicto 13). Figma "MOD11 · S3 ·
+   Registrar Aporte (Fondo fijo)" y "(Fondo inactivo)": la tarjeta usa la de
+   la lista de fondos (.fondo-pago-item), pero no se elige; a la derecha va un
+   candado o, si el fondo esta inactivo, el chip gris "Inactivo". */
+.fondo-pago-item.fondo-fijo-aporte {
+  cursor: default;
+}
+
+.fondo-fijo-aporte .candado-fondo-fijo,
+.fondo-fijo-aporte .chip-fondo-inactivo {
+  margin-left: auto;
+}
+
+.fondo-pago-item .candado-fondo-fijo i {
+  font-size: 18px;
+  color: var(--slate-500);
+}
+
+.fondo-fijo-aporte .chip-fondo-inactivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  background-color: rgba(148, 163, 184, 0.12);
+  color: var(--slate-400);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fondo-fijo-aporte .chip-fondo-inactivo .punto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--slate-400);
+}
+
+.aviso-fondo-inactivo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  background-color: rgba(251, 191, 36, 0.06);
+}
+
+.aviso-fondo-inactivo .icono-aviso-fondo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: rgba(251, 191, 36, 0.12);
+  color: var(--amber);
+  font-size: 18px;
+}
+
+.aviso-fondo-inactivo strong {
+  display: block;
+  color: var(--amber);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.aviso-fondo-inactivo p {
+  margin: 2px 0 0;
+  color: var(--slate-400);
+  font-size: 12px;
+}
+
+/* Boton deshabilitado (Registrar Aporte con el fondo inactivo). */
+.acciones-formulario .btn-guardar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

@@ -10,12 +10,10 @@ No se registra aquí el trabajo pendiente, es decir, lo que la documentación pi
 | [02](02-fecha-al-editar-pasivo.md) | Editar un pasivo antiguo obliga a cambiar su fecha | RN08.3.7, RN08.3.3 | Pasivos | Abierto |
 | [04](04-movimientos-automaticos-fondo.md) | Movimientos de saldo inicial y de ajuste frente a la BD | RN04.1.4, RN04.3.4, `ck_monto_movimiento` | Fondos, Movimientos | Abierto |
 | [06](06-texto-requisitos-contrasena.md) | Texto de requisitos de la contraseña | RN01.3.5, RN02.1.2 | Autenticación | Decidido (opción 1), por aplicar |
-| [07](07-plantilla-vencida.md) | Plantilla vencida o inactiva | RN06.0.6 | Plantillas | Abierto |
 | [09](09-descripcion-plantilla.md) | Descripción de plantillas sin campo en el prototipo | RN06.1.7, `plantillas.descripcion` | Plantillas | Abierto |
 | [10](10-cuotas-para-metas.md) | Cuotas para metas | CU10.2, HU10.1, HU10.3, `cuotas.id_pasivo` | Cuotas, Metas | Decidido (opción 1), falta corregir la documentación |
 | [11](11-descripcion-meta.md) | Descripción de una meta | IEEE, HU09.1, tabla `metas` | Metas | Decidido (opción 1, derivado), solo documentación |
 | [12](12-decimales-en-pesos.md) | Pesos con o sin decimales | IEEE 3.13.2, RN04.1.3, `DECIMAL(12,2)` | Todos | Decidido (opción 1, derivado), solo documentación |
-| [13](13-fondo-del-aporte.md) | Fondo de un aporte | RN09.3.7, `aportes.id_fondo` | Pagos, Metas | Decidido (opción 2, derivado), por aplicar |
 | [14](14-numeracion-rn11-1-2.md) | Código RN11.1.2 repetido | RN11.1.2 | Pagos | Abierto |
 | [17](17-categoria-meta.md) | Categoría de una meta | RN03.1.1, RN03.2.2, `categorias.aplica_a` | Metas | Decidido (opción 1, derivado), solo documentación |
 | [18](18-ahorrado-al-desactivar-meta.md) | Dónde queda lo ahorrado al desactivar una meta | RN05.0.1, RN09.4.6 | Metas, Pagos | Abierto |
@@ -35,7 +33,9 @@ Conflictos ya decididos y aplicados en la aplicación. Se guardan en [resueltos/
 |---|---|---|---|
 | [03](resueltos/03-registro-verificacion-codigo.md) | Registro con verificación de código | Registro sin código de verificación; correo repetido no pasa | Texto de ayuda del correo y mensaje de confirmación: ya tienen diseño (rediseño de Figma), por aplicar |
 | [05](resueltos/05-saldo-fondo-calculado.md) | Saldo del fondo calculado o almacenado | Saldo guardado; datos de ejemplo cuadrados; consulta de control | Transacción en el backend |
+| [07](resueltos/07-plantilla-vencida.md) | Plantilla vencida o inactiva | Queda inactiva en los datos y se muestra "Vencida" | Aclaración opcional en MOD06 (documentación) |
 | [08](resueltos/08-tipo-al-editar.md) | Cambiar el tipo al editar un movimiento o una plantilla | El tipo se cambia al editar movimientos y plantillas | — |
+| [13](resueltos/13-fondo-del-aporte.md) | Fondo de un aporte | El aporte sale siempre del fondo de la meta (decidido por Claude, por revisar) | — |
 | [15](resueltos/15-ahorro-mensual-meta.md) | Cálculo del ahorro mensual de una meta | Ahorro mensual = lo que falta ÷ meses restantes | — |
 | [16](resueltos/16-editar-fondo-meta.md) | Cambiar el fondo al editar una meta | El fondo de la meta se cambia en Editar Meta | — |
 | [19](resueltos/19-ajuste-fondo-inactivo.md) | Ajuste de saldo en un fondo inactivo | Un fondo inactivo no se edita | Agregar "el fondo debe estar activo" a HU04.3 (documentación) |

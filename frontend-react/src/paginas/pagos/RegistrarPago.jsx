@@ -5,8 +5,10 @@ import { listarFondos, obtenerFondo } from '../../datos/fondos.js'
 import { abonadoACuota, errorPago, registrarPago } from '../../datos/pagos.js'
 import { categoriaPasivo, maximoAPagar, obtenerPasivo, proximaCuota, saldoTrasPago } from '../../datos/pasivos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { formatoFecha } from '../../utilidades/fecha.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos, leerPesos, pesosValidos, redondear } from '../../utilidades/moneda.js'
 import { CampoMonto, ListaFondosPago } from './CamposPago.jsx'
 
@@ -32,6 +34,7 @@ export default function RegistrarPago() {
 
 function FormularioPago({ pasivo, cuota, fondos }) {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const [fondoId, setFondoId] = useState(fondos[0].id)
   const [anticipado, setAnticipado] = useState(false)
   // Lo que falta de la cuota, sin pasar de lo que falta de la deuda. El campo lo
@@ -59,8 +62,8 @@ function FormularioPago({ pasivo, cuota, fondos }) {
     const estado = despues.cuotasPagadas > pasivo.cuotasPagadas
       ? `${textoCuota} pagada`
       : `${textoCuota}: faltan ${formatoPesos(redondear(cuota.valorCuota - abonado - valor))}`
-    const aviso = `${anticipado ? 'Pago anticipado' : 'Pago'} registrado. ${estado}. Saldo del pasivo: ${formatoPesos(despues.saldoActual)}. Se descontó de ${obtenerFondo(fondoId).nombre}.`
-    navigate('/pagos/historial', { state: { aviso } })
+    const detalle = `${estado}. Saldo del pasivo: ${formatoPesos(despues.saldoActual)}. Se descontó de ${obtenerFondo(fondoId).nombre}.`
+    mostrarMensaje(MENSAJES.pagoRegistrado(anticipado, detalle), '/pagos/historial')
   }
 
   return (

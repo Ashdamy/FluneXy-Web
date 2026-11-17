@@ -38,6 +38,13 @@ export const MENSAJES = {
   alertaActualizada: { titulo: 'Alerta actualizada correctamente', texto: GUARDADO },
   alertaDesactivada: { titulo: 'Alerta desactivada correctamente', texto: DESACTIVADO },
 
+  // Pagos y aportes: la segunda linea cuenta el impacto (HU11.1, HU11.2, HU11.3 y HU11.6).
+  pagoRegistrado: (anticipado, detalle) => ({
+    titulo: anticipado ? 'Pago anticipado registrado correctamente' : 'Pago registrado correctamente',
+    texto: detalle,
+  }),
+  aporteRegistrado: (detalle) => ({ titulo: 'Aporte registrado correctamente', texto: detalle }),
+
   perfilActualizado: { titulo: 'Información actualizada correctamente', texto: GUARDADO },
   contrasenaActualizada: { titulo: 'Contraseña actualizada correctamente', texto: 'Úsala la próxima vez que inicies sesión.' },
 }

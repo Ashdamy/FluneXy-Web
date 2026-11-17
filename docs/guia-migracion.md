@@ -278,3 +278,14 @@ Las 4 páginas marcan "Mi perfil" en la barra lateral, como decidió Santiago: `
 **Concepto de React:** *leer la URL con useSearchParams.* `EditarPlantilla` lee `?reactivar=1` con `useSearchParams()`. Así, el mismo formulario sirve para editar y para reactivar, sin crear una página nueva.
 
 **Comparación con el prototipo:** el detalle de un fondo o una plantilla activos no cambia. La regresión completa da 625/625 y 501/501, con 30 comprobaciones nuevas.
+
+## Pagos: el aporte sale del fondo de la meta (conflicto 13)
+**Archivos:** `paginas/pagos/RegistrarAporte.jsx`, `paginas/pagos/RegistrarPago.jsx`, `paginas/pagos/HistorialPagos.jsx`, `utilidades/mensajes.js`, `ajustes-react.css` y `scripts/regresion/casos/08-pagos.mjs`.
+
+**Por qué:** RN09.3.7 dice que los aportes salen del fondo asociado a la meta, y con el conflicto 16 el fondo ya se cambia en Editar Meta. Por eso Registrar Aporte ya no muestra la lista para elegir fondo, sino una tarjeta fija, como en Figma ("MOD11 · S3 · Registrar Aporte (Fondo fijo)"): "Fondo de la meta: Nequi · $380.000", con un candado. Si ese fondo está inactivo ("(Fondo inactivo)" en Figma), la tarjeta muestra el chip "Inactivo", aparece un aviso para cambiarlo en Editar Meta y el botón queda deshabilitado (RN04.4.4). Si el fondo no tiene saldo suficiente, se rechaza como antes (RN05.0.1).
+
+De paso, Registrar Pago y Registrar Aporte usan el mensaje de confirmación del sistema, en lugar del aviso que salía arriba del historial. El texto es el mismo: el impacto del pago o del aporte.
+
+**Concepto de React:** *renderizado condicional.* La misma tarjeta muestra el candado o el chip "Inactivo" según `fondo.activo` (con `? :`), y el aviso solo se dibuja si el fondo está inactivo (con `&&`). El botón recibe `disabled={!fondo.activo}`: React pone o quita el atributo según el valor.
+
+**Comparación con el prototipo:** el prototipo tenía la lista de fondos; ahora la tarjeta reutiliza su clase (`fondo-pago-item`), así que se ve igual que un fondo de esa lista. El resto de la pantalla no cambia.
