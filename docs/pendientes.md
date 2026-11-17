@@ -9,8 +9,8 @@ Total: 63 pendientes (23 conflictos, 1 error, 37 de diseño, 1 de backend, 1 de 
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
-| Autenticación | Registro (conflicto 03, resuelto): falta definir el texto de ayuda del correo ("Usaremos este correo para verificar tu cuenta.", que ya no aplica) y el mensaje de confirmación del registro | diseño | no |
-| Autenticación | [06](conflictos/06-texto-requisitos-contrasena.md): texto de requisitos de la contraseña (RN01.3.5, RN02.1.2) | conflicto | no |
+| Autenticación | **Rediseño de Figma, por aplicar.** Santiago eligió el 2026-11-17 que las 9 pantallas de "Cambios v2 · MOD01 - Autenticación (Rediseño)" reemplazan la Autenticación actual: pantalla dividida con panel a la izquierda y formulario a la derecha. Desde ahí el aspecto de Autenticación sale de Figma, no del prototipo HTML. Incluye el texto de ayuda del correo, el aviso de correo repetido debajo del campo y el toast "¡Cuenta creada!" (conflicto 03, resuelto). La recuperación usa "código", no "enlace" (ver [decisiones](decisiones-implementacion.md)) | diseño | no |
+| Autenticación | [06](conflictos/06-texto-requisitos-contrasena.md): texto de requisitos de la contraseña (RN01.3.5, RN02.1.2). Decidido (opción 1), por aplicar en Figma y en la aplicación | conflicto | no |
 | Fondos, Movimientos | [04](conflictos/04-movimientos-automaticos-fondo.md): movimientos de saldo inicial y ajuste frente a `ck_monto_movimiento`. Además, hoy esos movimientos se suman como ingresos y gastos en Flujo de Caja, Inicio y el reporte de Flujo | conflicto | no |
 | Fondos | Saldo de los fondos (conflicto 05, resuelto): en el backend, guardar cada movimiento, pago o aporte y actualizar `saldo_actual` en una misma transacción | backend | no |
 | Fondos | Fondo inactivo (conflicto 19, resuelto): agregar a las precondiciones de HU04.3 que el fondo debe estar activo | documentación | no |

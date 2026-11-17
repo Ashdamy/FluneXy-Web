@@ -22,6 +22,13 @@ Sigue el prototipo: Crear cuenta lleva a la pantalla de verificación, y de ahí
 ## Estado
 Decidido por Santiago el 2026-11-13: opción 1. **Aplicado el 2026-11-15** (puntos 1, 2 y 5); quedan el texto de ayuda del correo (punto 3) y el mensaje de confirmación (punto 4), que dependen de diseño.
 
+**Actualización del 2026-11-17:** ya hay diseño para los puntos 3 y 4, en el rediseño de Autenticación de Figma (sección "Cambios v2 · MOD01 - Autenticación (Rediseño)"), que Santiago eligió como diseño de Autenticación:
+- Texto de ayuda del correo: "Lo usarás para iniciar sesión." ("MOD02 · S1 · Registro (Rediseño)", id 3186:8231).
+- Correo repetido: aviso debajo del campo, "Ya existe una cuenta con este correo", con el panel de caminos posibles ("MOD02 · S1b · Registro (Correo ya registrado) (Rediseño)", id 3186:8300). Reemplaza al recuadro de la S8.
+- Mensaje de confirmación: toast "¡Cuenta creada!" en Iniciar sesión ("MOD01 · S1b · Iniciar Sesión (Cuenta Creada) (Rediseño)", id 3186:8159).
+
+Quedan por aplicar en la aplicación junto con el rediseño.
+
 ## Solución decidida
 - **El código de verificación es solo para recuperar la contraseña** (HU01.3: Recuperar contraseña → código → Nueva contraseña).
 - **Al crear la cuenta no se envía ningún código.** La BD revisa si el correo ya está registrado (RN02.1.1):

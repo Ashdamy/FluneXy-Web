@@ -28,4 +28,14 @@ En las dos últimas la pantalla pide menos de lo que se valida.
 **Recomendación (no es una decisión):** opción 1.
 
 ## Estado
-Abierto hasta que el equipo decida.
+Decidido por Santiago el 2026-11-17: opción 1. Por aplicar.
+
+## Solución decidida
+La aplicación valida la regla completa de RN01.3.5 y RN02.1.2, y la pantalla dice lo mismo que se valida:
+
+> Mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial.
+
+## Cambios por aplicar
+1. **Figma:** cambiar el texto de requisitos de "MOD01 · S5 · Nueva Contraseña (Rediseño)" (id 3186:8469), que hoy repite el texto del prototipo.
+2. **Aplicación:** el mismo texto en Nueva Contraseña (recuperación) y Cambiar Contraseña (Usuario). Registro se hace con el rediseño de Figma.
+3. **Documentación:** ninguno; la regla ya está bien escrita.

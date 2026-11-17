@@ -9,7 +9,7 @@ No se registra aquí el trabajo pendiente, es decir, lo que la documentación pi
 | [01](01-fecha-inicio-pasivo.md) | Fecha de inicio de un pasivo ya amortizado | RN08.1.7, RN08.1.11 | Pasivos | Abierto |
 | [02](02-fecha-al-editar-pasivo.md) | Editar un pasivo antiguo obliga a cambiar su fecha | RN08.3.7, RN08.3.3 | Pasivos | Abierto |
 | [04](04-movimientos-automaticos-fondo.md) | Movimientos de saldo inicial y de ajuste frente a la BD | RN04.1.4, RN04.3.4, `ck_monto_movimiento` | Fondos, Movimientos | Abierto |
-| [06](06-texto-requisitos-contrasena.md) | Texto de requisitos de la contraseña | RN01.3.5, RN02.1.2 | Autenticación | Abierto |
+| [06](06-texto-requisitos-contrasena.md) | Texto de requisitos de la contraseña | RN01.3.5, RN02.1.2 | Autenticación | Decidido (opción 1), por aplicar |
 | [07](07-plantilla-vencida.md) | Plantilla vencida o inactiva | RN06.0.6 | Plantillas | Abierto |
 | [09](09-descripcion-plantilla.md) | Descripción de plantillas sin campo en el prototipo | RN06.1.7, `plantillas.descripcion` | Plantillas | Abierto |
 | [10](10-cuotas-para-metas.md) | Cuotas para metas | CU10.2, HU10.1, HU10.3, `cuotas.id_pasivo` | Cuotas, Metas | Decidido (opción 1), falta corregir la documentación |
@@ -33,7 +33,7 @@ Conflictos ya decididos y aplicados en la aplicación. Se guardan en [resueltos/
 
 | # | Conflicto | Decisión | Qué queda |
 |---|---|---|---|
-| [03](resueltos/03-registro-verificacion-codigo.md) | Registro con verificación de código | Registro sin código de verificación; correo repetido no pasa | Texto de ayuda del correo y mensaje de confirmación (diseño) |
+| [03](resueltos/03-registro-verificacion-codigo.md) | Registro con verificación de código | Registro sin código de verificación; correo repetido no pasa | Texto de ayuda del correo y mensaje de confirmación: ya tienen diseño (rediseño de Figma), por aplicar |
 | [05](resueltos/05-saldo-fondo-calculado.md) | Saldo del fondo calculado o almacenado | Saldo guardado; datos de ejemplo cuadrados; consulta de control | Transacción en el backend |
 | [08](resueltos/08-tipo-al-editar.md) | Cambiar el tipo al editar un movimiento o una plantilla | El tipo se cambia al editar movimientos y plantillas | — |
 | [15](resueltos/15-ahorro-mensual-meta.md) | Cálculo del ahorro mensual de una meta | Ahorro mensual = lo que falta ÷ meses restantes | — |

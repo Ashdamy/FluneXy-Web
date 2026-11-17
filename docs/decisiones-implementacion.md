@@ -2,6 +2,15 @@
 
 Decisiones tomadas en la migración a React donde la documentación no da una respuesta. Cada una indica la regla relacionada. Los conflictos entre documentos están en [conflictos/](conflictos/README.md).
 
+## Autenticación
+
+| Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
+|---|---|---|---|
+| Diseño de Autenticación | — | Las pantallas de Autenticación se harán como el rediseño de Figma ("Cambios v2 · MOD01 - Autenticación (Rediseño)"), no como el prototipo HTML. En la regresión, esas pantallas dejan de compararse con el prototipo | Decidió Santiago el 2026-11-17 |
+| Recuperar contraseña con código | RN01.3.2 a RN01.3.8, RN01.6.1 a RN01.6.4 | Se envía un código de 6 dígitos; el botón dice "Enviar código" y no "Enviar enlace de recuperación" | Decidió Santiago el 2026-11-17. Todas las reglas hablan de código; "enlace" solo aparece en el paso 4 del caso de uso, que se toma como error de la documentación |
+| Correo ya registrado | RN02.1.5 | Aviso debajo del campo: "Ya existe una cuenta con este correo" | Decidió Santiago el 2026-11-17, con el rediseño (reemplaza al recuadro de la S8) |
+| Error al iniciar sesión | RN01.5.1, RN01.5.4 | Solo el mensaje general, sin decir si falló el correo o la contraseña | Las reglas piden no revelar información de las credenciales |
+
 ## Pagos
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
