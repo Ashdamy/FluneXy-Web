@@ -55,7 +55,8 @@ export function DiaEjecucion({ valor, onCambiar }) {
 }
 
 // Fechas de inicio y fin. Al hacer clic en el campo se abre el calendario nativo.
-export function Vigencia({ inicio, fin, onInicio, onFin }) {
+// minFin: fecha fin minima extra (al reactivar una plantilla vencida, hoy).
+export function Vigencia({ inicio, fin, onInicio, onFin, minFin }) {
   const abrirCalendario = (evento) => evento.target.showPicker?.()
   return (
     <section className="fila-fechas">
@@ -85,7 +86,7 @@ export function Vigencia({ inicio, fin, onInicio, onFin }) {
             name="fin"
             aria-label="Fecha fin"
             required
-            min={inicio}
+            min={minFin && minFin > inicio ? minFin : inicio}
             value={fin}
             onChange={(evento) => onFin(evento.target.value)}
             onClick={abrirCalendario}

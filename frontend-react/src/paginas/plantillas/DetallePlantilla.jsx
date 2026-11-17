@@ -3,14 +3,14 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { obtenerFondo } from '../../datos/fondos.js'
 import { iconoCategoria } from '../../datos/movimientos.js'
-import { desactivarPlantilla, obtenerPlantilla, RECURRENCIAS, resumenPlantilla, tituloPlantilla } from '../../datos/plantillas.js'
+import { desactivarPlantilla, obtenerPlantilla, reactivarPlantilla, RECURRENCIAS, resumenPlantilla, tituloPlantilla } from '../../datos/plantillas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoFecha, formatoFechaLarga } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
-import ModalDesactivarPlantilla from './ModalDesactivarPlantilla.jsx'
+import ModalDesactivarPlantilla, { ModalReactivarPlantilla } from './ModalDesactivarPlantilla.jsx'
 
 export default function DetallePlantilla() {
   const navigate = useNavigate()
@@ -34,6 +34,18 @@ export default function DetallePlantilla() {
     mostrarMensaje(MENSAJES.plantillaDesactivada, '/plantillas')
   }
 
+  // Si la fecha fin ya paso, reactivarla tal cual la dejaria inactiva otra
+  // vez (RN06.0.6): se abre Editar Plantilla para elegir una fecha fin nueva.
+  function confirmarReactivar() {
+    if (resumen.vencida) {
+      navigate(`/plantillas/${plantilla.id}/editar?reactivar=1`)
+      return
+    }
+    reactivarPlantilla(plantilla.id)
+    setConfirmando(false)
+    mostrarMensaje(MENSAJES.plantillaReactivada)
+  }
+
   return (
     <>
       <EncabezadoPagina titulo={tituloPlantilla(plantilla)} subtitulo={`Detalle de la plantilla · ${plantilla.categoria.toUpperCase()}`} />
@@ -51,7 +63,7 @@ export default function DetallePlantilla() {
           <span className="label-hero">MONTO POR EJECUCIÓN</span>
           <strong className="monto-hero-plantilla">{esIngreso ? '+' : '-'}{formatoPesos(plantilla.monto)}</strong>
         </div>
-        <span className="chip-estado">
+        <span className={plantilla.activo ? 'chip-estado' : 'chip-estado inactivo'}>
           <span className="punto"></span>
           {estado}
         </span>
@@ -107,7 +119,15 @@ export default function DetallePlantilla() {
         </div>
         <small>{resumen.total} ejecuciones × {formatoPesos(plantilla.monto)}</small>
       </section>
-      {/* RN06.2.2 y RN06.3.2: una plantilla inactiva no se edita ni se vuelve a desactivar. */}
+      {/* RN06.2.2 y RN06.3.2: una plantilla inactiva no se edita ni se vuelve a desactivar.
+          Solo se reactiva (Figma "MOD06 · S3b · Detalle de Plantilla (Inactiva con Reactivar)"). */}
+      {!plantilla.activo && (
+        <div className="acciones-detalle">
+          <button type="button" className="btn-editar-plantilla boton-reactivar" onClick={() => setConfirmando(true)}>
+            <i className="ph ph-arrows-clockwise"></i>Reactivar Plantilla
+          </button>
+        </div>
+      )}
       {plantilla.activo && (
         <div className="acciones-detalle">
           <button type="button" className="btn-editar-plantilla" onClick={() => navigate(`/plantillas/${plantilla.id}/editar`)}>
@@ -118,8 +138,11 @@ export default function DetallePlantilla() {
           </button>
         </div>
       )}
-      {confirmando && (
+      {confirmando && plantilla.activo && (
         <ModalDesactivarPlantilla plantilla={plantilla} onCancelar={() => setConfirmando(false)} onConfirmar={confirmarDesactivar} />
+      )}
+      {confirmando && !plantilla.activo && (
+        <ModalReactivarPlantilla plantilla={plantilla} onCancelar={() => setConfirmando(false)} onConfirmar={confirmarReactivar} />
       )}
     </>
   )

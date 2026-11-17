@@ -263,3 +263,18 @@ Las 4 páginas marcan "Mi perfil" en la barra lateral, como decidió Santiago: `
 **Concepto de React:** *useEffect con limpieza.* El temporizador de 5 segundos se crea en un `useEffect`, y la función que devuelve el efecto (`clearTimeout`) lo cancela si el mensaje se cierra antes o llega otro. Sin esa limpieza, un temporizador viejo podría cerrar el mensaje nuevo. Otro detalle: cada navegación tiene su `location.key`. Al cerrar el mensaje se guarda esa key, así que el mismo mensaje no vuelve a salir, pero el de la siguiente navegación (otra key) sí.
 
 **Comparación con el prototipo:** no cambia el DOM de ninguna página; el toast solo aparece después de guardar. La regresión completa sigue igual (569/569 y 465/465) y los 26 casos nuevos pasan.
+
+## Fondos y Plantillas: reactivar
+**Archivos nuevos:** `paginas/fondos/ModalReactivarFondo.jsx` y `scripts/regresion/casos/20-reactivar.mjs`. **Cambiados:** `componentes/ModalConfirmar.jsx` (props `iconoAviso` y `variante`; la nota ahora es opcional), `datos/fondos.js` (`reactivarFondo`), `datos/plantillas.js` (`reactivarPlantilla`), `paginas/fondos/DetalleFondo.jsx`, `paginas/plantillas/DetallePlantilla.jsx`, `ModalDesactivarPlantilla.jsx` (ahora también exporta `ModalReactivarPlantilla`), `EditarPlantilla.jsx`, `CamposPlantilla.jsx` (prop `minFin`), `utilidades/mensajes.js` y `ajustes-react.css`.
+
+**Por qué:** RN04.4.5 deja abierta la reactivación de un fondo, y el modal de desactivar Plantillas promete "Podrás reactivar la plantilla en cualquier momento". Figma ya tiene el diseño: un botón "Reactivar" en el detalle del inactivo y un modal de confirmación con el ícono de flechas, el botón en índigo y, en Fondos, sin nota.
+- **Fondo:** al confirmar se queda en el detalle, que vuelve a mostrar Editar y Desactivar, con el mensaje "Fondo reactivado correctamente".
+- **Plantilla desactivada:** igual que el fondo.
+- **Plantilla vencida** (fecha fin pasada): si se reactivara tal cual, volvería a quedar inactiva (RN06.0.6). Por eso "Reactivar" abre Editar Plantilla con `?reactivar=1`; ahí la fecha fin no puede ser anterior a hoy y, al guardar, la plantilla queda activa.
+- De paso, el chip de estado del detalle inactivo pasa a gris, como el chip "Inactivo" de Figma. Antes salía verde, igual que "Activo".
+
+**Concepto de React:** *un mismo componente con variantes por props.* `ModalConfirmar` sigue dibujando el HTML del prototipo; con `variante="modal-reactivar"` le suma una clase para cambiar colores en el CSS, e `iconoAviso` cambia el ícono. En Plantillas, el modal se partió en una base (`ModalPlantilla`) y dos componentes chicos (`ModalDesactivarPlantilla` y `ModalReactivarPlantilla`) que solo le pasan textos. El de desactivar conserva exactamente el mismo HTML.
+
+**Concepto de React:** *leer la URL con useSearchParams.* `EditarPlantilla` lee `?reactivar=1` con `useSearchParams()`. Así, el mismo formulario sirve para editar y para reactivar, sin crear una página nueva.
+
+**Comparación con el prototipo:** el detalle de un fondo o una plantilla activos no cambia. La regresión completa da 625/625 y 501/501, con 30 comprobaciones nuevas.

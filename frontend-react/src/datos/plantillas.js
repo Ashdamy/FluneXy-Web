@@ -101,6 +101,12 @@ export function actualizarPlantilla(id, cambios) {
   plantillas = plantillas.map((plantilla) => (plantilla.id === Number(id) ? { ...plantilla, ...cambios } : plantilla))
 }
 
+// Una plantilla vencida no se reactiva aqui: primero necesita una fecha fin
+// nueva (Editar Plantilla con ?reactivar=1), si no volveria a quedar inactiva.
+export function reactivarPlantilla(id) {
+  actualizarPlantilla(id, { activo: true })
+}
+
 export function desactivarPlantilla(id) {
   actualizarPlantilla(id, { activo: false })
 }

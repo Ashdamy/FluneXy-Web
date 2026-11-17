@@ -79,3 +79,9 @@ export function actualizarFondo(id, cambios) {
 export function desactivarFondo(id) {
   actualizarFondo(id, { activo: false })
 }
+
+// RN04.4.5 deja abierta la "posible reactivacion"; el diseño esta en Figma
+// ("MOD04 · S3c · Detalle del Fondo (Inactivo con Reactivar)").
+export function reactivarFondo(id) {
+  actualizarFondo(id, { activo: true })
+}

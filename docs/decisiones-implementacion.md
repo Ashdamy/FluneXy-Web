@@ -35,10 +35,12 @@ Decisiones tomadas en la migración a React donde la documentación no da una re
 | Nombre repetido | RN09.1.2, RN09.3.3 | Solo se compara con las metas activas; a diferencia de Fondos, Activos y Pasivos, el nombre de una meta inactiva sí se puede reutilizar | Lo dice la regla |
 | Listado de metas | RN09.4.4, HU09.4 | Muestra solo las metas activas, incluidas las completadas | El prototipo solo muestra activas ("Objetivos en progreso", "No tienes metas activas") |
 
-## Fondos
+## Fondos y Plantillas
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
 |---|---|---|---|
+| Reactivar un fondo | RN04.4.5 | Botón "Reactivar Fondo" solo en el detalle de un fondo inactivo, con el modal de Figma. Al confirmar se queda en el detalle, que ya muestra Editar y Desactivar | Claude, con el diseño de Figma. La regla solo dice que la reactivación es posible. El listado no tiene el botón porque Figma no lo pone ahí |
+| Reactivar una plantilla vencida | RN06.0.6 (conflicto 07) | Si la fecha fin ya pasó, "Reactivar" abre Editar Plantilla (`?reactivar=1`) con la fecha fin mínima en hoy; al guardar queda activa. Si no está vencida, se reactiva directo | Claude. El modal de Figma avisa "tendrás que elegir una nueva fecha fin", pero no hay pantalla para eso; reactivarla sin fecha nueva la dejaría inactiva otra vez |
 | Actividad y transacciones del fondo | RN04.2.1, RN04.2.3, RN04.1.4, RN04.3.4, RN05.4.5 | "Transacciones" cuenta los movimientos activos del fondo, incluidos "Saldo inicial" y "Ajuste de saldo"; "Actividad reciente" muestra los 3 más recientes, como el prototipo | RN05.4.5: los movimientos inactivos no participan en los cálculos financieros |
 
 ## Otros módulos

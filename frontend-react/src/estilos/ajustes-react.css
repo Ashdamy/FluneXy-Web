@@ -312,3 +312,64 @@ body.mod-editar-movimiento .opcion-alternador.activo-gasto {
     max-width: none;
   }
 }
+
+/* Reactivar (Fondos y Plantillas). Figma "MOD04 · S5b · Reactivar Fondo
+   (Modal)" y "MOD06 · S5b · Reactivar Plantilla (Modal)": el mismo modal de
+   desactivar, con el icono en verde azulado y el boton en indigo. */
+body.mod-fondos .modal-reactivar .icono-advertencia-fondo,
+body.mod-plantillas .modal-reactivar .icono-warning {
+  background-color: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.2);
+  color: var(--green);
+}
+
+body.mod-fondos .modal-reactivar .btn-desactivar-fondo,
+body.mod-plantillas .modal-reactivar .btn-reactivar {
+  background-color: var(--indigo);
+  box-shadow: none;
+  color: var(--white);
+}
+
+/* El de Fondos no lleva nota: en escritorio los botones suben al lugar de la
+   nota y el modal queda 86 px mas bajo. A 1400 px o menos el modal ya se
+   acomoda solo (responsive.css). */
+@media (min-width: 1401px) {
+  body.mod-fondos .modal-desactivar-fondo.modal-reactivar {
+    height: 424px;
+  }
+
+  body.mod-fondos .modal-reactivar .acciones-modal-fondo {
+    top: 340px;
+  }
+}
+
+/* Boton "Reactivar" del detalle (Fondo y Plantilla inactivos). En Figma es
+   oscuro con borde y ocupa la mitad del ancho, donde estaria "Editar". Toma
+   tamaño y forma de la clase del modulo (btn-secundario / btn-editar-plantilla)
+   y aqui solo cambian colores y ancho. */
+body .acciones-detalle .boton-reactivar {
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(129, 140, 248, 0.2);
+  color: var(--slate-50);
+}
+
+@media (min-width: 1401px) {
+  body .acciones-detalle .boton-reactivar {
+    flex: 0 0 calc(50% - 10px);
+  }
+}
+
+/* Chip "Inactivo" / "Inactiva" / "Vencida" del detalle en gris, como el
+   componente "chip Activo / Inactivo" de Figma. El prototipo lo dejaba en
+   verde, igual que "Activo". */
+body.mod-fondos .chip-estado.inactivo,
+body.mod-plantilla-detalle .chip-estado.inactivo {
+  background-color: rgba(148, 163, 184, 0.12);
+  color: var(--slate-400);
+}
+
+body.mod-fondos .chip-estado.inactivo .punto,
+body.mod-plantilla-detalle .chip-estado.inactivo .punto {
+  background-color: var(--slate-400);
+}

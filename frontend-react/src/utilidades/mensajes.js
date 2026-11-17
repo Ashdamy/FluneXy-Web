@@ -11,6 +11,7 @@ export const MENSAJES = {
   fondoCreado: { titulo: 'Fondo creado correctamente', texto: 'Ya aparece en tu lista de fondos.' },
   fondoActualizado: { titulo: 'Fondo actualizado correctamente', texto: GUARDADO },
   fondoDesactivado: { titulo: 'Fondo desactivado correctamente', texto: DESACTIVADO },
+  fondoReactivado: { titulo: 'Fondo reactivado correctamente', texto: 'Ya puedes usarlo en tus movimientos, metas y pagos.' },
 
   movimientoRegistrado: { titulo: 'Movimiento registrado correctamente', texto: 'El saldo del fondo ya se actualizó.' },
   movimientoActualizado: { titulo: 'Movimiento actualizado correctamente', texto: GUARDADO },
@@ -19,6 +20,7 @@ export const MENSAJES = {
   plantillaCreada: { titulo: 'Plantilla creada correctamente', texto: 'Ya aparece en tu lista de plantillas.' },
   plantillaActualizada: { titulo: 'Plantilla actualizada correctamente', texto: GUARDADO },
   plantillaDesactivada: { titulo: 'Plantilla desactivada correctamente', texto: DESACTIVADO },
+  plantillaReactivada: { titulo: 'Plantilla reactivada correctamente', texto: 'Volverá a generar movimientos según su recurrencia.' },
 
   activoRegistrado: { titulo: 'Activo registrado correctamente', texto: 'Ya aparece en tu lista de activos.' },
   activoActualizado: { titulo: 'Activo actualizado correctamente', texto: GUARDADO },

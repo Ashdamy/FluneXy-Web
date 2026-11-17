@@ -24,6 +24,10 @@ export default function ModalConfirmar({
   clasePreviewIcono = 'preview-icono',
   clasePreviewInfo = 'preview-info',
   clasePreviewMonto = 'preview-saldo',
+  // Reactivar usa el mismo modal con otro icono y otros colores (clase
+  // "modal-reactivar" en ajustes-react.css), y sin la nota amarilla.
+  iconoAviso = 'ph-warning',
+  variante = '',
   onCancelar,
   onConfirmar,
 }) {
@@ -33,7 +37,7 @@ export default function ModalConfirmar({
       aria-hidden="false"
       onKeyDown={(evento) => evento.key === 'Escape' && onCancelar()}
     >
-      <article className={`modal-desactivar-${sufijo}`} role="alertdialog" aria-modal="true" aria-label={titulo}>
+      <article className={variante ? `modal-desactivar-${sufijo} ${variante}` : `modal-desactivar-${sufijo}`} role="alertdialog" aria-modal="true" aria-label={titulo}>
         <div className={`preview-${sufijo}`}>
           <span className={clasePreviewIcono}><i className={`ph ${icono}`}></i></span>
           <div className={clasePreviewInfo}>
@@ -43,14 +47,16 @@ export default function ModalConfirmar({
           <span className={clasePreviewMonto}>{monto}</span>
         </div>
         <div className={`icono-advertencia-${sufijo}`}>
-          <i className="ph ph-warning"></i>
+          <i className={`ph ${iconoAviso}`}></i>
         </div>
         <h2 className={`titulo-modal-${sufijo}`}>{titulo}</h2>
         <p className={`descripcion-modal-${sufijo}`}>{descripcion}</p>
-        <div className={`nota-aviso-${sufijo}`}>
-          <i className="ph ph-warning"></i>
-          <span>{nota}</span>
-        </div>
+        {nota && (
+          <div className={`nota-aviso-${sufijo}`}>
+            <i className="ph ph-warning"></i>
+            <span>{nota}</span>
+          </div>
+        )}
         <div className={`acciones-modal-${sufijo}`}>
           {/* autoFocus deja el foco en "Cancelar": Enter no desactiva por accidente y Escape cierra. */}
           <button type="button" className={`btn-cancelar-${sufijo}`} onClick={onCancelar} autoFocus>Cancelar</button>

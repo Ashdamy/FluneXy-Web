@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { CATEGORIAS_MOVIMIENTO, iconoCategoria } from '../../datos/movimientos.js'
-import { actualizarPlantilla, obtenerPlantilla, tituloPlantilla } from '../../datos/plantillas.js'
+import { actualizarPlantilla, obtenerPlantilla, resumenPlantilla, tituloPlantilla } from '../../datos/plantillas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { diaISO } from '../../utilidades/fecha.js'
 import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { ChipsCategoria, DiaEjecucion, SelectorRecurrencia, Vigencia } from './CamposPlantilla.jsx'
@@ -16,7 +17,11 @@ export default function EditarPlantilla() {
   const navigate = useNavigate()
   const mostrarMensaje = useMensaje()
   const { id } = useParams()
+  const [parametros] = useSearchParams()
   const plantilla = obtenerPlantilla(id)
+  // Llega con ?reactivar=1 desde el modal de Reactivar cuando la plantilla
+  // esta vencida: aqui se elige la fecha fin nueva y al guardar queda activa.
+  const reactivando = parametros.get('reactivar') === '1' && plantilla && !plantilla.activo && resumenPlantilla(plantilla).vencida
   // Cada estado arranca con el valor actual de la plantilla.
   // Conflicto 08: el tipo tambien se puede cambiar (RN06.2.7).
   const [tipo, setTipo] = useState(plantilla?.tipo)
@@ -27,7 +32,7 @@ export default function EditarPlantilla() {
   const [fin, setFin] = useState(plantilla?.fin)
 
   if (!plantilla) return <Navigate to="/plantillas" replace />
-  if (!plantilla.activo) return <Navigate to={`/plantillas/${plantilla.id}`} replace />
+  if (!plantilla.activo && !reactivando) return <Navigate to={`/plantillas/${plantilla.id}`} replace />
   const esIngreso = plantilla.tipo === 'ingreso'
   // RN06.2.7: al cambiar el tipo solo se ofrecen sus categorias; si la elegida
   // no es del tipo nuevo se usa la primera, como en Nueva Plantilla.
@@ -40,7 +45,13 @@ export default function EditarPlantilla() {
     campoMonto.setCustomValidity(leerPesos(campoMonto.value) > 0 ? '' : 'El monto debe ser mayor a cero')
     if (!evento.target.reportValidity()) return
     // RN06.2.4 y RN06.2.6: solo afecta las ejecuciones futuras; guardar no ejecuta nada.
-    actualizarPlantilla(plantilla.id, { tipo, categoria: categoriaElegida, recurrencia, dia, inicio, fin, monto: leerPesos(campoMonto.value) })
+    const cambios = { tipo, categoria: categoriaElegida, recurrencia, dia, inicio, fin, monto: leerPesos(campoMonto.value) }
+    if (reactivando) {
+      actualizarPlantilla(plantilla.id, { ...cambios, activo: true })
+      mostrarMensaje(MENSAJES.plantillaReactivada, `/plantillas/${plantilla.id}`)
+      return
+    }
+    actualizarPlantilla(plantilla.id, cambios)
     mostrarMensaje(MENSAJES.plantillaActualizada, '/plantillas')
   }
 
@@ -105,7 +116,8 @@ export default function EditarPlantilla() {
             <p className="seccion-label">DÍA DE EJECUCIÓN</p>
             <DiaEjecucion valor={dia} onCambiar={setDia} />
             <p className="seccion-label">PERIODO DE VIGENCIA</p>
-            <Vigencia inicio={inicio} fin={fin} onInicio={setInicio} onFin={setFin} />
+            {/* Al reactivar, la fecha fin nueva no puede ser anterior a hoy. */}
+            <Vigencia inicio={inicio} fin={fin} onInicio={setInicio} onFin={setFin} minFin={reactivando ? diaISO() : undefined} />
           </div>
         </div>
         <section className="acciones-formulario">

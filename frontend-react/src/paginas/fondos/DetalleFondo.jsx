@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
-import { desactivarFondo, obtenerFondo, TIPOS_FONDO } from '../../datos/fondos.js'
+import { desactivarFondo, obtenerFondo, reactivarFondo, TIPOS_FONDO } from '../../datos/fondos.js'
 import { movimientosDeFondo, tituloMovimiento } from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useMensaje from '../../hooks/useMensaje.js'
@@ -9,6 +9,7 @@ import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarFondo from './ModalDesactivarFondo.jsx'
+import ModalReactivarFondo from './ModalReactivarFondo.jsx'
 
 export default function DetalleFondo() {
   useClaseBody('mod-fondos')
@@ -30,6 +31,13 @@ export default function DetalleFondo() {
     mostrarMensaje(MENSAJES.fondoDesactivado, '/fondos')
   }
 
+  // Al reactivar se queda en el detalle, que ya muestra Editar y Desactivar.
+  function confirmarReactivar() {
+    reactivarFondo(fondo.id)
+    setConfirmando(false)
+    mostrarMensaje(MENSAJES.fondoReactivado)
+  }
+
   return (
     <>
       <EncabezadoPagina titulo={fondo.nombre} subtitulo={`Detalle del fondo · ${tipo.etiqueta.toUpperCase()}`} />
@@ -45,7 +53,7 @@ export default function DetalleFondo() {
           <span className="label-hero">Saldo Actual</span>
           <strong className="monto-hero">{formatoPesos(fondo.saldo)}</strong>
         </div>
-        <span className="chip-estado">
+        <span className={fondo.activo ? 'chip-estado' : 'chip-estado inactivo'}>
           <span className="punto"></span>
           {fondo.activo ? 'Activo' : 'Inactivo'}
         </span>
@@ -95,7 +103,14 @@ export default function DetalleFondo() {
         </div>
       </section>
       {/* Conflicto 19: un fondo inactivo no se edita ni se vuelve a desactivar (RN04.4.2),
-          igual que los registros inactivos de los demas modulos. */}
+          igual que los registros inactivos de los demas modulos. Solo se reactiva. */}
+      {!fondo.activo && (
+        <div className="acciones-detalle">
+          <button type="button" className="btn-secundario boton-reactivar" onClick={() => setConfirmando(true)}>
+            <i className="ph ph-arrows-clockwise"></i> Reactivar Fondo
+          </button>
+        </div>
+      )}
       {fondo.activo && (
         <div className="acciones-detalle">
           <button type="button" className="btn-secundario" onClick={() => navigate(`/fondos/${fondo.id}/editar`)}>
@@ -106,8 +121,12 @@ export default function DetalleFondo() {
           </button>
         </div>
       )}
-      {confirmando && (
+      {/* El mismo estado "confirmando" abre un modal u otro segun el estado del fondo. */}
+      {confirmando && fondo.activo && (
         <ModalDesactivarFondo fondo={fondo} onCancelar={() => setConfirmando(false)} onConfirmar={confirmarDesactivar} />
+      )}
+      {confirmando && !fondo.activo && (
+        <ModalReactivarFondo fondo={fondo} onCancelar={() => setConfirmando(false)} onConfirmar={confirmarReactivar} />
       )}
     </>
   )

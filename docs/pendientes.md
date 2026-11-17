@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 63 pendientes (23 conflictos, 1 error, 37 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
+Total: 62 pendientes (23 conflictos, 1 error, 36 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -16,7 +16,6 @@ Total: 63 pendientes (23 conflictos, 1 error, 37 de diseño, 1 de backend, 1 de 
 | Fondos | Fondo inactivo (conflicto 19, resuelto): agregar a las precondiciones de HU04.3 que el fondo debe estar activo | documentación | no |
 | Fondos | Datos de ejemplo de la BD (`bd/02_insert_data.sql`): desde el 2026-11-15 el saldo final de los 12 fondos cuadra (conflicto 05). Queda la cronología: los fondos 1 y 3 pasan por saldo negativo a mitad del historial (la nómina de junio llega después de los pagos y aportes), y los fondos 1 y 11 tienen pagos con fecha anterior a su creación (pago 7; pagos 5 y 6). Además los datos de prueba de la aplicación (`frontend-react/src/datos/fondos.js`) no traen su movimiento de "Saldo inicial" (ver conflicto 04). Lo decide quien maneja la BD | error | no |
 | Fondos, Activos, Pasivos, Metas | El botón "Todos" o "Todas" de los listados es decorativo, como en el prototipo: falta el diseño del menú | diseño | no |
-| Fondos | El chip "Inactivo" del detalle del fondo se ve en verde, igual que "Activo": el prototipo no trae un estilo para el detalle inactivo | diseño | no |
 | Movimientos | Editar Movimiento solo tiene el diseño de un gasto: el monto del encabezado ("Monto actual") y la etiqueta del tipo se ven en rojo también cuando es un ingreso. Con el tipo editable (conflicto 08) se nota más | diseño | no |
 | Movimientos | El filtro de Mis Movimientos (RN05.5.3) es decorativo, como en el prototipo: falta el diseño del menú de filtros | diseño | no |
 | Plantillas | [07](conflictos/07-plantilla-vencida.md): plantilla vencida o inactiva (RN06.0.6) | conflicto | no |
@@ -69,7 +68,7 @@ Total: 63 pendientes (23 conflictos, 1 error, 37 de diseño, 1 de backend, 1 de 
 | Soporte | El formulario de Preguntas / Soporte envía a `formsubmit.co` con un correo de ejemplo (`TU_CORREO@dominio.com`): falta el correo real o un endpoint del backend. Se dejó sin tocar porque la página queda como HTML estático | diseño | no |
 | Soporte, Legal | Las páginas estáticas no tienen enlace de vuelta a la aplicación (el logo de Política apunta a "#"), como en el prototipo. La página de soporte no lista las preguntas frecuentes de la BD; es solo un formulario de contacto | diseño | no |
 | Todos | [12](conflictos/12-decimales-en-pesos.md): pesos con o sin decimales (IEEE 3.13.2, RN04.1.3). Decidido por Claude (derivado de 15), por revisar: se guardan centavos y se muestran pesos enteros | conflicto | no |
-| Todos | **Reactivar registros inactivos:** ningún módulo tiene un botón para volver a activar. Alertas ya se reactiva con Editar y el interruptor (conflicto 26, HU15.4). Fondos lo menciona en RN04.4.5 ("posible reactivación") y el modal de Plantillas promete "Podrás reactivar la plantilla en cualquier momento". Propuesta: un botón "Reactivar" en el detalle del inactivo, con confirmación (ModalConfirmar), primero en Fondos y Plantillas. Con el conflicto 19, un fondo se reactiva antes de editarlo; una plantilla vencida necesita una fecha fin nueva | diseño | no |
+| Todos | **Reactivar registros inactivos.** Alertas ya se reactiva con Editar y el interruptor (conflicto 26, HU15.4). **Fondos y Plantillas: aplicado el 2026-11-17** con el diseño de Figma (botón en el detalle del inactivo y modal de confirmación; una plantilla vencida pasa por Editar Plantilla para elegir una fecha fin nueva). Faltan Activos, Pasivos, Metas y Movimientos, que no tienen diseño ni regla que lo pida | diseño | no |
 | Todos | Mensajes de confirmación de crear, editar y desactivar (por ejemplo HU09.1 paso 14, HU09.3 paso 13, HU09.4 paso 12). **Aplicados el 2026-11-17** con el diseño de Figma en Fondos, Movimientos, Plantillas, Activos, Pasivos, Metas, Alertas y Usuario (ver [guía](guia-migracion.md)). Faltan dos: Pagos, que sigue con su aviso propio en el historial y se revisa con Registrar Aporte, y Autenticación ("cuenta creada" y "contraseña actualizada"), que se hace con el rediseño | diseño | no |
 | Todos | La ruta de página no encontrada ("*") sigue con el texto temporal "Página en construcción": el prototipo no tiene diseño de error 404 | diseño | no |
 
