@@ -5,7 +5,9 @@ import { obtenerFondo } from '../../datos/fondos.js'
 import { ahorroMensual, desactivarMeta, diasRestantes, estadoMeta, obtenerMeta, progresoMeta } from '../../datos/metas.js'
 import { aportesDeMeta } from '../../datos/pagos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { diasHasta, formatoMesAnio } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarMeta from './ModalDesactivarMeta.jsx'
@@ -20,6 +22,7 @@ function haceCuanto(dia) {
 
 export default function DetalleMeta() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const [confirmando, setConfirmando] = useState(false)
   useClaseBody(confirmando ? 'mod-meta-detalle mod-meta-desactivar' : 'mod-meta-detalle')
@@ -37,7 +40,7 @@ export default function DetalleMeta() {
 
   function confirmarDesactivar() {
     desactivarMeta(meta.id)
-    navigate('/metas')
+    mostrarMensaje(MENSAJES.metaDesactivada, '/metas')
   }
 
   // RN09.2.2: nombre, montos, progreso, ahorro mensual, fondo, fecha objetivo y estado.

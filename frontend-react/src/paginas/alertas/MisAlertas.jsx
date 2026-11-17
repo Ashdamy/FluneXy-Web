@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { desactivarAlerta, listarAlertas, tipoDe, umbralTexto, valorActual } from '../../datos/alertas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import ModalDesactivarAlerta from './ModalDesactivarAlerta.jsx'
 
 function TarjetaAlerta({ alerta, onVer, onEditar, onDesactivar }) {
@@ -45,6 +47,7 @@ function TarjetaAlerta({ alerta, onVer, onEditar, onDesactivar }) {
 
 export default function MisAlertas() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const [alertas, setAlertas] = useState(listarAlertas)
   const [aDesactivar, setADesactivar] = useState(null)
   const vacio = alertas.length === 0
@@ -54,6 +57,7 @@ export default function MisAlertas() {
   function confirmarDesactivar() {
     desactivarAlerta(aDesactivar.id)
     setAlertas(listarAlertas())
+    mostrarMensaje(MENSAJES.alertaDesactivada)
     setADesactivar(null)
   }
 

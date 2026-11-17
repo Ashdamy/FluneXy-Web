@@ -4,13 +4,16 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { obtenerFondo, TIPOS_FONDO } from '../../datos/fondos.js'
 import { desactivarMovimiento, iconoCategoria, obtenerMovimiento, tituloMovimiento } from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoFecha, formatoHora } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarMovimiento from './ModalDesactivarMovimiento.jsx'
 
 export default function DetalleMovimiento() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const [confirmando, setConfirmando] = useState(false)
   useClaseBody(confirmando ? 'mod-modal-movimiento mod-detalle-movimiento' : 'mod-detalle-movimiento')
@@ -25,7 +28,7 @@ export default function DetalleMovimiento() {
 
   function confirmarDesactivar() {
     desactivarMovimiento(movimiento.id)
-    navigate('/movimientos')
+    mostrarMensaje(MENSAJES.movimientoDesactivado, '/movimientos')
   }
 
   return (

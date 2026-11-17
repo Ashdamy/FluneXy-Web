@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { actualizarUsuario, obtenerUsuario } from '../../datos/usuario.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 
 export default function EditarPerfil() {
   useClaseBody('mod-usuario')
   useTituloPagina('Editar Perfil')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const usuario = obtenerUsuario()
   // Campos controlados: la vista previa cambia mientras se escribe.
   const [nombre, setNombre] = useState(usuario.nombre)
@@ -21,7 +24,7 @@ export default function EditarPerfil() {
     // RN02.5.2 / RN02.2.1: la unicidad del correo la revisara el backend.
     if (!evento.target.reportValidity()) return
     actualizarUsuario({ nombre: nombre.trim(), apellido: apellido.trim(), correo: correo.trim() })
-    navigate('/usuario')
+    mostrarMensaje(MENSAJES.perfilActualizado, '/usuario')
   }
 
   const campo = (id, etiqueta, valor, setValor, tipo, autocompletar, maximo) => (

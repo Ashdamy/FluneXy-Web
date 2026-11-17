@@ -4,7 +4,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import EstadoVacio from '../../componentes/EstadoVacio.jsx'
 import { desactivarFondo, listarFondos, TIPOS_FONDO } from '../../datos/fondos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarFondo from './ModalDesactivarFondo.jsx'
 
@@ -52,6 +54,7 @@ export default function MisFondos() {
   useClaseBody('mod-fondos')
   useTituloPagina('Mis Fondos')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
 
   // Estado de la pagina: la lista, lo que se escribe en el buscador y el
   // fondo que se va a desactivar (null = modal cerrado). Cada vez que uno
@@ -63,6 +66,7 @@ export default function MisFondos() {
   function confirmarDesactivar() {
     desactivarFondo(fondoADesactivar.id)
     setFondos(listarFondos())
+    mostrarMensaje(MENSAJES.fondoDesactivado)
     setFondoADesactivar(null)
   }
 

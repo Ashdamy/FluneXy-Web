@@ -3,13 +3,16 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { AMORTIZACIONES, categoriaPasivo, desactivarPasivo, obtenerPasivo, progresoPago, tablaAmortizacion } from '../../datos/pasivos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoFecha, formatoMesAnio } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarPasivo from './ModalDesactivarPasivo.jsx'
 
 export default function DetallePasivo() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const [confirmando, setConfirmando] = useState(false)
   useClaseBody(confirmando ? 'mod-pasivo-detalle mod-pasivo-desactivar' : 'mod-pasivo-detalle')
@@ -27,7 +30,7 @@ export default function DetallePasivo() {
 
   function confirmarDesactivar() {
     desactivarPasivo(pasivo.id)
-    navigate('/pasivos')
+    mostrarMensaje(MENSAJES.pasivoDesactivado, '/pasivos')
   }
 
   return (

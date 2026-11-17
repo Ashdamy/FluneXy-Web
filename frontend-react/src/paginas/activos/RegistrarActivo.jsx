@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { categoriaActivo, crearActivo, listarActivos } from '../../datos/activos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { diaISO, formatoFecha } from '../../utilidades/fecha.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
@@ -14,6 +16,7 @@ export default function RegistrarActivo() {
   useClaseBody('mod-activo-form mod-activo-crear')
   useTituloPagina('Registrar Activo')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   // Campos controlados: la vista previa de la derecha se actualiza mientras se escribe.
   const [nombre, setNombre] = useState('')
   const [categoria, setCategoria] = useState('Inversión')
@@ -34,7 +37,7 @@ export default function RegistrarActivo() {
       fechaRegistro: diaISO(),
       fechaActualizacion: fecha,
     })
-    navigate('/activos')
+    mostrarMensaje(MENSAJES.activoRegistrado, '/activos')
   }
 
   return (

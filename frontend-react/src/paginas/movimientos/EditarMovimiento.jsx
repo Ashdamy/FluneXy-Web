@@ -11,7 +11,9 @@ import {
   tituloMovimiento,
 } from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { BotonCategoria, BotonFondo } from './OpcionesMovimiento.jsx'
 
@@ -19,6 +21,7 @@ export default function EditarMovimiento() {
   useClaseBody('mod-editar-movimiento')
   useTituloPagina('Editar Movimiento')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const movimiento = obtenerMovimiento(id)
   // Conflicto 08: el tipo se puede cambiar al editar (RN05.3.2).
@@ -62,7 +65,7 @@ export default function EditarMovimiento() {
       fecha: `${datos.get('fecha')}${movimiento.fecha.slice(10)}`,
       descripcion: datos.get('descripcion').trim(),
     })
-    volverAlDetalle()
+    mostrarMensaje(MENSAJES.movimientoActualizado, `/movimientos/${movimiento.id}`)
   }
 
   return (

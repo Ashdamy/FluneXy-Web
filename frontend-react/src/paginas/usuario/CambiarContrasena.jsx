@@ -1,7 +1,9 @@
 import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { AYUDA_CONTRASENA, PATRON_CONTRASENA } from '../../utilidades/validacion.js'
 
 // Campo de contrasena con el icono del candado, como el prototipo. La
@@ -22,6 +24,7 @@ export default function CambiarContrasena() {
   useClaseBody('mod-usuario')
   useTituloPagina('Cambiar Contraseña')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
 
   function enviar(evento) {
     evento.preventDefault()
@@ -31,7 +34,7 @@ export default function CambiarContrasena() {
     confirmar.setCustomValidity(confirmar.value && confirmar.value !== nueva.value ? 'Las contraseñas no coinciden' : '')
     // RN02.6.2: reglas de HU02.3 (pattern). RN02.6.1 (que la actual coincida) la revisara el backend.
     if (!evento.target.reportValidity()) return
-    navigate('/usuario')
+    mostrarMensaje(MENSAJES.contrasenaActualizada, '/usuario')
   }
 
   const limpiar = (evento) => evento.target.setCustomValidity('')

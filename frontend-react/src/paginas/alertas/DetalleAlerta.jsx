@@ -3,7 +3,9 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { delMesActual, desactivarAlerta, listarHistorial, obtenerAlerta, tipoDe, umbralTexto, valorActual } from '../../datos/alertas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoFecha } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarAlerta from './ModalDesactivarAlerta.jsx'
@@ -20,6 +22,7 @@ function distancia(alerta, actual) {
 
 export default function DetalleAlerta() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const [confirmando, setConfirmando] = useState(false)
   useClaseBody(confirmando ? 'mod-alertas mod-alertas-detalle mod-alertas-desactivar' : 'mod-alertas mod-alertas-detalle')
@@ -36,7 +39,7 @@ export default function DetalleAlerta() {
 
   function confirmarDesactivar() {
     desactivarAlerta(alerta.id)
-    navigate('/alertas')
+    mostrarMensaje(MENSAJES.alertaDesactivada, '/alertas')
   }
 
   // La BD no guarda fecha de creacion de la alerta: ese recuadro del prototipo no se muestra.

@@ -5,7 +5,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { listarFondos } from '../../datos/fondos.js'
 import { actualizarMeta, ahorroMensual, mesesRestantes, metasActivas, obtenerMeta, progresoMeta } from '../../datos/metas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { diaISO, formatoMesAnio } from '../../utilidades/fecha.js'
 import { formatoCorto, formatoPesos, leerPesos, PATRON_PESOS, pesosValidos } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
@@ -24,6 +26,7 @@ export default function EditarMeta() {
 
 function FormularioEditar({ meta }) {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const [monto, setMonto] = useState(meta.montoObjetivo.toLocaleString('es-CO'))
   const [fecha, setFecha] = useState(meta.fechaObjetivo)
   // RN09.1.1 y RN04.4.4: solo fondos activos. Si el fondo actual quedo inactivo,
@@ -49,7 +52,7 @@ function FormularioEditar({ meta }) {
     if (!evento.target.reportValidity()) return
     // RN09.3.8: no cambia el monto ahorrado. RN09.3.7: los aportes futuros usan el fondo elegido.
     actualizarMeta(meta.id, { nombre: elements.nombre.value.trim(), montoObjetivo: valor, fechaObjetivo: fecha, fondoId })
-    navigate('/metas')
+    mostrarMensaje(MENSAJES.metaActualizada, '/metas')
   }
 
   return (

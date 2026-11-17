@@ -1,0 +1,41 @@
+// Textos del mensaje de confirmacion (componente MensajeConfirmacion).
+//
+// El titulo es el que pide la documentacion en cada caso de uso, por
+// ejemplo HU04.1 paso 13: "el fondo fue creado correctamente". El texto de
+// la segunda linea no esta en la documentacion: el de "Meta creada" es el de
+// Figma y los demas siguen ese mismo estilo.
+const GUARDADO = 'Los cambios quedaron guardados.'
+const DESACTIVADO = 'Su información se conserva, pero ya no está activa.'
+
+export const MENSAJES = {
+  fondoCreado: { titulo: 'Fondo creado correctamente', texto: 'Ya aparece en tu lista de fondos.' },
+  fondoActualizado: { titulo: 'Fondo actualizado correctamente', texto: GUARDADO },
+  fondoDesactivado: { titulo: 'Fondo desactivado correctamente', texto: DESACTIVADO },
+
+  movimientoRegistrado: { titulo: 'Movimiento registrado correctamente', texto: 'El saldo del fondo ya se actualizó.' },
+  movimientoActualizado: { titulo: 'Movimiento actualizado correctamente', texto: GUARDADO },
+  movimientoDesactivado: { titulo: 'Movimiento desactivado correctamente', texto: DESACTIVADO },
+
+  plantillaCreada: { titulo: 'Plantilla creada correctamente', texto: 'Ya aparece en tu lista de plantillas.' },
+  plantillaActualizada: { titulo: 'Plantilla actualizada correctamente', texto: GUARDADO },
+  plantillaDesactivada: { titulo: 'Plantilla desactivada correctamente', texto: DESACTIVADO },
+
+  activoRegistrado: { titulo: 'Activo registrado correctamente', texto: 'Ya aparece en tu lista de activos.' },
+  activoActualizado: { titulo: 'Activo actualizado correctamente', texto: GUARDADO },
+  activoDesactivado: { titulo: 'Activo desactivado correctamente', texto: DESACTIVADO },
+
+  pasivoRegistrado: { titulo: 'Pasivo registrado correctamente', texto: 'Ya aparece en tu lista de pasivos.' },
+  pasivoActualizado: { titulo: 'Pasivo actualizado correctamente', texto: GUARDADO },
+  pasivoDesactivado: { titulo: 'Pasivo desactivado correctamente', texto: DESACTIVADO },
+
+  metaCreada: { titulo: 'Meta creada correctamente', texto: 'La verás en tus objetivos en progreso.' },
+  metaActualizada: { titulo: 'Meta actualizada correctamente', texto: GUARDADO },
+  metaDesactivada: { titulo: 'Meta desactivada correctamente', texto: DESACTIVADO },
+
+  alertaCreada: { titulo: 'Alerta creada correctamente', texto: 'Ya aparece en tu lista de alertas.' },
+  alertaActualizada: { titulo: 'Alerta actualizada correctamente', texto: GUARDADO },
+  alertaDesactivada: { titulo: 'Alerta desactivada correctamente', texto: DESACTIVADO },
+
+  perfilActualizado: { titulo: 'Información actualizada correctamente', texto: GUARDADO },
+  contrasenaActualizada: { titulo: 'Contraseña actualizada correctamente', texto: 'Úsala la próxima vez que inicies sesión.' },
+}

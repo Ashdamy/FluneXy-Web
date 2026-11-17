@@ -5,7 +5,9 @@ import { listarFondos, TIPOS_FONDO } from '../../datos/fondos.js'
 import { CATEGORIAS_MOVIMIENTO } from '../../datos/movimientos.js'
 import { crearPlantilla, fechasEjecucion, RECURRENCIAS, resumenPlantilla } from '../../datos/plantillas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { diaISO } from '../../utilidades/fecha.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { ChipsCategoria, DiaEjecucion, SelectorRecurrencia, Vigencia } from './CamposPlantilla.jsx'
@@ -16,6 +18,7 @@ export default function NuevaPlantilla() {
   useClaseBody('mod-plantilla-form mod-plantilla-crear')
   useTituloPagina('Nueva Plantilla')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   // Mismo patron que Nuevo Movimiento: el tipo vive en la URL (?tipo=gasto).
   const [parametros, setParametros] = useSearchParams()
   const tipo = parametros.get('tipo') === 'gasto' ? 'gasto' : 'ingreso'
@@ -56,7 +59,7 @@ export default function NuevaPlantilla() {
       inicio,
       fin,
     })
-    navigate('/plantillas')
+    mostrarMensaje(MENSAJES.plantillaCreada, '/plantillas')
   }
 
   // Sin fondos activos no hay de donde ejecutar la plantilla.

@@ -3,7 +3,9 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { actualizarAlerta, crearAlerta, errorUmbral, obtenerAlerta, TIPOS_ALERTA } from '../../datos/alertas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 
 const leerNumero = (texto) => Number(String(texto).replace(/\./g, '').replace(',', '.'))
 
@@ -26,6 +28,7 @@ export function EditarAlerta() {
 
 function Formulario({ alerta }) {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const [tipo, setTipo] = useState(alerta?.tipo ?? 'endeudamiento')
   const [umbral, setUmbral] = useState(alerta ? String(alerta.umbral) : '35')
   const [activa, setActiva] = useState(alerta?.activo ?? true)
@@ -42,10 +45,10 @@ function Formulario({ alerta }) {
     const datos = { tipo, umbral: valor, activo: activa }
     if (alerta) {
       actualizarAlerta(alerta.id, datos)
-      navigate(`/alertas/${alerta.id}`)
+      mostrarMensaje(MENSAJES.alertaActualizada, `/alertas/${alerta.id}`)
     } else {
       crearAlerta(datos)
-      navigate('/alertas')
+      mostrarMensaje(MENSAJES.alertaCreada, '/alertas')
     }
   }
 

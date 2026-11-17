@@ -4,7 +4,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import EstadoVacio from '../../componentes/EstadoVacio.jsx'
 import { categoriaActivo, desactivarActivo, listarActivos, valorTotalActivos } from '../../datos/activos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarActivo from './ModalDesactivarActivo.jsx'
 
@@ -46,6 +48,7 @@ function TarjetaActivo({ activo, onVer, onEditar, onDesactivar }) {
 
 export default function MisActivos() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const [activos, setActivos] = useState(listarActivos)
   const [busqueda, setBusqueda] = useState('')
   const [aDesactivar, setADesactivar] = useState(null)
@@ -56,6 +59,7 @@ export default function MisActivos() {
   function confirmarDesactivar() {
     desactivarActivo(aDesactivar.id)
     setActivos(listarActivos())
+    mostrarMensaje(MENSAJES.activoDesactivado)
     setADesactivar(null)
   }
 

@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import BarraLateral from './BarraLateral.jsx'
+import MensajeConfirmacion from './MensajeConfirmacion.jsx'
 
 // Estructura comun de las paginas internas. <Outlet /> es el lugar donde
 // React Router dibuja la pagina de la ruta actual.
@@ -25,6 +26,7 @@ export default function LayoutApp() {
       <main className={pathname === '/home' ? 'contenido-principal pagina-home' : 'contenido-principal'}>
         <Outlet />
       </main>
+      <MensajeConfirmacion />
     </>
   )
 }

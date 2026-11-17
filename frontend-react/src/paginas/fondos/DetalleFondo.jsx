@@ -4,7 +4,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { desactivarFondo, obtenerFondo, TIPOS_FONDO } from '../../datos/fondos.js'
 import { movimientosDeFondo, tituloMovimiento } from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarFondo from './ModalDesactivarFondo.jsx'
 
@@ -12,6 +14,7 @@ export default function DetalleFondo() {
   useClaseBody('mod-fondos')
   useTituloPagina('Detalle del Fondo')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   // useParams lee la parte variable de la URL: en /fondos/2 da { id: '2' }.
   const { id } = useParams()
   const [confirmando, setConfirmando] = useState(false)
@@ -24,7 +27,7 @@ export default function DetalleFondo() {
 
   function confirmarDesactivar() {
     desactivarFondo(fondo.id)
-    navigate('/fondos')
+    mostrarMensaje(MENSAJES.fondoDesactivado, '/fondos')
   }
 
   return (

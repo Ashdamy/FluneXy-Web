@@ -5,7 +5,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { listarFondos } from '../../datos/fondos.js'
 import { ahorroMensual, crearMeta, mesesRestantes, metasActivas } from '../../datos/metas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { diaISO, formatoMesAnio } from '../../utilidades/fecha.js'
 import { formatoPesos, leerPesos, PATRON_PESOS, pesosValidos } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
@@ -22,6 +24,7 @@ export default function NuevaMeta() {
 
 function FormularioMeta({ fondos }) {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   // Campos controlados: la vista previa se recalcula mientras se escribe (HU09.1 paso 4).
   const [nombre, setNombre] = useState('')
   const [monto, setMonto] = useState('')
@@ -42,7 +45,7 @@ function FormularioMeta({ fondos }) {
     // RN09.1.4: la fecha objetivo es hoy o posterior; lo revisa el atributo min.
     if (!evento.target.reportValidity()) return
     crearMeta({ nombre: nombre.trim(), montoObjetivo: valor, fechaObjetivo: fecha, fondoId })
-    navigate('/metas')
+    mostrarMensaje(MENSAJES.metaCreada, '/metas')
   }
 
   return (

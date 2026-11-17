@@ -13,7 +13,9 @@ import {
   textoPlazo,
 } from '../../datos/metas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoMesAnio } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarMeta from './ModalDesactivarMeta.jsx'
@@ -88,6 +90,7 @@ function TarjetaMeta({ meta, onVer, onEditar, onDesactivar }) {
 
 export default function MisMetas() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   // El listado del prototipo ("Objetivos en progreso", "No tienes metas
   // activas") solo muestra metas activas; las inactivas no tienen diseño.
   const [metas, setMetas] = useState(metasActivas)
@@ -100,6 +103,7 @@ export default function MisMetas() {
   function confirmarDesactivar() {
     desactivarMeta(aDesactivar.id)
     setMetas(metasActivas())
+    mostrarMensaje(MENSAJES.metaDesactivada)
     setADesactivar(null)
   }
 

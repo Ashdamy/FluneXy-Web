@@ -3,7 +3,9 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { actualizarActivo, categoriaActivo, listarActivos, obtenerActivo, participacionActivo } from '../../datos/activos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { diaISO, formatoFecha } from '../../utilidades/fecha.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
@@ -14,6 +16,7 @@ export default function EditarActivo() {
   useClaseBody('mod-activo-form mod-activo-editar')
   useTituloPagina('Editar Activo')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const activo = obtenerActivo(id)
   const [categoria, setCategoria] = useState(activo?.categoria)
@@ -37,7 +40,7 @@ export default function EditarActivo() {
       valor: leerPesos(campoValor.value),
       fechaActualizacion: fecha,
     })
-    navigate('/activos')
+    mostrarMensaje(MENSAJES.activoActualizado, '/activos')
   }
 
   return (

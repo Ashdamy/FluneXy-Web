@@ -249,3 +249,17 @@ Las 4 páginas marcan "Mi perfil" en la barra lateral, como decidió Santiago: `
 **Por qué:** con el saldo guardado (opción 1 del conflicto 05), el `saldo_actual` debe ser igual a saldo inicial + ingresos activos − gastos activos − pagos − aportes. En los datos de ejemplo solo cuadraban 4 de los 12 fondos. Se ajustó solo `saldo_inicial`, sin tocar `saldo_actual`, movimientos, pagos ni aportes, así que el resto de los datos de ejemplo no cambia. La consulta de control lista los fondos que no cuadren; con los datos corregidos no devuelve ninguna fila. No se pudo correr en PostgreSQL desde este equipo (no hay `psql`); el cálculo se comprobó con un script que lee el mismo archivo.
 
 **Queda pendiente** (fila "error" de Fondos en `pendientes.md`): la cronología de los datos de ejemplo. Dos fondos pasan por saldo negativo a mitad del historial y dos tienen pagos con fecha anterior a su creación. Corregirlo implica mover fechas o movimientos, y lo decide quien maneja la BD.
+
+## Todos los módulos: mensaje de confirmación
+**Archivos nuevos:** `componentes/MensajeConfirmacion.jsx` (el toast), `hooks/useMensaje.js` (lo piden las páginas) y `utilidades/mensajes.js` (todos los textos). **Cambiados:** `componentes/LayoutApp.jsx`, `ajustes-react.css` y 29 páginas de Fondos, Movimientos, Plantillas, Activos, Pasivos, Metas, Alertas y Usuario. **Regresión:** `scripts/regresion/casos/19-mensaje-confirmacion.mjs`.
+
+**Por qué:** casi todos los casos de uso terminan con "muestra el mensaje indicando que ... fue creado / actualizado / desactivado correctamente", y el prototipo no lo tenía. El diseño sale de Figma ("Sistema · Mensaje de confirmación (Éxito)" y "(Error)"): una tarjeta de 400 px arriba a la derecha, con ícono, título, una segunda línea y una X. Se cierra sola a los 5 segundos. En celular ocupa el ancho de la pantalla. La variante de error ya existe en el componente, pero hoy nada la usa: sin backend, guardar no puede fallar.
+
+**Cómo funciona:**
+1. La página llama a `mostrarMensaje(MENSAJES.fondoCreado, '/fondos')`. Eso navega a `/fondos` y guarda el mensaje en el *state* de la navegación, igual que ya hacía Pagos con su aviso.
+2. `MensajeConfirmacion`, que está en `LayoutApp`, lee ese state con `useLocation()` y dibuja el toast.
+3. Si se desactiva desde un listado no hay cambio de página: se llama sin ruta (`mostrarMensaje(MENSAJES.fondoDesactivado)`) y se "navega" a la misma URL con `replace`, para no sumar un paso al botón Atrás.
+
+**Concepto de React:** *useEffect con limpieza.* El temporizador de 5 segundos se crea en un `useEffect`, y la función que devuelve el efecto (`clearTimeout`) lo cancela si el mensaje se cierra antes o llega otro. Sin esa limpieza, un temporizador viejo podría cerrar el mensaje nuevo. Otro detalle: cada navegación tiene su `location.key`. Al cerrar el mensaje se guarda esa key, así que el mismo mensaje no vuelve a salir, pero el de la siguiente navegación (otra key) sí.
+
+**Comparación con el prototipo:** no cambia el DOM de ninguna página; el toast solo aparece después de guardar. La regresión completa sigue igual (569/569 y 465/465) y los 26 casos nuevos pasan.

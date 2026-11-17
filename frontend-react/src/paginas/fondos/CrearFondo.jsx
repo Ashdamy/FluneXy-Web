@@ -4,7 +4,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { crearFondo, listarFondos } from '../../datos/fondos.js'
 import { registrarMovimientoDeFondo } from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
 import SelectorTipoFondo from './SelectorTipoFondo.jsx'
@@ -13,6 +15,7 @@ export default function CrearFondo() {
   useClaseBody('mod-fondo-form mod-fondo-crear')
   useTituloPagina('Crear Fondo')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   // El tipo no es un <input>, asi que su valor vive en el estado.
   const [tipo, setTipo] = useState('banco')
 
@@ -28,7 +31,7 @@ export default function CrearFondo() {
       saldo: leerPesos(datos.get('saldo')),
     })
     registrarMovimientoDeFondo(fondo.id, fondo.saldo, 'Saldo inicial')
-    navigate('/fondos')
+    mostrarMensaje(MENSAJES.fondoCreado, '/fondos')
   }
 
   return (

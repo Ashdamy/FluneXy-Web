@@ -4,7 +4,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { actualizarFondo, listarFondos, obtenerFondo, TIPOS_FONDO } from '../../datos/fondos.js'
 import { registrarMovimientoDeFondo } from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos, leerPesos, PATRON_PESOS, redondear } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
 import SelectorTipoFondo from './SelectorTipoFondo.jsx'
@@ -13,6 +15,7 @@ export default function EditarFondo() {
   useClaseBody('mod-fondo-form mod-fondo-editar')
   useTituloPagina('Editar Fondo')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const fondo = obtenerFondo(id)
   // El valor inicial del estado sale del fondo que se esta editando.
@@ -35,7 +38,7 @@ export default function EditarFondo() {
       saldo,
     })
     registrarMovimientoDeFondo(fondo.id, redondear(saldo - fondo.saldo), 'Ajuste de saldo')
-    navigate('/fondos')
+    mostrarMensaje(MENSAJES.fondoActualizado, '/fondos')
   }
 
   return (

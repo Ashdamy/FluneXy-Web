@@ -4,7 +4,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { obtenerFondo, TIPOS_FONDO } from '../../datos/fondos.js'
 import { desactivarMovimiento, iconoCategoria, listarMovimientos, tituloMovimiento } from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { etiquetaDia, formatoHora } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarMovimiento from './ModalDesactivarMovimiento.jsx'
@@ -40,6 +42,7 @@ function FilaMovimiento({ movimiento, onVer, onEditar, onDesactivar }) {
 
 export default function MisMovimientos() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const [movimientos, setMovimientos] = useState(listarMovimientos)
   const [busqueda, setBusqueda] = useState('')
   const [aDesactivar, setADesactivar] = useState(null)
@@ -56,6 +59,7 @@ export default function MisMovimientos() {
   function confirmarDesactivar() {
     desactivarMovimiento(aDesactivar.id)
     setMovimientos(listarMovimientos())
+    mostrarMensaje(MENSAJES.movimientoDesactivado)
     setADesactivar(null)
   }
 

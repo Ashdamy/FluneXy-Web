@@ -14,7 +14,9 @@ import {
   tablaAmortizacion,
 } from '../../datos/pasivos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { diaISO } from '../../utilidades/fecha.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
@@ -26,6 +28,7 @@ export default function RegistrarPasivo() {
   useClaseBody('mod-pasivo-form mod-pasivo-crear')
   useTituloPagina('Registrar Pasivo')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   // Todo controlado: la vista previa recalcula la cuota mientras se escribe.
   const [nombre, setNombre] = useState('')
   const [categoria, setCategoria] = useState('Crédito hipotecario')
@@ -63,7 +66,7 @@ export default function RegistrarPasivo() {
       amortizacion,
       fechaInicio: fecha,
     })
-    navigate('/pasivos')
+    mostrarMensaje(MENSAJES.pasivoRegistrado, '/pasivos')
   }
 
   // Al escribir se borra el aviso personalizado para volver a validar al enviar.

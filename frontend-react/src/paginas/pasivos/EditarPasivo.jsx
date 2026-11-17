@@ -14,7 +14,9 @@ import {
   progresoPago,
 } from '../../datos/pasivos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoFecha } from '../../utilidades/fecha.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { nombreRepetido } from '../../utilidades/validacion.js'
@@ -24,6 +26,7 @@ export default function EditarPasivo() {
   useClaseBody('mod-pasivo-form mod-pasivo-editar')
   useTituloPagina('Editar Pasivo')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const pasivo = obtenerPasivo(id)
   const [amortizacion, setAmortizacion] = useState(pasivo?.amortizacion)
@@ -48,7 +51,7 @@ export default function EditarPasivo() {
       amortizacion,
       fechaInicio: fecha,
     })
-    navigate('/pasivos')
+    mostrarMensaje(MENSAJES.pasivoActualizado, '/pasivos')
   }
 
   return (

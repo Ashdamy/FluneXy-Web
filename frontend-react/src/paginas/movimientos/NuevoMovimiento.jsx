@@ -4,7 +4,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { listarFondos, obtenerFondo } from '../../datos/fondos.js'
 import { CATEGORIAS_MOVIMIENTO, crearMovimiento, errorSaldo } from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { diaISO } from '../../utilidades/fecha.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { BotonCategoria, BotonFondo } from './OpcionesMovimiento.jsx'
@@ -14,6 +16,7 @@ const horaActual = () => new Date().toTimeString().slice(0, 5)
 
 export default function NuevoMovimiento() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   // El tipo vive en la URL (?tipo=gasto): asi el boton "Nuevo Movimiento"
   // y el alternador comparten la misma fuente, y se puede enlazar directo.
   const [parametros, setParametros] = useSearchParams()
@@ -55,7 +58,7 @@ export default function NuevoMovimiento() {
       fecha: `${datos.get('fecha')}T${horaActual()}`,
       descripcion: datos.get('descripcion').trim(),
     })
-    navigate('/movimientos')
+    mostrarMensaje(MENSAJES.movimientoRegistrado, '/movimientos')
   }
 
   // Sin fondos activos no hay donde registrar el movimiento: primero hay que crear uno.

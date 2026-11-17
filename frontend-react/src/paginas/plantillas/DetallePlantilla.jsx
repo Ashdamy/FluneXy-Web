@@ -5,13 +5,16 @@ import { obtenerFondo } from '../../datos/fondos.js'
 import { iconoCategoria } from '../../datos/movimientos.js'
 import { desactivarPlantilla, obtenerPlantilla, RECURRENCIAS, resumenPlantilla, tituloPlantilla } from '../../datos/plantillas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoFecha, formatoFechaLarga } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarPlantilla from './ModalDesactivarPlantilla.jsx'
 
 export default function DetallePlantilla() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const [confirmando, setConfirmando] = useState(false)
   // El CSS del modal cuelga de mod-plantillas, asi que se suma mientras esta abierto.
@@ -28,7 +31,7 @@ export default function DetallePlantilla() {
 
   function confirmarDesactivar() {
     desactivarPlantilla(plantilla.id)
-    navigate('/plantillas')
+    mostrarMensaje(MENSAJES.plantillaDesactivada, '/plantillas')
   }
 
   return (

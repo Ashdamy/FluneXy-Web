@@ -3,13 +3,16 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { categoriaActivo, desactivarActivo, obtenerActivo, participacionActivo } from '../../datos/activos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoFecha } from '../../utilidades/fecha.js'
 import { formatoCorto, formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarActivo from './ModalDesactivarActivo.jsx'
 
 export default function DetalleActivo() {
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const [confirmando, setConfirmando] = useState(false)
   useClaseBody(confirmando ? 'mod-activo-detalle mod-activo-desactivar' : 'mod-activo-detalle')
@@ -23,7 +26,7 @@ export default function DetalleActivo() {
 
   function confirmarDesactivar() {
     desactivarActivo(activo.id)
-    navigate('/activos')
+    mostrarMensaje(MENSAJES.activoDesactivado, '/activos')
   }
 
   return (

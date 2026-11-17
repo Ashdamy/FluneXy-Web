@@ -4,7 +4,9 @@ import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { CATEGORIAS_MOVIMIENTO, iconoCategoria } from '../../datos/movimientos.js'
 import { actualizarPlantilla, obtenerPlantilla, tituloPlantilla } from '../../datos/plantillas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
+import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
+import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos, leerPesos, PATRON_PESOS } from '../../utilidades/moneda.js'
 import { ChipsCategoria, DiaEjecucion, SelectorRecurrencia, Vigencia } from './CamposPlantilla.jsx'
 
@@ -12,6 +14,7 @@ export default function EditarPlantilla() {
   useClaseBody('mod-plantilla-form mod-plantilla-editar')
   useTituloPagina('Editar Plantilla')
   const navigate = useNavigate()
+  const mostrarMensaje = useMensaje()
   const { id } = useParams()
   const plantilla = obtenerPlantilla(id)
   // Cada estado arranca con el valor actual de la plantilla.
@@ -38,7 +41,7 @@ export default function EditarPlantilla() {
     if (!evento.target.reportValidity()) return
     // RN06.2.4 y RN06.2.6: solo afecta las ejecuciones futuras; guardar no ejecuta nada.
     actualizarPlantilla(plantilla.id, { tipo, categoria: categoriaElegida, recurrencia, dia, inicio, fin, monto: leerPesos(campoMonto.value) })
-    navigate('/plantillas')
+    mostrarMensaje(MENSAJES.plantillaActualizada, '/plantillas')
   }
 
   return (
