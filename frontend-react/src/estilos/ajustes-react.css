@@ -453,3 +453,31 @@ body.mod-plantilla-detalle .chip-estado.inactivo .punto {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Editar Movimiento de un ingreso. Figma "MOD05 · S4b · Editar Movimiento
+   (Ingreso)": banner, monto actual y etiqueta en verde. El prototipo solo
+   diseño el gasto y dejo esos colores fijos en rojo. La etiqueta media 56 px,
+   justo para "GASTO"; "INGRESO" necesita mas ancho. */
+body.mod-editar-movimiento .banner-editar.banner-ingreso {
+  border-color: rgba(52, 211, 153, 0.18);
+  background-color: rgba(52, 211, 153, 0.07);
+}
+
+body.mod-editar-movimiento .banner-editar.banner-ingreso .monto-banner strong {
+  color: var(--green);
+}
+
+body.mod-editar-movimiento .campo-monto .badge-tipo.badge-ingreso {
+  width: auto;
+  padding: 0 12px;
+  border-color: rgba(52, 211, 153, 0.3);
+  background-color: rgba(52, 211, 153, 0.12);
+  color: var(--green);
+}
+
+/* Editar Plantilla de un ingreso: el monto actual del banner en verde, igual
+   que Editar Movimiento (Figma "MOD05 · S4b"). No hay pantalla de Figma para
+   la plantilla de ingreso; el prototipo lo dejaba siempre en rojo. */
+body.mod-plantilla-editar .monto-saldo-franja.ingreso {
+  color: var(--green);
+}

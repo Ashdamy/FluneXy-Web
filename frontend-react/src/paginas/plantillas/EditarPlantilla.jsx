@@ -66,7 +66,8 @@ export default function EditarPlantilla() {
         </div>
         <div className="saldo-franja">
           <span className="label-saldo-franja">Monto actual</span>
-          <strong className="monto-saldo-franja">{esIngreso ? '+' : '-'}{formatoPesos(plantilla.monto)}</strong>
+          {/* Verde si es un ingreso, como Editar Movimiento en Figma; el prototipo lo dejaba siempre en rojo. */}
+          <strong className={esIngreso ? 'monto-saldo-franja ingreso' : 'monto-saldo-franja'}>{esIngreso ? '+' : '-'}{formatoPesos(plantilla.monto)}</strong>
         </div>
       </section>
       <form onSubmit={enviar}>

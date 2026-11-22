@@ -30,4 +30,21 @@ clic($$('.opcion-alternador')[0]); await pausa(30); clic('.boton-guardar'); awai
 ok('se guarda como ingreso con categoría de ingreso', mov.obtenerMovimiento(2).tipo === 'ingreso' && mov.obtenerMovimiento(2).categoria === 'Salario', mov.obtenerMovimiento(2).categoria)
 ok('el saldo sube el doble del monto (RN05.3.4)', fon.obtenerFondo(2).saldo === antes + 90000, antes + ' -> ' + fon.obtenerFondo(2).saldo)`,
   },
+  {
+    // Figma "MOD05 · S4b · Editar Movimiento (Ingreso)".
+    nombre: 'Editar un ingreso en verde', ruta: '/movimientos/1/editar', h1: 'Editar Movimiento',
+    js: `const verde = 'rgb(52, 211, 153)'
+const color = (sel) => getComputedStyle($(sel)).color
+ok('banner de ingreso', $('.banner-editar.banner-ingreso'))
+ok('monto actual en verde con +', color('.monto-banner strong') === verde && txt('.monto-banner strong') === '+$2.500.000', color('.monto-banner strong') + ' ' + txt('.monto-banner strong'))
+ok('etiqueta INGRESO en verde y sin cortarse', color('.badge-tipo') === verde && $('.badge-tipo').scrollWidth <= $('.badge-tipo').clientWidth, color('.badge-tipo'))
+clic($$('.opcion-alternador')[1]); await pausa(30)
+ok('al pasar a gasto la etiqueta vuelve a rojo', txt('.badge-tipo') === 'GASTO' && color('.badge-tipo') === 'rgb(248, 113, 113)', color('.badge-tipo'))
+ok('el banner sigue mostrando lo guardado', $('.banner-editar.banner-ingreso'))`,
+  },
+  {
+    nombre: 'Editar un gasto sigue en rojo', ruta: '/movimientos/2/editar', h1: 'Editar Movimiento',
+    js: `ok('banner sin la clase de ingreso', !$('.banner-ingreso'))
+ok('monto actual en rojo', getComputedStyle($('.monto-banner strong')).color === 'rgb(248, 113, 113)', getComputedStyle($('.monto-banner strong')).color)`,
+  },
 ]

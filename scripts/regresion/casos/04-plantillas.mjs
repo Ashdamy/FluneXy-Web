@@ -13,4 +13,8 @@ ok('badge cambia a INGRESO', txt('.badge-tipo-monto') === 'INGRESO')
 clic('.btn-guardar'); await espera(() => location.pathname === '/plantillas')
 ok('se guarda como ingreso con categoría de ingreso (RN06.2.7)', pla.obtenerPlantilla(1).tipo === 'ingreso' && pla.obtenerPlantilla(1).categoria === 'Salario', pla.obtenerPlantilla(1).categoria)`,
   },
+  {
+    nombre: 'Editar plantilla de ingreso: monto en verde', ruta: '/plantillas/3/editar', h1: 'Editar Plantilla',
+    js: `ok('monto actual en verde', getComputedStyle($('.monto-saldo-franja')).color === 'rgb(52, 211, 153)', getComputedStyle($('.monto-saldo-franja')).color)`,
+  },
 ]

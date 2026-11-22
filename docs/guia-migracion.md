@@ -289,3 +289,15 @@ De paso, Registrar Pago y Registrar Aporte usan el mensaje de confirmación del 
 **Concepto de React:** *renderizado condicional.* La misma tarjeta muestra el candado o el chip "Inactivo" según `fondo.activo` (con `? :`), y el aviso solo se dibuja si el fondo está inactivo (con `&&`). El botón recibe `disabled={!fondo.activo}`: React pone o quita el atributo según el valor.
 
 **Comparación con el prototipo:** el prototipo tenía la lista de fondos; ahora la tarjeta reutiliza su clase (`fondo-pago-item`), así que se ve igual que un fondo de esa lista. El resto de la pantalla no cambia.
+
+## Movimientos y Plantillas: editar un ingreso en verde
+**Archivos:** `paginas/movimientos/EditarMovimiento.jsx`, `paginas/plantillas/EditarPlantilla.jsx`, `ajustes-react.css` y los casos `03-movimientos.mjs` y `04-plantillas.mjs`.
+
+**Por qué:** el prototipo solo diseñó la edición de un gasto, así que el banner, el "Monto actual" y la etiqueta del tipo quedaron fijos en rojo. Al editar un ingreso se veía "+$2.500.000" en rojo, y la etiqueta (56 px de ancho, justo para "GASTO") cortaba "INGRESO". Figma ya tiene el diseño ("MOD05 · S4b · Editar Movimiento (Ingreso)"):
+- **Banner:** con tono verde y el monto actual en verde. Muestra lo **guardado**, así que no cambia mientras se toca el selector.
+- **Etiqueta del monto:** "INGRESO" en verde y con el ancho que necesita. Esta sí sigue al selector, porque muestra lo que se va a guardar.
+- **Editar Plantilla:** tenía el mismo error en el monto del banner. No hay pantalla de Figma para ese caso; se aplicó el mismo verde.
+
+**Concepto de React:** *la clase depende de los datos.* `className={movimiento.tipo === 'ingreso' ? 'banner-editar banner-ingreso' : 'banner-editar'}` suma una clase solo cuando hace falta, y el CSS de `ajustes-react.css` cambia los colores solo para esa clase. Así, el gasto queda exactamente como el prototipo.
+
+**Comparación con el prototipo:** con un gasto, el DOM y los colores no cambian.

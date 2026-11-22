@@ -71,7 +71,9 @@ export default function EditarMovimiento() {
   return (
     <>
       <EncabezadoPagina titulo="Editar Movimiento" subtitulo="Actualiza los datos del movimiento" />
-      <section className="banner-editar">
+      {/* El banner muestra el movimiento guardado: verde si es un ingreso
+          (Figma "MOD05 · S4b · Editar Movimiento (Ingreso)"); el prototipo solo tenia el rojo. */}
+      <section className={movimiento.tipo === 'ingreso' ? 'banner-editar banner-ingreso' : 'banner-editar'}>
         <i className={`ph ${iconoCategoria(movimiento.tipo, movimiento.categoria)}`}></i>
         <div className="info-banner">
           <span>EDITANDO</span>
