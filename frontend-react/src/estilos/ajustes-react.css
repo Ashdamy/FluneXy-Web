@@ -491,3 +491,77 @@ body.mod-plantilla-editar .monto-saldo-franja.ingreso {
   font-weight: 500;
   white-space: nowrap;
 }
+
+/* Configurar Alerta. Figma "MOD15 · S2b · Configurar Alerta (Interruptor OFF)":
+   punto gris y chip "Inactiva" gris. El prototipo solo diseña el estado ON. */
+body.mod-alertas-configurar .alerta-input-toggle.apagado {
+  border-color: rgba(148, 163, 184, 0.25);
+  color: var(--slate-400);
+}
+
+body.mod-alertas-configurar .alerta-input-toggle.apagado .punto-on {
+  background-color: var(--slate-500);
+}
+
+body.mod-alertas-configurar .info-chip.gris {
+  background-color: rgba(148, 163, 184, 0.12);
+  color: var(--slate-400);
+}
+
+/* Figma "MOD15 · S2c · Configurar Alerta (Tipo abierto)": menu bajo el
+   desplegable "Tipo de alerta", con un check en el tipo elegido. */
+body.mod-alertas-configurar .selector-tipo-alerta {
+  position: relative;
+  cursor: pointer;
+}
+
+body.mod-alertas-configurar .selector-tipo-alerta.abierto {
+  border-color: var(--indigo);
+}
+
+body.mod-alertas-configurar .menu-tipo-alerta {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #12162e;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+body.mod-alertas-configurar .opcion-tipo-alerta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--slate-300);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+body.mod-alertas-configurar .opcion-tipo-alerta:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+body.mod-alertas-configurar .opcion-tipo-alerta.elegida {
+  background-color: rgba(129, 140, 248, 0.12);
+  color: var(--slate-50);
+}
+
+body.mod-alertas-configurar .opcion-tipo-alerta i {
+  color: var(--indigo);
+  font-size: 16px;
+}

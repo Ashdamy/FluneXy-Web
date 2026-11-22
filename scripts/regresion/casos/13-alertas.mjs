@@ -29,7 +29,7 @@ ok('umbral cero no se guarda (RN15.3.1)', location.pathname === '/alertas/nueva'
 escribir('[name="umbral"]', '2500000'); await pausa(30)
 ok('vista previa en pesos', txt('.calc-monto') === 'Gasto Mensual ≥ $2.500.000', txt('.calc-monto'))
 clic('.alerta-input-toggle'); await pausa(30)
-ok('interruptor OFF', txt('.alerta-input-toggle') === 'OFF · Notificaciones Inactivas' && txt('.info-chip.indigo') === 'Inactiva')
+ok('interruptor OFF', txt('.alerta-input-toggle') === 'OFF · Notificaciones Inactivas' && txt('.info-chip.gris') === 'Inactiva')
 clic('.alerta-input-toggle'); await pausa(30)
 clic('.btn-guardar-alerta'); await espera(() => location.pathname === '/alertas')
 await espera(() => $$('.alerta-tarjeta').length === 4)
@@ -82,5 +82,27 @@ ok('de la más reciente a la más antigua (RN15.7.1)', fechas.every((f, i) => i 
 ok('motivo y valor', txt('.alerta-info h4') === 'Endeudamiento superó 35%' && txt('.alerta-medida strong') === '35.2%')
 ok('sin notificar', txt($$('.alerta-estado')[3]) === 'Sin notificar')
 ok('total', txt('.alerta-suma-total') === '4')`,
+  },
+  {
+    // Figma "MOD15 · S2c · Configurar Alerta (Tipo abierto)".
+    nombre: 'Menú del tipo de alerta', ruta: '/alertas/nueva', h1: 'Nueva Alerta',
+    js: `ok('cerrado al entrar', !$('.menu-tipo-alerta'))
+clic('.selector-tipo-alerta'); await pausa(50)
+ok('abre con los 3 tipos', $$('.opcion-tipo-alerta').map((b) => b.textContent).join(',') === 'Endeudamiento,Liquidez,Gasto Mensual', $$('.opcion-tipo-alerta').map((b) => b.textContent).join(','))
+ok('check en el elegido', txt('.opcion-tipo-alerta.elegida') === 'Endeudamiento' && $('.opcion-tipo-alerta.elegida .ph-check'))
+clic($$('.opcion-tipo-alerta')[1]); await pausa(50)
+ok('elegir cierra el menú', !$('.menu-tipo-alerta'))
+ok('el desplegable y las tarjetas eligen lo mismo', txt('.selector-tipo-alerta') === 'Liquidez' && txt('.fund-card.seleccionada strong') === 'Liquidez', txt('.selector-tipo-alerta') + ' / ' + txt('.fund-card.seleccionada strong'))
+clic($$('.fund-card')[2]); await pausa(50)
+ok('elegir una tarjeta cambia el desplegable', txt('.selector-tipo-alerta') === 'Gasto Mensual', txt('.selector-tipo-alerta'))`,
+  },
+  {
+    // Figma "MOD15 · S2b · Configurar Alerta (Interruptor OFF)".
+    nombre: 'Interruptor en OFF', ruta: '/alertas/nueva', h1: 'Nueva Alerta',
+    js: `clic('.alerta-input-toggle'); await pausa(50)
+ok('texto OFF y estilo apagado', $('.alerta-input-toggle.apagado') && txt('.alerta-input-toggle') === 'OFF · Notificaciones Inactivas', txt('.alerta-input-toggle'))
+ok('chip Inactiva en gris', txt('.info-chip.gris') === 'Inactiva')
+clic('.alerta-input-toggle'); await pausa(50)
+ok('vuelve a ON', !$('.alerta-input-toggle.apagado') && txt('.info-chip.indigo') === 'Activa')`,
   },
 ]

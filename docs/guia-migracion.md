@@ -308,3 +308,16 @@ De paso, Registrar Pago y Registrar Aporte usan el mensaje de confirmación del 
 **Por qué:** con el conflicto 22 se decidió que el balance es siempre a la fecha de hoy, porque la BD no guarda historial para calcularlo en una fecha pasada. El selector de fecha del prototipo no hacía nada. Figma ("MOD13 · S1 · Balance Financiero (Fecha fija)") lo cambia por un texto gris al lado de la campana: "Al 22 Nov 2026", con la fecha de hoy.
 
 **Concepto de React:** *pasar un elemento como prop.* `EncabezadoPagina` recibe en `extra` lo que va a la derecha del título. Antes era el selector; ahora es un `<span>` con el texto. El encabezado no cambió: solo cambió lo que se le pasa.
+
+## Alertas: menú del tipo y estado OFF
+**Archivos:** `paginas/alertas/FormularioAlerta.jsx`, `ajustes-react.css` y el caso `13-alertas.mjs`.
+
+**Por qué:** en el prototipo, el desplegable "Tipo de alerta" no abría nada, y el interruptor apagado no tenía estilo propio. Figma ya tiene las dos cosas:
+- **"(Tipo abierto)":** el desplegable abre un menú con Endeudamiento, Liquidez y Gasto Mensual, con un check en el elegido. Elegir en el menú o en las tarjetas de abajo cambia lo mismo, porque los dos usan el mismo estado `tipo`.
+- **"(Interruptor OFF)":** el punto se pone gris y el chip del panel dice "Inactiva" en gris.
+
+**Concepto de React:** *un solo estado para dos controles.* El menú y las tarjetas no tienen cada uno su valor: los dos leen y cambian `tipo`. Por eso nunca pueden quedar distintos. También hay dos detalles de eventos:
+- `evento.stopPropagation()` en las opciones evita que el clic llegue al campo y vuelva a abrir el menú.
+- `onBlur` cierra el menú cuando el foco sale del campo (`relatedTarget` es el elemento que recibe el foco).
+
+**Comparación con el prototipo:** el campo de tipo suma la clase `selector-tipo-alerta`, así que la comparación de DOM de Nueva y Editar Alerta baja un elemento (de 128/129 a 127/129). Es el cambio de Figma.
