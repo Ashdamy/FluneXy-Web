@@ -9,7 +9,6 @@ No se registra aquí el trabajo pendiente, es decir, lo que la documentación pi
 | [01](01-fecha-inicio-pasivo.md) | Fecha de inicio de un pasivo ya amortizado | RN08.1.7, RN08.1.11 | Pasivos | Abierto |
 | [02](02-fecha-al-editar-pasivo.md) | Editar un pasivo antiguo obliga a cambiar su fecha | RN08.3.7, RN08.3.3 | Pasivos | Abierto |
 | [04](04-movimientos-automaticos-fondo.md) | Movimientos de saldo inicial y de ajuste frente a la BD | RN04.1.4, RN04.3.4, `ck_monto_movimiento` | Fondos, Movimientos | Abierto |
-| [06](06-texto-requisitos-contrasena.md) | Texto de requisitos de la contraseña | RN01.3.5, RN02.1.2 | Autenticación | Decidido (opción 1), por aplicar |
 | [09](09-descripcion-plantilla.md) | Descripción de plantillas sin campo en el prototipo | RN06.1.7, `plantillas.descripcion` | Plantillas | Abierto |
 | [10](10-cuotas-para-metas.md) | Cuotas para metas | CU10.2, HU10.1, HU10.3, `cuotas.id_pasivo` | Cuotas, Metas | Decidido (opción 1), falta corregir la documentación |
 | [11](11-descripcion-meta.md) | Descripción de una meta | IEEE, HU09.1, tabla `metas` | Metas | Decidido (opción 1, derivado), solo documentación |
@@ -24,6 +23,7 @@ No se registra aquí el trabajo pendiente, es decir, lo que la documentación pi
 | [24](24-indicadores-sin-definir.md) | Indicadores sin definición | RN14.1.1, RN13.6.1 | Indicadores | Abierto |
 | [25](25-que-se-proyecta-en-el-flujo.md) | Qué se proyecta en el flujo de caja | RN12.2.1, RN12.3.1, RN12.5.1 | Flujo de caja | Decidido (opción 1, derivado); una parte depende del 04 |
 | [27](27-tipos-de-alerta.md) | Tipos de alerta | RN15.2.1, RN15.3.2, `tipo_alerta` | Alertas | Abierto |
+| [29](29-inicio-con-google-apple.md) | Inicio de sesión con Google o Apple | RN01.1.1 | Autenticación | Abierto |
 | [28](28-asistente-ia-o-preguntas.md) | Asistente con IA o con preguntas registradas | OE08 (IEEE), RN17.3.4, RN17.4.1 | Asistente | Abierto |
 
 ## Resueltos
@@ -31,8 +31,9 @@ Conflictos ya decididos y aplicados en la aplicación. Se guardan en [resueltos/
 
 | # | Conflicto | Decisión | Qué queda |
 |---|---|---|---|
-| [03](resueltos/03-registro-verificacion-codigo.md) | Registro con verificación de código | Registro sin código de verificación; correo repetido no pasa | Texto de ayuda del correo y mensaje de confirmación: ya tienen diseño (rediseño de Figma), por aplicar |
+| [03](resueltos/03-registro-verificacion-codigo.md) | Registro con verificación de código | Registro sin código de verificación; correo repetido no pasa | — (texto del correo, aviso de correo repetido y mensaje de cuenta creada aplicados el 2026-11-22) |
 | [05](resueltos/05-saldo-fondo-calculado.md) | Saldo del fondo calculado o almacenado | Saldo guardado; datos de ejemplo cuadrados; consulta de control | Transacción en el backend |
+| [06](resueltos/06-texto-requisitos-contrasena.md) | Texto de requisitos de la contraseña | La pantalla dice lo que se valida (regla completa) | — |
 | [07](resueltos/07-plantilla-vencida.md) | Plantilla vencida o inactiva | Queda inactiva en los datos y se muestra "Vencida" | Aclaración opcional en MOD06 (documentación) |
 | [08](resueltos/08-tipo-al-editar.md) | Cambiar el tipo al editar un movimiento o una plantilla | El tipo se cambia al editar movimientos y plantillas | — |
 | [13](resueltos/13-fondo-del-aporte.md) | Fondo de un aporte | El aporte sale siempre del fondo de la meta (decidido por Claude, por revisar) | — |

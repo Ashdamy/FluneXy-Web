@@ -27,7 +27,7 @@ Decidido por Santiago el 2026-11-13: opción 1. **Aplicado el 2026-11-15** (punt
 - Correo repetido: aviso debajo del campo, "Ya existe una cuenta con este correo", con el panel de caminos posibles ("MOD02 · S1b · Registro (Correo ya registrado) (Rediseño)", id 3186:8300). Reemplaza al recuadro de la S8.
 - Mensaje de confirmación: toast "¡Cuenta creada!" en Iniciar sesión ("MOD01 · S1b · Iniciar Sesión (Cuenta Creada) (Rediseño)", id 3186:8159).
 
-Quedan por aplicar en la aplicación junto con el rediseño.
+Quedan por aplicar en la aplicación junto con el rediseño. **Aplicados el 2026-11-22.**
 
 ## Solución decidida
 - **El código de verificación es solo para recuperar la contraseña** (HU01.3: Recuperar contraseña → código → Nueva contraseña).

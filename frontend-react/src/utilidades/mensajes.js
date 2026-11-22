@@ -45,6 +45,9 @@ export const MENSAJES = {
   }),
   aporteRegistrado: (detalle) => ({ titulo: 'Aporte registrado correctamente', texto: detalle }),
 
+  // Autenticacion. "¡Cuenta creada!" es el texto de Figma (HU02.1 paso 13).
+  cuentaCreada: { titulo: '¡Cuenta creada!', texto: 'Ya puedes iniciar sesión con tu correo.' },
+
   perfilActualizado: { titulo: 'Información actualizada correctamente', texto: GUARDADO },
   contrasenaActualizada: { titulo: 'Contraseña actualizada correctamente', texto: 'Úsala la próxima vez que inicies sesión.' },
 }

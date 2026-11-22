@@ -10,6 +10,9 @@ Decisiones tomadas en la migración a React donde la documentación no da una re
 | Recuperar contraseña con código | RN01.3.2 a RN01.3.8, RN01.6.1 a RN01.6.4 | Se envía un código de 6 dígitos; el botón dice "Enviar código" y no "Enviar enlace de recuperación" | Decidió Santiago el 2026-11-17. Todas las reglas hablan de código; "enlace" solo aparece en el paso 4 del caso de uso, que se toma como error de la documentación |
 | Correo ya registrado | RN02.1.5 | Aviso debajo del campo: "Ya existe una cuenta con este correo" | Decidió Santiago el 2026-11-17, con el rediseño (reemplaza al recuadro de la S8) |
 | Error al iniciar sesión | RN01.5.1, RN01.5.4 | Solo el mensaje general, sin decir si falló el correo o la contraseña | Las reglas piden no revelar información de las credenciales |
+| Qué se revisa al iniciar sesión | RN01.1.2, RN01.1.3, RN01.1.4 | Sin backend solo se compara el correo con el usuario de prueba y que la cuenta esté activa; si no coincide, sale el error. La contraseña no se revisa | Claude. En la BD la contraseña va cifrada; la revisión real la hará la API |
+| Panel de marca solo en escritorio | — | El panel de la izquierda se ve desde 1200 px; en pantallas más chicas se oculta y la página queda como el prototipo, con el logo arriba | Claude. Figma solo diseña escritorio (1440 px), y el panel (600 px) más el formulario (504 px) no caben bien debajo de 1200 px |
+| Opciones del panel "correo ya registrado" | RN02.1.5 | "Iniciar sesión" y "Recuperar contraseña" llevan a esas pantallas; "Usar otro correo" vuelve al campo de correo y lo selecciona | Claude. Figma las dibuja con flecha, como enlaces, sin decir a dónde van |
 
 ## Pagos
 

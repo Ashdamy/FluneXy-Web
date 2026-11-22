@@ -56,7 +56,7 @@ export default function CambiarContrasena() {
                   <p>Fortaleza excelente</p>
                 </div>
                 {/* Texto del prototipo; se valida la regla completa de RN02.3 (conflicto 06). */}
-                <p className="cp-req"><i className="ph ph-check"></i> Mínimo 8 caracteres, una mayúscula y un número</p>
+                <p className="cp-req"><i className="ph ph-check"></i> Mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial</p>
                 <CampoClave id="confirmar" etiqueta="CONFIRMAR NUEVA CONTRASEÑA" autoComplete="new-password" onInput={limpiar} />
               </div>
             </section>

@@ -335,3 +335,30 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 **Conflicto 20:** el aviso dice "Edita la meta para ponerle una nueva fecha". Es cierto hoy, porque editar obliga a poner una fecha futura (RN09.3.5), y seguiría siéndolo con la otra opción del conflicto.
 
 **Concepto de React:** *el estado se calcula, no se guarda.* "Vencida" no es una columna de la BD: `estadoMeta(meta)` la deduce cada vez a partir de la fecha y los montos. Por eso, cuando se edita la meta con una fecha nueva, deja de estar vencida sin que haya que "acordarse" de cambiar nada.
+
+## Autenticación: rediseño de Figma
+**Archivos nuevos:** `paginas/autenticacion/PanelMarca.jsx`. **Cambiados:** las 6 páginas de `paginas/autenticacion/`, `componentes/LayoutPublico.jsx` (ahora también muestra el mensaje de confirmación), `paginas/usuario/CambiarContrasena.jsx` (texto de requisitos), `utilidades/mensajes.js`, `ajustes-react.css` y el caso `01-autenticacion.mjs`.
+
+**Por qué:** Santiago eligió el rediseño de Figma ("Cambios v2 · MOD01 - Autenticación (Rediseño)") para Autenticación. Cada pantalla tiene a la izquierda un panel de marca de 600 px, y a la derecha el formulario del prototipo, que conserva su HTML.
+
+| Pantalla | Panel de la izquierda |
+|---|---|
+| Iniciar sesión | Tarjetas de ejemplo (balance, movimientos y meta) |
+| Iniciar sesión con error | Tres consejos y "Tu cuenta sigue protegida" |
+| Iniciar sesión después de registrarse | Primeros pasos, junto con el mensaje "¡Cuenta creada!" |
+| Registro | Las cuatro funciones de FluneXy |
+| Registro con correo repetido | Tres caminos: iniciar sesión, recuperar contraseña o usar otro correo |
+| Recuperar, Verificación y Nueva contraseña | "Paso 1, 2 y 3 de 3", con su barra de avance |
+| Cierre de sesión | Resumen de seguridad |
+
+**Cambios en el formulario:**
+- **Inicio de sesión:** si el correo no es el del usuario de prueba o la cuenta está inactiva, sale el mensaje general de error (RN01.5.1 y RN01.5.4), los campos en rojo y el botón "Intentar de nuevo".
+- **Registro:** el texto de ayuda dice "Lo usarás para iniciar sesión." y el correo repetido se avisa debajo del campo, en lugar del aviso del navegador.
+- **Recuperar contraseña:** habla de "código" y no de "enlace".
+- **Nueva contraseña y Cambiar contraseña:** dicen los requisitos completos (conflicto 06).
+- **Al guardar la nueva contraseña:** sale el mensaje "Contraseña actualizada correctamente".
+- **Botones de redes:** dicen "Google" y "Apple", como Figma. No hacen nada, y su uso quedó como conflicto 29.
+
+**Concepto de React:** *datos en lugar de nueve componentes.* Los nueve paneles comparten la misma base. `PanelMarca` guarda cada variante como un objeto (colores, etiqueta, título, texto y una función que dibuja el contenido del centro) y la base se escribe una sola vez. Los colores viajan como variables de CSS (`--acento`, `--brillo-1`) en el `style` del panel. Cada página elige la variante según su estado, por ejemplo `variante={error ? 'error' : 'inicio'}`.
+
+**Concepto de CSS:** `display: contents`. En celular, la columna nueva (`.auth-columna-formulario`) "desaparece" para el CSS y sus hijos se comportan como si estuvieran directo en `<main>`. Por eso las pantallas pequeñas quedan exactamente como el prototipo.

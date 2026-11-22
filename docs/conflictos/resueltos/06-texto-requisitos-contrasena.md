@@ -17,7 +17,7 @@ Las tres pantallas que piden una contraseña nueva validan la regla completa (8 
 
 En las dos últimas la pantalla pide menos de lo que se valida.
 
-**Relación con lo ya decidido:** el [conflicto 03](resueltos/03-registro-verificacion-codigo.md) (decidido) cambia el texto de ayuda del correo en Registro; si se elige aquí la opción 1, se pueden corregir los textos de las tres pantallas en el mismo cambio.
+**Relación con lo ya decidido:** el [conflicto 03](03-registro-verificacion-codigo.md) (decidido) cambia el texto de ayuda del correo en Registro; si se elige aquí la opción 1, se pueden corregir los textos de las tres pantallas en el mismo cambio.
 
 *Revisado el 2026-11-13, con todos los módulos migrados.*
 
@@ -28,14 +28,14 @@ En las dos últimas la pantalla pide menos de lo que se valida.
 **Recomendación (no es una decisión):** opción 1.
 
 ## Estado
-Decidido por Santiago el 2026-11-17: opción 1. Por aplicar.
+Decidido por Santiago el 2026-11-17: opción 1. **Aplicado el 2026-11-22.**
 
 ## Solución decidida
 La aplicación valida la regla completa de RN01.3.5 y RN02.1.2, y la pantalla dice lo mismo que se valida:
 
 > Mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial.
 
-## Cambios por aplicar
-1. **Figma:** cambiar el texto de requisitos de "MOD01 · S5 · Nueva Contraseña (Rediseño)" (id 3186:8469), que hoy repite el texto del prototipo.
-2. **Aplicación:** el mismo texto en Nueva Contraseña (recuperación) y Cambiar Contraseña (Usuario). Registro se hace con el rediseño de Figma.
+## Cambios aplicados
+1. **Figma:** el texto de "MOD01 · S5 · Nueva Contraseña (Rediseño)" ya lo tiene (lo cambió el diseñador).
+2. **Aplicación:** `paginas/autenticacion/NuevaContrasena.jsx` y `paginas/usuario/CambiarContrasena.jsx` muestran el texto nuevo. Registro no muestra requisitos; valida la regla completa con el aviso del navegador.
 3. **Documentación:** ninguno; la regla ya está bien escrita.
