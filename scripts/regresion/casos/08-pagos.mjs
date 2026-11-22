@@ -12,7 +12,7 @@ ok('mensaje con el impacto', /Saldo del pasivo: .*Se descontó de /.test(txt('.m
     nombre: 'Registrar aporte', ruta: '/pagos/registrar-aporte?meta=1', titulo: 'Registrar Aporte', body: 'mod-pagos', h1: 'Registrar Aporte',
     js: `ok('conflicto 13: sin lista para elegir fondo', $$('.fondo-pago-item').length === 1 && !$('button.fondo-pago-item'))
 ok('tarjeta fija con el fondo de la meta', txt('.fondo-fijo-aporte strong') === 'Fondo de la meta: Nequi · $380.000', txt('.fondo-fijo-aporte strong'))
-ok('candado', $('.fondo-fijo-aporte .ph-lock-simple') && !$('.aviso-fondo-inactivo'))
+ok('candado', $('.fondo-fijo-aporte .ph-lock-simple') && !$('.aviso-ambar'))
 escribir('[name="monto"]', '500.000'); await pausa(30); clic('.btn-guardar'); await pausa(50)
 ok('más que el saldo de Nequi no se registra (RN05.0.1)', location.pathname === '/pagos/registrar-aporte')
 escribir('[name="monto"]', '100.000'); await pausa(30); clic('.btn-guardar'); await espera(() => location.pathname === '/pagos/historial')
@@ -28,7 +28,7 @@ clic('.btn-desactivar-fondo'); await espera(() => location.pathname === '/fondos
 history.pushState({}, '', '/pagos/registrar-aporte?meta=1'); dispatchEvent(new PopStateEvent('popstate'))
 await espera(() => $('.fondo-fijo-aporte'))
 ok('chip Inactivo en la tarjeta', txt('.chip-fondo-inactivo') === 'Inactivo', txt('.chip-fondo-inactivo'))
-ok('aviso para cambiarlo en Editar Meta', /Cámbialo en Editar Meta/.test(txt('.aviso-fondo-inactivo')), txt('.aviso-fondo-inactivo'))
+ok('aviso para cambiarlo en Editar Meta', /Cámbialo en Editar Meta/.test(txt('.aviso-ambar')), txt('.aviso-ambar'))
 ok('botón deshabilitado', $('.btn-guardar').disabled)
 ok('nota del resumen', txt('.resumen-nota') === 'No puedes registrar aportes mientras el fondo de la meta esté inactivo.', txt('.resumen-nota'))`,
   },

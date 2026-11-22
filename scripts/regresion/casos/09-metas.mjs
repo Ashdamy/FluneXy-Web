@@ -145,4 +145,27 @@ ok('el aporte sube el progreso', txt('.hero-valor') === '51%', txt('.hero-valor'
 ok('último aporte actualizado', /^Último aporte: \\$200\\.000 hoy$/.test(txt('.a-info span')), txt('.a-info span'))`,
   },
   { nombre: 'Aporte a meta inactiva', ruta: '/pagos/registrar-aporte?meta=5', redirige: '/metas' },
+  {
+    // Figma "MOD09 · S1f · Mis Metas (Meta vencida)" y "MOD09 · S3c · Detalle de Meta (Vencida)".
+    nombre: 'Meta vencida', ruta: '/metas', h1: 'Mis Metas',
+    js: `${fechaEnMeses}
+const m = await import('/src/datos/metas.js')
+const meta = m.obtenerMeta(1)
+m.actualizarMeta(1, { nombre: meta.nombre, montoObjetivo: meta.montoObjetivo, fechaObjetivo: enMeses(-3), fondoId: meta.fondoId })
+clic('.navegacion-barra a[href="/fondos"]'); await pausa(100); clic('.navegacion-barra a[href="/metas"]')
+await espera(() => $('.tarjeta-meta .estado-vencida'))
+const tarjeta = $$('.tarjeta-meta').find((t) => t.querySelector('h3').textContent === 'Moto Nueva')
+ok('chip Vencida en rojo', tarjeta.querySelector('.estado').textContent === 'Vencida' && getComputedStyle(tarjeta.querySelector('.estado')).color === 'rgb(248, 113, 113)', getComputedStyle(tarjeta.querySelector('.estado')).color)
+ok('plazo dice Vencida', /• Vencida$/.test(tarjeta.querySelector('.etiqueta-fecha').textContent), tarjeta.querySelector('.etiqueta-fecha').textContent)
+ok('pide todo lo que falta (conflicto 15)', tarjeta.querySelector('.aporte-mensual span').textContent === '$6.000.000/mes', tarjeta.querySelector('.aporte-mensual span').textContent)
+clic(tarjeta); await espera(() => location.pathname === '/metas/1' && $('.hero-card'))
+ok('detalle: chip Vencida', $('.chip-estado.vencida') && txt('.chip-estado') === 'Vencida')
+ok('detalle: aviso de Figma', txt('.aviso-meta-vencida strong') === 'Meta vencida sin cumplir' && /Edita la meta para ponerle una nueva fecha/.test(txt('.aviso-meta-vencida p')))
+ok('detalle: ESTADO dice Vencida', txt('.estado-vencida-texto') === 'Vencida')
+ok('detalle: 0 días restantes', txt('.c-der strong') === '0')`,
+  },
+  {
+    nombre: 'Meta sin vencer no muestra el aviso', ruta: '/metas/2', h1: 'Detalle de Meta',
+    js: `ok('sin aviso ni chip vencida', !$('.aviso-meta-vencida') && !$('.chip-estado.vencida'))`,
+  },
 ]

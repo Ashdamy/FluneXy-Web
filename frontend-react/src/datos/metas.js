@@ -71,14 +71,20 @@ export const ESTADOS_META = {
   esfuerzo: { etiqueta: 'Requiere esfuerzo', codigo: 'REQUIERE_ESFUERZO' },
   'casi-lista': { etiqueta: '¡Casi lista!', codigo: 'CASI_LISTA' },
   completada: { etiqueta: 'Completada', codigo: 'COMPLETADA' },
+  // Fecha objetivo pasada sin llegar al monto. Diseño de Figma: "MOD09 · S1f ·
+  // Mis Metas (Meta vencida)" y "MOD09 · S3c · Detalle de Meta (Vencida)".
+  vencida: { etiqueta: 'Vencida', codigo: 'VENCIDA' },
   inactiva: { etiqueta: 'Inactiva', codigo: 'INACTIVA' },
 }
+
+export const metaVencida = (meta) => !metaCompletada(meta) && meta.fechaObjetivo < hoy
 
 export function estadoMeta(meta) {
   let clave = 'progreso'
   const progreso = progresoMeta(meta)
   if (!meta.activo) clave = 'inactiva'
   else if (metaCompletada(meta)) clave = 'completada'
+  else if (metaVencida(meta)) clave = 'vencida'
   // RN09.1.7: sin aportes la meta sigue "En progreso".
   else if (meta.montoAhorrado > 0 && progreso < 25) clave = 'esfuerzo'
   else if (progreso >= 50 && mesesRestantes(meta.fechaObjetivo) <= 3) clave = 'casi-lista'
@@ -86,7 +92,9 @@ export function estadoMeta(meta) {
 }
 
 // "Dic 2025 • 6 meses" del listado.
+// Si la fecha ya paso: "Ago 2026 • Vencida".
 export function textoPlazo(fechaObjetivo) {
+  if (fechaObjetivo < hoy) return `${formatoMesAnio(fechaObjetivo)} • Vencida`
   const meses = mesesRestantes(fechaObjetivo)
   return `${formatoMesAnio(fechaObjetivo)} • ${meses} ${meses === 1 ? 'mes' : 'meses'}`
 }

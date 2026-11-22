@@ -59,12 +59,23 @@ export default function DetalleMeta() {
         <div className="hero-icono"><i className="ph ph-target"></i></div>
         <h2 className="hero-titulo">{meta.nombre}</h2>
         <span className="badge-tipo">Meta Financiera</span>
-        <span className="chip-estado">{estado.etiqueta}</span>
+        <span className={estado.clave === 'vencida' ? 'chip-estado vencida' : 'chip-estado'}>{estado.etiqueta}</span>
         <span className="hero-label">PROGRESO DE AHORRO</span>
         <strong className="hero-valor">{progreso}%</strong>
         <span className="hero-detalle">{formatoPesos(meta.montoAhorrado)} de {formatoPesos(meta.montoObjetivo)}</span>
         <span className="hero-faltan">Faltan {formatoPesos(Math.max(0, meta.montoObjetivo - meta.montoAhorrado))}</span>
       </section>
+      {/* Figma "MOD09 · S3c · Detalle de Meta (Vencida)". RN09.3.5 pide una fecha
+          futura al editar, asi que editar es la forma de darle un plazo nuevo (conflicto 20). */}
+      {estado.clave === 'vencida' && (
+        <div className="aviso-ambar aviso-meta-vencida" role="status">
+          <span className="icono-aviso-ambar"><i className="ph ph-warning"></i></span>
+          <div>
+            <strong>Meta vencida sin cumplir</strong>
+            <p>La fecha objetivo ya pasó. Edita la meta para ponerle una nueva fecha.</p>
+          </div>
+        </div>
+      )}
       <section className="calc-card">
         <div className="c-icono"><i className="ph ph-coins"></i></div>
         <div className="c-info">
@@ -93,7 +104,8 @@ export default function DetalleMeta() {
             <i className="ph ph-check-circle"></i>
             <span className="tile-label">ESTADO</span>
           </div>
-          <strong>{estado.codigo}</strong>
+          {/* Como en Figma: los demas estados muestran el codigo (EN_PROCESO) y la vencida dice "Vencida" en rojo. */}
+          {estado.clave === 'vencida' ? <strong className="estado-vencida-texto">{estado.etiqueta}</strong> : <strong>{estado.codigo}</strong>}
         </div>
       </section>
       {/* RN09.2.5: Registrar Aporte lleva al modulo Pagos. RN09.4.4: una meta

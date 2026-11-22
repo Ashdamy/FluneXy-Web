@@ -88,8 +88,8 @@ function FormularioAporte({ meta }) {
             <span className="etiqueta-campo">FONDO ASOCIADO</span>
             <FondoDeLaMeta fondo={fondo} />
             {!fondo.activo && (
-              <div className="aviso-fondo-inactivo" role="alert">
-                <span className="icono-aviso-fondo"><i className="ph ph-warning"></i></span>
+              <div className="aviso-ambar" role="alert">
+                <span className="icono-aviso-ambar"><i className="ph ph-warning"></i></span>
                 <div>
                   <strong>Fondo inactivo</strong>
                   <p>El fondo de esta meta está inactivo. Cámbialo en Editar Meta para poder aportar.</p>

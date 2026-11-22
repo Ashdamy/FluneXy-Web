@@ -20,5 +20,7 @@ Aplica RN09.3.5 tal cual: el campo de fecha no acepta días anteriores a hoy, ta
 
 **Recomendación (no es una decisión):** decidirlo junto con el conflicto 02 para que Pasivos y Metas se comporten igual.
 
+**Relación con el diseño (2026-11-22):** el detalle de una meta vencida ya muestra el aviso de Figma, "La fecha objetivo ya pasó. Edita la meta para ponerle una nueva fecha.". Ese texto vale con las dos opciones: con la 2 (la de hoy) editar obliga a poner la fecha nueva, y con la 1 sería la forma de darle un plazo nuevo.
+
 ## Estado
 Abierto hasta que el equipo decida.

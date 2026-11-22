@@ -321,3 +321,17 @@ De paso, Registrar Pago y Registrar Aporte usan el mensaje de confirmación del 
 - `onBlur` cierra el menú cuando el foco sale del campo (`relatedTarget` es el elemento que recibe el foco).
 
 **Comparación con el prototipo:** el campo de tipo suma la clase `selector-tipo-alerta`, así que la comparación de DOM de Nueva y Editar Alerta baja un elemento (de 128/129 a 127/129). Es el cambio de Figma.
+
+## Metas: estado Vencida
+**Archivos:** `datos/metas.js` (`metaVencida`, estado `vencida`, `textoPlazo`), `paginas/metas/DetalleMeta.jsx`, `ajustes-react.css` (`.estado-vencida`, chip y aviso) y el caso `09-metas.mjs`. El aviso ámbar de Registrar Aporte se renombró a `.aviso-ambar` para usarlo también aquí.
+
+**Por qué:** una meta activa cuya fecha objetivo ya pasó sin llegar al monto no tenía estado propio; salía "En progreso" o "Requiere esfuerzo". Figma ya tiene el diseño:
+- **Listado** ("MOD09 · S1f · Mis Metas (Meta vencida)"): chip "Vencida" en rojo y plazo "Ago 2026 • Vencida".
+- **Detalle** ("MOD09 · S3c · Detalle de Meta (Vencida)"): chip rojo, el aviso "Meta vencida sin cumplir" y el recuadro ESTADO que dice "Vencida".
+- **Ahorro mensual:** pide todo lo que falta, porque quedan 0 meses (conflicto 15).
+
+El orden de los estados es: inactiva → completada → **vencida** → requiere esfuerzo → casi lista → en progreso. Una meta que llegó al monto queda "Completada" aunque la fecha haya pasado.
+
+**Conflicto 20:** el aviso dice "Edita la meta para ponerle una nueva fecha". Es cierto hoy, porque editar obliga a poner una fecha futura (RN09.3.5), y seguiría siéndolo con la otra opción del conflicto.
+
+**Concepto de React:** *el estado se calcula, no se guarda.* "Vencida" no es una columna de la BD: `estadoMeta(meta)` la deduce cada vez a partir de la fecha y los montos. Por eso, cuando se edita la meta con una fecha nueva, deja de estar vencida sin que haya que "acordarse" de cambiar nada.

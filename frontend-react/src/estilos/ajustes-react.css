@@ -411,7 +411,7 @@ body.mod-plantilla-detalle .chip-estado.inactivo .punto {
   background-color: var(--slate-400);
 }
 
-.aviso-fondo-inactivo {
+.aviso-ambar {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -422,7 +422,7 @@ body.mod-plantilla-detalle .chip-estado.inactivo .punto {
   background-color: rgba(251, 191, 36, 0.06);
 }
 
-.aviso-fondo-inactivo .icono-aviso-fondo {
+.aviso-ambar .icono-aviso-ambar {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -435,14 +435,14 @@ body.mod-plantilla-detalle .chip-estado.inactivo .punto {
   font-size: 18px;
 }
 
-.aviso-fondo-inactivo strong {
+.aviso-ambar strong {
   display: block;
   color: var(--amber);
   font-size: 13px;
   font-weight: 600;
 }
 
-.aviso-fondo-inactivo p {
+.aviso-ambar p {
   margin: 2px 0 0;
   color: var(--slate-400);
   font-size: 12px;
@@ -564,4 +564,28 @@ body.mod-alertas-configurar .opcion-tipo-alerta.elegida {
 body.mod-alertas-configurar .opcion-tipo-alerta i {
   color: var(--indigo);
   font-size: 16px;
+}
+
+/* Meta vencida (fecha objetivo pasada sin llegar al monto). Figma "MOD09 ·
+   S1f · Mis Metas (Meta vencida)" y "MOD09 · S3c · Detalle de Meta (Vencida)":
+   chip rojo, para distinguirlo del ambar de "Requiere esfuerzo". */
+.estado-vencida {
+  background-color: rgba(248, 113, 113, 0.14);
+  color: var(--red);
+}
+
+body.mod-meta-detalle .chip-estado.vencida {
+  background-color: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: var(--red);
+}
+
+body.mod-meta-detalle .tile.tile-indigo strong.estado-vencida-texto {
+  color: var(--red);
+}
+
+/* El aviso usa .aviso-ambar (el mismo de Registrar Aporte); aqui solo el
+   margen para alinearlo con las tarjetas del detalle. */
+body.mod-meta-detalle .aviso-meta-vencida {
+  margin: 16px 40px 0;
 }
