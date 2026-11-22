@@ -301,3 +301,10 @@ De paso, Registrar Pago y Registrar Aporte usan el mensaje de confirmación del 
 **Concepto de React:** *la clase depende de los datos.* `className={movimiento.tipo === 'ingreso' ? 'banner-editar banner-ingreso' : 'banner-editar'}` suma una clase solo cuando hace falta, y el CSS de `ajustes-react.css` cambia los colores solo para esa clase. Así, el gasto queda exactamente como el prototipo.
 
 **Comparación con el prototipo:** con un gasto, el DOM y los colores no cambian.
+
+## Balance: fecha de corte fija (conflicto 22)
+**Archivos:** `paginas/balance/BalanceFinanciero.jsx`, `ajustes-react.css` y el caso `10-balance.mjs`.
+
+**Por qué:** con el conflicto 22 se decidió que el balance es siempre a la fecha de hoy, porque la BD no guarda historial para calcularlo en una fecha pasada. El selector de fecha del prototipo no hacía nada. Figma ("MOD13 · S1 · Balance Financiero (Fecha fija)") lo cambia por un texto gris al lado de la campana: "Al 22 Nov 2026", con la fecha de hoy.
+
+**Concepto de React:** *pasar un elemento como prop.* `EncabezadoPagina` recibe en `extra` lo que va a la derecha del título. Antes era el selector; ahora es un `<span>` con el texto. El encabezado no cambió: solo cambió lo que se le pasa.

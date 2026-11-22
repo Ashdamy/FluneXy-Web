@@ -481,3 +481,13 @@ body.mod-editar-movimiento .campo-monto .badge-tipo.badge-ingreso {
 body.mod-plantilla-editar .monto-saldo-franja.ingreso {
   color: var(--green);
 }
+
+/* Balance: fecha de corte fija (conflicto 22). Figma "MOD13 · S1 · Balance
+   Financiero (Fecha fija)": texto secundario al lado de la campana, en lugar
+   del selector de fecha del prototipo. */
+.fecha-corte-balance {
+  color: var(--slate-400);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}

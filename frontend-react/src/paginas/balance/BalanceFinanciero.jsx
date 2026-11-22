@@ -21,18 +21,13 @@ export default function BalanceFinanciero() {
   // RN13.6.1: pasivos / activos (el mismo indice que usa Mis Pasivos).
   const endeudamiento = indiceEndeudamiento()
 
-  // ponytail: la fecha de corte (RN13.1.2) es decorativa como en el prototipo; muestra hoy (conflicto 22).
-  const selector = (
-    <div className="selector-periodo">
-      <span className="icono-periodo"><i className="ph ph-calendar"></i></span>
-      <span className="texto-periodo">{formatoFecha(diaISO())}</span>
-      <span className="flecha-periodo">▾</span>
-    </div>
-  )
+  // Conflicto 22: el balance es siempre a la fecha de hoy. Figma "MOD13 · S1 ·
+  // Balance Financiero (Fecha fija)" cambia el selector del prototipo por este texto.
+  const fechaCorte = <span className="fecha-corte-balance">Al {formatoFecha(diaISO())}</span>
 
   return (
     <>
-      <EncabezadoPagina titulo="Balance Financiero" subtitulo="Patrimonio Neto" extra={selector} />
+      <EncabezadoPagina titulo="Balance Financiero" subtitulo="Patrimonio Neto" extra={fechaCorte} />
       <div className="balance-dashboard">
         <div className="bal-columna-izq">
           <section className="bal-hero">

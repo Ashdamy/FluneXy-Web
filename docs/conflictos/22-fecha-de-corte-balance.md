@@ -32,4 +32,4 @@ Por qué: con el [conflicto 05](resueltos/05-saldo-fondo-calculado.md) la BD gua
 ## Cambios por aplicar
 1. **Aplicación y BD:** ninguno; ya funciona así.
 2. **Documentación (equipo):** RN13.1.1, RN13.1.2 y RN13.2.1 hablan de una fecha de corte elegida; dejarlas como "a la fecha actual".
-3. **Pendiente de diseño:** el selector de fecha del prototipo podría quitarse o cambiarse por un texto ("Al 13 Nov 2026").
+3. **Diseño: aplicado el 2026-11-22.** El selector de fecha del prototipo se cambió por el texto "Al 22 Nov 2026" (fecha de hoy), como en Figma "MOD13 · S1 · Balance Financiero (Fecha fija)".

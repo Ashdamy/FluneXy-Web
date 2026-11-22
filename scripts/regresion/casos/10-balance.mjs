@@ -6,7 +6,7 @@ ok('menú marca Balance', txt('.navegacion-barra a.activo') === 'Balance financi
 ok('total activos = activos vigentes', dato(0) === '$235.000.000', dato(0))
 ok('patrimonio = activos - pasivos (RN13.4.1)', (() => { const n = (s) => Number(s.replace(/[$.]/g, '')); return n(dato(2)) === n(dato(0)) - n(dato(1)) })(), dato(2))
 ok('hero = patrimonio', txt('.bal-hero-valor') === dato(2))
-ok('selector de fecha en el encabezado', $('.encabezado-pagina .acciones-derecha-pagina .selector-periodo') && $('.acciones-derecha-pagina .acciones-usuario'))
+ok('fecha de corte fija en el encabezado (conflicto 22)', /^Al \\d{1,2} [A-Z][a-z]{2} \\d{4}$/.test(txt('.acciones-derecha-pagina .fecha-corte-balance')) && !$('.selector-periodo') && $('.acciones-derecha-pagina .acciones-usuario'), txt('.fecha-corte-balance'))
 ok('endeudamiento con nivel', /^Riesgo (bajo|moderado|alto)$/.test(txt('.bal-tile-estado')), txt('.bal-tile-estado'))
 clic(boton('Ver Flujo de Caja')); await espera(() => location.pathname === '/flujo-caja')
 ok('botón a Flujo de Caja', location.pathname === '/flujo-caja')`,
