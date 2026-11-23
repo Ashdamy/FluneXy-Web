@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import EstadoVacio from '../../componentes/EstadoVacio.jsx'
+import FiltroEstado from '../../componentes/FiltroEstado.jsx'
 import {
   ahorroMensual,
   desactivarMeta,
   estadoMeta,
+  listarMetas,
   metaCompletada,
-  metasActivas,
   metasEnProgreso,
   progresoMeta,
   textoPlazo,
@@ -17,8 +18,61 @@ import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoMesAnio } from '../../utilidades/fecha.js'
+import { filtrarPorEstado, filtrarPorNombre } from '../../utilidades/filtros.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarMeta from './ModalDesactivarMeta.jsx'
+
+// Tarjeta de una meta inactiva. Figma "MOD09 · S1e · Mis Metas (Filtro:
+// Inactivas)": todo en gris, chip "Pausada", punto "Inactiva" y solo Ver.
+function TarjetaMetaInactiva({ meta, onVer }) {
+  const progreso = progresoMeta(meta)
+  return (
+    <div className="col-12 col-lg-6">
+      <article className="tarjeta-meta meta-inactiva h-100" onClick={onVer}>
+        <div className="contenido-meta">
+          <div className="encabezado-meta">
+            <div className="icono-meta"><i className="ph ph-target"></i></div>
+            <div>
+              <h3>{meta.nombre}</h3>
+              {/* Figma dice "Desactivada el …", pero la BD no guarda esa fecha (conflicto 30). */}
+              <span className="etiqueta-fecha">Meta: {formatoMesAnio(meta.fechaObjetivo)}</span>
+            </div>
+          </div>
+          <div className="badge-porcentaje">
+            <span className="porcentaje">{progreso}%</span>
+            <span className="label-logrado">logrado</span>
+          </div>
+          <div className="barra-progreso">
+            <div className="barra-progreso-llenado" style={{ width: `${progreso}%` }}></div>
+          </div>
+          <div className="detalle-meta">
+            <strong>{formatoPesos(meta.montoAhorrado)}</strong>
+            <span>/ {formatoPesos(meta.montoObjetivo)}</span>
+          </div>
+          <div className="aporte-mensual">
+            <span>{formatoPesos(ahorroMensual(meta))}/mes</span>
+          </div>
+          <div className="estado-meta">
+            <span className="estado estado-pausada">Pausada</span>
+            <div className="acciones-meta">
+              <button
+                type="button"
+                title="Ver detalle"
+                onClick={(evento) => {
+                  evento.stopPropagation()
+                  onVer()
+                }}
+              >
+                <i className="ph ph-eye"></i>
+              </button>
+            </div>
+            <span className="badge-estado badge-inactiva">Inactiva</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  )
+}
 
 function TarjetaMeta({ meta, onVer, onEditar, onDesactivar }) {
   const completada = metaCompletada(meta)
@@ -91,10 +145,11 @@ function TarjetaMeta({ meta, onVer, onEditar, onDesactivar }) {
 export default function MisMetas() {
   const navigate = useNavigate()
   const mostrarMensaje = useMensaje()
-  // El listado del prototipo ("Objetivos en progreso", "No tienes metas
-  // activas") solo muestra metas activas; las inactivas no tienen diseño.
-  const [metas, setMetas] = useState(metasActivas)
+  // Con el filtro de Figma el listado muestra tambien las inactivas, en gris
+  // y al final (HU09.4 paso 13: "Visualiza la meta con estado Inactiva").
+  const [metas, setMetas] = useState(listarMetas)
   const [busqueda, setBusqueda] = useState('')
+  const [estado, setEstado] = useState('todos')
   const [aDesactivar, setADesactivar] = useState(null)
   const vacio = metas.length === 0
   useClaseBody(vacio ? 'mod-meta-vacio' : aDesactivar ? 'mod-lista-metas mod-meta-desactivar' : 'mod-lista-metas')
@@ -102,7 +157,7 @@ export default function MisMetas() {
 
   function confirmarDesactivar() {
     desactivarMeta(aDesactivar.id)
-    setMetas(metasActivas())
+    setMetas(listarMetas())
     mostrarMensaje(MENSAJES.metaDesactivada)
     setADesactivar(null)
   }
@@ -131,7 +186,8 @@ export default function MisMetas() {
   const enProgreso = metasEnProgreso()
   const totalAhorrado = enProgreso.reduce((total, meta) => total + meta.montoAhorrado, 0)
   const objetivoTotal = enProgreso.reduce((total, meta) => total + meta.montoObjetivo, 0)
-  const visibles = metas.filter((meta) => meta.nombre.toLowerCase().includes(busqueda.trim().toLowerCase()))
+  // sort devuelve las activas primero; con el mismo estado conserva el orden.
+  const visibles = filtrarPorEstado(filtrarPorNombre(metas, busqueda), estado).sort((a, b) => b.activo - a.activo)
 
   return (
     <>
@@ -164,24 +220,29 @@ export default function MisMetas() {
             onChange={(evento) => setBusqueda(evento.target.value)}
           />
         </div>
-        {/* ponytail: filtro decorativo como en el prototipo; se conecta cuando haya un diseño del menú */}
-        <button type="button" className="filtro-todos">Todas <i className="ph ph-caret-down"></i></button>
+        <FiltroEstado valor={estado} onCambiar={setEstado} femenino />
         <button type="button" className="boton-primario" onClick={() => navigate('/metas/nueva')}>
           <i className="ph ph-plus"></i> Nueva Meta
         </button>
       </section>
-      <h3 className="lista-metas-titulo">OBJETIVOS EN PROGRESO</h3>
+      <h3 className="lista-metas-titulo">
+        {estado === 'inactivos' ? `METAS INACTIVAS · ${visibles.length}` : 'OBJETIVOS EN PROGRESO'}
+      </h3>
       <section className="lista-metas">
         <div className="grid-metas row">
-          {visibles.map((meta) => (
-            <TarjetaMeta
-              key={meta.id}
-              meta={meta}
-              onVer={() => navigate(`/metas/${meta.id}`)}
-              onEditar={() => navigate(`/metas/${meta.id}/editar`)}
-              onDesactivar={() => setADesactivar(meta)}
-            />
-          ))}
+          {visibles.map((meta) =>
+            meta.activo ? (
+              <TarjetaMeta
+                key={meta.id}
+                meta={meta}
+                onVer={() => navigate(`/metas/${meta.id}`)}
+                onEditar={() => navigate(`/metas/${meta.id}/editar`)}
+                onDesactivar={() => setADesactivar(meta)}
+              />
+            ) : (
+              <TarjetaMetaInactiva key={meta.id} meta={meta} onVer={() => navigate(`/metas/${meta.id}`)} />
+            ),
+          )}
         </div>
       </section>
       {aDesactivar && (

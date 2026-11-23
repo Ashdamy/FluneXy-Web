@@ -374,3 +374,18 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 - En celular el mismo diseño se ajusta: el número y el título se achican y el botón ocupa el ancho disponible.
 
 **Concepto de React:** *el orden y el lugar de las rutas.* `path="*"` atrapa cualquier dirección que ninguna otra ruta reconoció. React Router elige la ruta más específica, así que `*` solo se usa cuando nada más coincide. Antes estaba dentro de `<Route element={<LayoutApp />}>`, por eso salía con la barra lateral. Ahora es hermana de las demás, y no hereda ningún layout.
+
+## Filtro de estado en Fondos, Activos, Pasivos y Metas
+**Archivos nuevos:** `componentes/FiltroEstado.jsx`, `utilidades/filtros.js` y el caso `21-filtro-estado.mjs`. **Cambiados:** `MisFondos.jsx`, `MisActivos.jsx`, `MisPasivos.jsx`, `MisMetas.jsx`, `ajustes-react.css` y el caso `09-metas.mjs`.
+
+**Por qué:** el botón "Todos" de los listados era solo de adorno, como en el prototipo. Figma ya diseñó su menú ("Mis Fondos / Activos / Pasivos / Metas (Filtro de estado abierto)"): sale 8 px debajo del botón, con la opción elegida resaltada y un check.
+
+**Qué cambia:**
+- **Los cuatro listados:** el menú filtra por Todos, Activos o Inactivos y se combina con la búsqueda. Se cierra al elegir, al volver a tocar el botón, con Escape o al hacer clic afuera.
+- **Metas:** el texto es femenino (Todas / Activas / Inactivas). Con "Todas" ahora se ven también las metas inactivas, en gris y al final, como en Figma ("Mis Metas (Filtro: Inactivas)"): chip "Pausada", punto "Inactiva" y solo el botón Ver. Con "Inactivas" el título dice "METAS INACTIVAS · N". Así se cumple HU09.4 paso 13 ("Visualiza la meta con estado Inactiva"), que antes quedaba pendiente.
+- **Metas, estado vacío:** sale solo si no hay ninguna meta, como en los demás listados. Antes salía también cuando todas estaban inactivas.
+- **Conflicto 30 (nuevo):** Figma pone "Desactivada el 14 Mar 2025" en la tarjeta inactiva, pero la BD no guarda esa fecha. Por ahora se muestra la fecha objetivo.
+
+**Concepto de React:** *un componente, cuatro páginas.* `FiltroEstado` no sabe nada de fondos ni de metas: recibe el valor elegido (`valor`) y una función para cambiarlo (`onCambiar`). El estado vive en cada página (`const [estado, setEstado] = useState('todos')`) y la lista visible se calcula en cada render con `filtrarPorEstado(filtrarPorNombre(lista, busqueda), estado)`. El menú abierto o cerrado sí es estado propio del componente, porque a la página no le importa.
+
+**Concepto de CSS:** el nombre `.filtro-estado` ya existía en el CSS original para otra pantalla y le ponía fondo y padding al contenedor nuevo. Por eso el contenedor se llama `.selector-estado-lista`: antes de inventar una clase, conviene buscarla en `global.css`.

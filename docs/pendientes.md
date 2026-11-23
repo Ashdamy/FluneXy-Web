@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 55 pendientes (20 conflictos, 1 error, 32 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
+Total: 55 pendientes (21 conflictos, 1 error, 31 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Total: 55 pendientes (20 conflictos, 1 error, 32 de diseño, 1 de backend, 1 de 
 | Metas | [20](conflictos/20-fecha-al-editar-meta.md): editar una meta vencida obliga a cambiar su fecha (RN09.3.5) | conflicto | no |
 | Metas | Estado de la meta (RN09.2.4): la documentación no da los límites. Provisional, reproduce los 4 ejemplos del prototipo: Completada si lo ahorrado alcanza el objetivo; Requiere esfuerzo si hay aportes y el progreso es menor al 25 %; ¡Casi lista! si el progreso es 50 % o más y faltan 3 meses o menos; si no, En progreso (también sin aportes, RN09.1.7) | diseño | no |
 | Metas | El chip "Alcanzable" de Nueva y Editar Meta es fijo, como en el prototipo: la documentación no define cuándo una meta es alcanzable | diseño | no |
-| Metas | Las metas inactivas no aparecen en el listado (el prototipo solo muestra activas: "Objetivos en progreso", "No tienes metas activas"). Su detalle solo se abre por la URL; falta el diseño para consultarlas (HU09.4, paso 13) y un estilo para el chip "Inactiva" | diseño | no |
+| Metas | [30](conflictos/30-fecha-desactivacion-meta.md): Figma muestra "Desactivada el …" en la tarjeta de una meta inactiva, pero la BD no guarda esa fecha. Hoy se muestra la fecha objetivo | conflicto | no |
 | Metas | El detalle muestra 5 recuadros en vez de 6: "Fecha creación" no existe en la tabla metas de la BD | diseño | no |
 | Metas | Textos sin diseño: "Aún no hay aportes registrados" cuando la meta no tiene aportes, y la tarjeta "Nuevo cálculo automático" de Editar Meta siempre dice "sigues necesitando", como el prototipo | diseño | no |
 | Metas | El prototipo redondea el ahorro mensual a miles (.805.000, 33.000); la aplicación muestra el valor exacto redondeado hacia arriba al peso (.805.556, 33.334) | diseño | no |

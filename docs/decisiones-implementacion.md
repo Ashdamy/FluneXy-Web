@@ -36,7 +36,8 @@ Decisiones tomadas en la migración a React donde la documentación no da una re
 | Porcentaje de progreso | RN09.2.3 | Se redondea hacia abajo (15 de 80 = 18 %) y nunca pasa de 100 % | Claude, siguiendo el 18 % del prototipo; así una meta no muestra 100 % antes de cumplirse |
 | Estados de la meta | RN09.2.4, RN09.1.7 | Límites provisionales que reproducen los 4 ejemplos del prototipo (ver [pendientes](pendientes.md)) | Claude. La documentación no da los límites |
 | Nombre repetido | RN09.1.2, RN09.3.3 | Solo se compara con las metas activas; a diferencia de Fondos, Activos y Pasivos, el nombre de una meta inactiva sí se puede reutilizar | Lo dice la regla |
-| Listado de metas | RN09.4.4, HU09.4 | Muestra solo las metas activas, incluidas las completadas | El prototipo solo muestra activas ("Objetivos en progreso", "No tienes metas activas") |
+| Listado de metas | RN09.4.4, HU09.4 paso 13 | Con el filtro "Todas" muestra también las inactivas, en gris y al final; "Activas" e "Inactivas" filtran. El estado vacío ("No tienes metas activas") solo sale si no hay ninguna meta, como en Fondos, Activos y Pasivos | Figma "Mis Metas (Filtro de estado abierto)" y "(Filtro: Inactivas)" (aplicado el 2026-11-23). Antes solo mostraba las activas, como el prototipo. Mostrar el vacío solo sin metas lo eligió Claude: así la última meta desactivada sigue visible, como pide HU09.4 paso 13 |
+| Tarjeta de una meta inactiva | HU09.4, conflicto 30 | Como Figma: gris, chip "Pausada", punto "Inactiva" y solo el botón Ver. En lugar de "Desactivada el …" muestra la fecha objetivo | La BD no guarda la fecha de desactivación ([conflicto 30](conflictos/30-fecha-desactivacion-meta.md)) |
 
 ## Fondos y Plantillas
 
@@ -50,6 +51,7 @@ Decisiones tomadas en la migración a React donde la documentación no da una re
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
 |---|---|---|---|
+| Filtro de estado de los listados | — (ninguna regla lo pide; viene de Figma) | Fondos, Activos, Pasivos y Metas tienen el menú de Figma "Todos / Activos / Inactivos". Empieza en "Todos", se combina con la búsqueda y no se guarda al salir de la página. Si nada coincide, la lista queda vacía, igual que con la búsqueda | Claude, con el diseño de Figma. Figma no dibuja el caso sin resultados ni dice si el filtro se recuerda |
 | Página no encontrada (404) | — | Cualquier dirección que no existe, también dentro de un módulo (`/fondos/1/no-existe`), muestra la 404 de Figma a pantalla completa, sin barra lateral. "Volver al Inicio" lleva a `/home` | Claude. Figma no dice a dónde va el botón; `/home` es el inicio de la aplicación. Sin login real no se puede saber si la persona inició sesión; con el backend, quien no haya iniciado sesión debería ir a la página de bienvenida (`/`) |
 | Mensaje de confirmación: dónde sale | HU04.1, HU04.3, HU04.4, HU05.1, HU06.x, HU07.x, HU08.x, HU09.x, HU02.5, HU02.6 | Al crear, editar o desactivar se muestra el toast de Figma. También al editar un movimiento y en Alertas, aunque la documentación no lo pide ahí, para que todos los módulos se comporten igual | Claude. Los demás casos de uso sí lo piden |
 | Mensaje de confirmación: textos | Mismas HU | El título es el de la documentación ("Fondo creado correctamente"). La segunda línea de "Meta creada" es la de Figma; las demás las escribió Claude con el mismo estilo. Todos están en `utilidades/mensajes.js` | Claude. La documentación solo da el título. Revisar |

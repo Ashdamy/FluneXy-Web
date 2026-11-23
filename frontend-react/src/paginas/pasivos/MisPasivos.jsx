@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import EstadoVacio from '../../componentes/EstadoVacio.jsx'
+import FiltroEstado from '../../componentes/FiltroEstado.jsx'
 import {
   AMORTIZACIONES,
   categoriaPasivo,
@@ -17,6 +18,7 @@ import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarPasivo from './ModalDesactivarPasivo.jsx'
+import { filtrarPorEstado, filtrarPorNombre } from '../../utilidades/filtros.js'
 
 function TarjetaPasivo({ pasivo, onVer, onEditar, onDesactivar }) {
   const categoria = categoriaPasivo(pasivo.categoria)
@@ -74,6 +76,7 @@ export default function MisPasivos() {
   const mostrarMensaje = useMensaje()
   const [pasivos, setPasivos] = useState(listarPasivos)
   const [busqueda, setBusqueda] = useState('')
+  const [estado, setEstado] = useState('todos')
   const [aDesactivar, setADesactivar] = useState(null)
   const vacio = pasivos.length === 0
   useClaseBody(vacio ? 'mod-pasivo-vacio' : aDesactivar ? 'mod-lista-pasivos mod-pasivo-desactivar' : 'mod-lista-pasivos')
@@ -108,7 +111,7 @@ export default function MisPasivos() {
 
   const indice = indiceEndeudamiento()
   const indiceTexto = `${indice.porcentaje.toLocaleString('es-CO', { maximumFractionDigits: 1 })}%`
-  const visibles = pasivos.filter((pasivo) => pasivo.nombre.toLowerCase().includes(busqueda.trim().toLowerCase()))
+  const visibles = filtrarPorEstado(filtrarPorNombre(pasivos, busqueda), estado)
 
   return (
     <>
@@ -140,8 +143,7 @@ export default function MisPasivos() {
             onChange={(evento) => setBusqueda(evento.target.value)}
           />
         </div>
-        {/* ponytail: filtro decorativo como en el prototipo; se conecta cuando haya un diseño del menú */}
-        <button type="button" className="filtro-todos">Todos <i className="ph ph-caret-down"></i></button>
+        <FiltroEstado valor={estado} onCambiar={setEstado} />
         <button type="button" className="boton-primario" onClick={() => navigate('/pasivos/nuevo')}>
           <i className="ph ph-plus"></i> Nuevo Pasivo
         </button>

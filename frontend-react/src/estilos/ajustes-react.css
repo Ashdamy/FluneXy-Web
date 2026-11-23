@@ -1444,3 +1444,132 @@ body.mod-sistema {
     line-height: 32px;
   }
 }
+
+/* ===== Filtro de estado de los listados =====
+   Figma "Mis Fondos / Activos / Pasivos / Metas (Filtro de estado abierto)".
+   El botón conserva la clase .filtro-todos del prototipo; el menú se abre
+   8 px debajo, alineado a la izquierda. */
+.selector-estado-lista {
+  position: relative;
+  display: flex;
+}
+
+.selector-estado-lista .filtro-todos.abierto {
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+.selector-estado-lista .filtro-todos.abierto i {
+  transform: rotate(180deg);
+}
+
+.menu-filtro-estado {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 220px;
+  margin: 0;
+  padding: 9px;
+  box-sizing: border-box;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background-color: #12162e;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.menu-filtro-estado .opcion-filtro-estado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--slate-400);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-filtro-estado .opcion-filtro-estado:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menu-filtro-estado .opcion-filtro-estado.elegida {
+  background-color: rgba(129, 140, 248, 0.14);
+  color: #f1f5fa;
+  font-weight: 600;
+}
+
+.menu-filtro-estado .opcion-filtro-estado i {
+  margin: 0;
+  color: var(--indigo);
+  font-size: 16px;
+}
+
+/* ===== Metas inactivas en el listado =====
+   Figma "MOD09 · S1e · Mis Metas (Filtro: Inactivas)": todo en gris. */
+body.mod-lista-metas .meta-inactiva .badge-porcentaje {
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  background-color: rgba(148, 163, 184, 0.12);
+}
+
+body.mod-lista-metas .meta-inactiva .badge-porcentaje .porcentaje {
+  color: var(--slate-400);
+}
+
+body.mod-lista-metas .meta-inactiva .barra-progreso-llenado {
+  background: var(--slate-500);
+}
+
+body.mod-lista-metas .meta-inactiva .aporte-mensual,
+body.mod-lista-metas .meta-inactiva .aporte-mensual span {
+  color: var(--slate-400);
+}
+
+body.mod-lista-metas .meta-inactiva .estado-pausada {
+  border: 1px solid rgba(129, 140, 248, 0.22);
+  background-color: rgba(148, 163, 184, 0.15);
+  color: var(--slate-400);
+}
+
+body.mod-lista-metas .meta-inactiva .badge-inactiva {
+  color: var(--slate-400);
+}
+
+body.mod-lista-metas .meta-inactiva .badge-inactiva::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--slate-400);
+}
+
+/* En Activos, Pasivos y Metas el botón trae margin-left: 16px del prototipo.
+   Se pasa al contenedor, para que el menú quede alineado con el botón. */
+.barra-herramientas .selector-estado-lista .filtro-todos.filtro-todos {
+  margin-left: 0;
+}
+
+body.mod-lista-activos .barra-activos .selector-estado-lista,
+body.mod-lista-pasivos .barra-pasivos .selector-estado-lista,
+body.mod-lista-metas .barra-metas .selector-estado-lista {
+  margin-left: 16px;
+}
+
+/* Debajo de 1400 px el prototipo pone el botón a todo el ancho y sin margen
+   (responsive.css); el contenedor hace lo mismo. */
+@media (max-width: 1400px) {
+  body[class] .barra-herramientas .selector-estado-lista {
+    width: 100%;
+    margin-left: 0;
+  }
+}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import EstadoVacio from '../../componentes/EstadoVacio.jsx'
+import FiltroEstado from '../../componentes/FiltroEstado.jsx'
 import { desactivarFondo, listarFondos, TIPOS_FONDO } from '../../datos/fondos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useMensaje from '../../hooks/useMensaje.js'
@@ -9,6 +10,7 @@ import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarFondo from './ModalDesactivarFondo.jsx'
+import { filtrarPorEstado, filtrarPorNombre } from '../../utilidades/filtros.js'
 
 // Una tarjeta del listado. Recibe el fondo y las acciones por props.
 function TarjetaFondo({ fondo, onVer, onEditar, onDesactivar }) {
@@ -61,6 +63,7 @@ export default function MisFondos() {
   // cambia con su "set...", React vuelve a dibujar la pagina.
   const [fondos, setFondos] = useState(listarFondos)
   const [busqueda, setBusqueda] = useState('')
+  const [estado, setEstado] = useState('todos')
   const [fondoADesactivar, setFondoADesactivar] = useState(null)
 
   function confirmarDesactivar() {
@@ -92,7 +95,7 @@ export default function MisFondos() {
   // Valores calculados en cada render a partir del estado (no se guardan aparte).
   const activos = fondos.filter((fondo) => fondo.activo)
   const balanceTotal = activos.reduce((total, fondo) => total + fondo.saldo, 0)
-  const visibles = fondos.filter((fondo) => fondo.nombre.toLowerCase().includes(busqueda.trim().toLowerCase()))
+  const visibles = filtrarPorEstado(filtrarPorNombre(fondos, busqueda), estado)
 
   return (
     <>
@@ -126,8 +129,7 @@ export default function MisFondos() {
             onChange={(evento) => setBusqueda(evento.target.value)}
           />
         </div>
-        {/* ponytail: filtro decorativo como en el prototipo; se conecta cuando haya un diseño del menú */}
-        <button type="button" className="filtro-todos">Todos <i className="ph ph-caret-down"></i></button>
+        <FiltroEstado valor={estado} onCambiar={setEstado} />
         <button type="button" className="boton-primario" onClick={() => navigate('/fondos/nuevo')}>
           <i className="ph ph-plus"></i> Agregar Fondo
         </button>

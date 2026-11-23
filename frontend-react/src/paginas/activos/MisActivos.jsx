@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import EstadoVacio from '../../componentes/EstadoVacio.jsx'
+import FiltroEstado from '../../componentes/FiltroEstado.jsx'
 import { categoriaActivo, desactivarActivo, listarActivos, valorTotalActivos } from '../../datos/activos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useMensaje from '../../hooks/useMensaje.js'
@@ -9,6 +10,7 @@ import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { MENSAJES } from '../../utilidades/mensajes.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarActivo from './ModalDesactivarActivo.jsx'
+import { filtrarPorEstado, filtrarPorNombre } from '../../utilidades/filtros.js'
 
 function TarjetaActivo({ activo, onVer, onEditar, onDesactivar }) {
   const categoria = categoriaActivo(activo.categoria)
@@ -51,6 +53,7 @@ export default function MisActivos() {
   const mostrarMensaje = useMensaje()
   const [activos, setActivos] = useState(listarActivos)
   const [busqueda, setBusqueda] = useState('')
+  const [estado, setEstado] = useState('todos')
   const [aDesactivar, setADesactivar] = useState(null)
   const vacio = activos.length === 0
   useClaseBody(vacio ? 'mod-activos-vacio' : aDesactivar ? 'mod-lista-activos mod-activo-desactivar' : 'mod-lista-activos')
@@ -84,7 +87,7 @@ export default function MisActivos() {
   }
 
   const vigentes = activos.filter((activo) => activo.activo).length
-  const visibles = activos.filter((activo) => activo.nombre.toLowerCase().includes(busqueda.trim().toLowerCase()))
+  const visibles = filtrarPorEstado(filtrarPorNombre(activos, busqueda), estado)
 
   return (
     <>
@@ -118,8 +121,7 @@ export default function MisActivos() {
             onChange={(evento) => setBusqueda(evento.target.value)}
           />
         </div>
-        {/* ponytail: filtro decorativo como en el prototipo; se conecta cuando haya un diseño del menú */}
-        <button type="button" className="filtro-todos">Todos <i className="ph ph-caret-down"></i></button>
+        <FiltroEstado valor={estado} onCambiar={setEstado} />
         <button type="button" className="boton-primario" onClick={() => navigate('/activos/nuevo')}>
           <i className="ph ph-plus"></i> Nuevo Activo
         </button>

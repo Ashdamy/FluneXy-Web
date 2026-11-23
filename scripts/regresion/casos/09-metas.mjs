@@ -4,12 +4,12 @@ export default [
     nombre: 'Mis Metas', ruta: '/metas', titulo: 'Mis Metas', body: 'mod-lista-metas', h1: 'Mis Metas',
     js: `const tarjetas = () => $$('.tarjeta-meta')
 ok('menú marca Metas', txt('.navegacion-barra a.activo') === 'Metas')
-ok('4 tarjetas (la inactiva no se lista)', tarjetas().length === 4, tarjetas().length)
+ok('5 tarjetas: las 4 activas y la inactiva al final, en gris', tarjetas().length === 5 && tarjetas()[4].classList.contains('meta-inactiva'), tarjetas().length)
 ok('total ahorrado sin la completada', txt('.resumen-metas h2') === '$23.500.000', txt('.resumen-metas h2'))
 ok('3 metas activas', txt('.badge-fondos') === '3 metas activas', txt('.badge-fondos'))
 ok('objetivo total', txt($$('.estadistica strong')[1]) === '$97.000.000', txt($$('.estadistica strong')[1]))
-ok('estados del prototipo', $$('.estado-meta .estado').map((e) => e.textContent).join(',') === 'En progreso,Requiere esfuerzo,¡Casi lista!,Completada', $$('.estado-meta .estado').map((e) => e.textContent).join(','))
-ok('clases de estado', $$('.estado-meta .estado').map((e) => e.className).join(',') === 'estado estado-progreso,estado estado-esfuerzo,estado estado-casi-lista,estado estado-completada')
+ok('estados del prototipo', $$('.estado-meta .estado').map((e) => e.textContent).join(',') === 'En progreso,Requiere esfuerzo,¡Casi lista!,Completada,Pausada', $$('.estado-meta .estado').map((e) => e.textContent).join(','))
+ok('clases de estado', $$('.estado-meta .estado').map((e) => e.className).join(',') === 'estado estado-progreso,estado estado-esfuerzo,estado estado-casi-lista,estado estado-completada,estado estado-pausada')
 ok('ahorro mensual = lo que falta / meses', txt(tarjetas()[0].querySelector('.aporte-mensual')) === '$1.000.000/mes', txt(tarjetas()[0].querySelector('.aporte-mensual')))
 ok('Vivienda (80-15)/36', txt(tarjetas()[1].querySelector('.aporte-mensual')) === '$1.805.556/mes', txt(tarjetas()[1].querySelector('.aporte-mensual')))
 ok('progreso hacia abajo (18%)', txt(tarjetas()[1].querySelector('.porcentaje')) === '18%')
@@ -20,27 +20,43 @@ ok('completada: "X de X"', txt(comp.querySelector('.detalle-meta strong')) === '
 escribir('.busqueda input', 'viaje'); await pausa(50)
 ok('buscar filtra', tarjetas().length === 1)
 escribir('.busqueda input', ''); await pausa(50)
+// Filtro de Figma "Mis Metas (Filtro de estado abierto)" y "(Filtro: Inactivas)".
+ok('filtro dice Todas', txt('.filtro-todos') === 'Todas')
+clic('.filtro-todos'); await espera(() => $('.menu-filtro-estado'))
+ok('menú con Todas, Activas e Inactivas', $$('.opcion-filtro-estado').map((o) => o.textContent).join(',') === 'Todas,Activas,Inactivas')
+ok('Todas elegida, con check', $('.opcion-filtro-estado.elegida') === $$('.opcion-filtro-estado')[0] && $('.opcion-filtro-estado.elegida .ph-check'))
+clic($$('.opcion-filtro-estado')[1]); await pausa(50)
+ok('Activas: 4 y el menú se cierra', tarjetas().length === 4 && !$('.menu-filtro-estado') && txt('.filtro-todos') === 'Activas')
+clic('.filtro-todos'); await espera(() => $('.menu-filtro-estado')); clic($$('.opcion-filtro-estado')[2]); await pausa(50)
+ok('Inactivas: 1, con su título', tarjetas().length === 1 && txt('.lista-metas-titulo') === 'METAS INACTIVAS · 1', txt('.lista-metas-titulo'))
+const inactiva = tarjetas()[0]
+ok('inactiva: chip Pausada, punto Inactiva y solo Ver', txt(inactiva.querySelector('.estado')) === 'Pausada' && txt(inactiva.querySelector('.badge-inactiva')) === 'Inactiva' && inactiva.querySelectorAll('.acciones-meta button').length === 1)
+ok('inactiva: barra gris', getComputedStyle(inactiva.querySelector('.barra-progreso-llenado')).backgroundImage === 'none')
+clic('.filtro-todos'); await espera(() => $('.menu-filtro-estado')); clic($$('.opcion-filtro-estado')[0]); await pausa(50)
+ok('Todas otra vez: 5', tarjetas().length === 5 && txt('.lista-metas-titulo') === 'OBJETIVOS EN PROGRESO')
 clic(tarjetas()[0].querySelector('[title="Desactivar"]')); await espera(() => $('.overlay-meta-modal'))
 ok('modal con clase de body', document.body.className === 'mod-lista-metas mod-meta-desactivar', document.body.className)
 ok('nota del prototipo con el fondo de la meta', txt('.nota-aviso-meta span') === 'Los $6.000.000 ya ahorrados permanecen en el fondo Nequi. Solo se desactiva el seguimiento de la meta.', txt('.nota-aviso-meta span'))
 ok('detalle del modal', txt('.preview-info p') === '50% completada · $6.000.000 ahorrados', txt('.preview-info p'))
 clic('.btn-cancelar-meta'); await pausa(50)
-ok('cancelar cierra', !$('.overlay-meta-modal') && tarjetas().length === 4)
+ok('cancelar cierra', !$('.overlay-meta-modal') && tarjetas().length === 5)
 clic(tarjetas()[0].querySelector('[title="Desactivar"]')); await espera(() => $('.overlay-meta-modal'))
-clic('.btn-eliminar-meta'); await espera(() => tarjetas().length === 3)
-ok('desactivar quita la meta del listado', tarjetas().length === 3)
+clic('.btn-eliminar-meta'); await espera(() => $$('.meta-inactiva').length === 2)
+ok('desactivar deja la meta en gris al final (HU09.4 paso 13)', tarjetas().length === 5 && txt($$('.meta-inactiva')[0].querySelector('h3')) === 'Moto Nueva')
 ok('resumen se recalcula', txt('.badge-fondos') === '2 metas activas', txt('.badge-fondos'))
 clic(tarjetas()[0]); await espera(() => location.pathname === '/metas/2')
 ok('clic en la tarjeta abre el detalle', location.pathname === '/metas/2', location.pathname)`,
   },
   {
-    nombre: 'Estado vacío', ruta: '/metas', h1: 'Mis Metas',
+    // Sin metas activas el listado sigue mostrando las inactivas (como Fondos,
+    // Activos y Pasivos); el estado vacío solo sale sin ninguna meta.
+    nombre: 'Todas las metas desactivadas', ruta: '/metas', h1: 'Mis Metas',
     js: `for (let i = 0; i < 4; i++) { clic($('.tarjeta-meta [title="Desactivar"]')); await espera(() => $('.btn-eliminar-meta')); clic('.btn-eliminar-meta'); await pausa(60) }
-await espera(() => $('.estado-vacio-metas'))
-ok('estado vacío', $('.estado-vacio-metas') && document.body.className === 'mod-meta-vacio', document.body.className)
-ok('texto del vacío', txt('.estado-vacio-metas h2') === 'No tienes metas activas')
-clic('.btn-primer-meta'); await espera(() => location.pathname === '/metas/nueva')
-ok('botón lleva a Nueva Meta', location.pathname === '/metas/nueva')`,
+await espera(() => $$('.meta-inactiva').length === 5)
+ok('las 5 quedan en gris, sin estado vacío', $$('.meta-inactiva').length === 5 && !$('.estado-vacio-metas'))
+ok('resumen en 0', txt('.badge-fondos') === '0 metas activas', txt('.badge-fondos'))
+clic('.barra-metas .boton-primario'); await espera(() => location.pathname === '/metas/nueva')
+ok('Nueva Meta sigue disponible', location.pathname === '/metas/nueva')`,
   },
   {
     nombre: 'Nueva meta', ruta: '/metas/nueva', titulo: 'Nueva Meta', body: 'mod-meta-form mod-meta-crear', h1: 'Nueva Meta',
@@ -64,7 +80,7 @@ escribir('#fecha-meta', enMeses(12)); clic($$('.fila-fondo')[2]); await pausa(30
 ok('elegir otro fondo', $$('.fila-fondo')[2].classList.contains('activa') && !$$('.fila-fondo')[0].classList.contains('activa'))
 clic('.btn-guardar'); await espera(() => location.pathname === '/metas')
 ok('nombre de una meta inactiva sí se puede usar', location.pathname === '/metas')
-await espera(() => $$('.tarjeta-meta').length === 5)
+await espera(() => $$('.tarjeta-meta').length === 6)
 const nueva = $$('.tarjeta-meta').find((t) => t.querySelector('h3').textContent === 'Vacaciones Familiares')
 ok('aparece con 0% y En progreso (RN09.1.7)', nueva && txt(nueva.querySelector('.porcentaje')) === '0%' && txt(nueva.querySelector('.estado')) === 'En progreso')
 ok('cuenta en el resumen', txt('.badge-fondos') === '4 metas activas', txt('.badge-fondos'))`,
@@ -85,8 +101,8 @@ clic('.btn-desactivar'); await espera(() => $('.overlay-meta-modal'))
 ok('modal desde el detalle', document.body.className === 'mod-meta-detalle mod-meta-desactivar', document.body.className)
 clic('.btn-eliminar-meta'); await espera(() => location.pathname === '/metas')
 ok('desactivar vuelve al listado', location.pathname === '/metas')
-await espera(() => $$('.tarjeta-meta').length === 3)
-ok('ya no aparece', !$$('.tarjeta-meta h3').some((h) => h.textContent === 'Moto Nueva'))`,
+await espera(() => $$('.meta-inactiva').length === 2)
+ok('aparece en gris (HU09.4 paso 13)', $$('.meta-inactiva h3').some((h) => h.textContent === 'Moto Nueva'))`,
   },
   { nombre: 'Detalle meta inactiva', ruta: '/metas/5', h1: 'Detalle de Meta', js: `ok('chip Inactiva', txt('.chip-estado') === 'Inactiva')
 ok('sin registrar aporte (RN09.4.4)', !$('.aporte-banner'))
