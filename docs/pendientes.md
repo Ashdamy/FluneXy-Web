@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 56 pendientes (20 conflictos, 1 error, 33 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
+Total: 55 pendientes (20 conflictos, 1 error, 32 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -63,7 +63,6 @@ Total: 56 pendientes (20 conflictos, 1 error, 33 de diseño, 1 de backend, 1 de 
 | Todos | [12](conflictos/12-decimales-en-pesos.md): pesos con o sin decimales (IEEE 3.13.2, RN04.1.3). Decidido por Claude (derivado de 15), por revisar: se guardan centavos y se muestran pesos enteros | conflicto | no |
 | Todos | **Reactivar registros inactivos.** Alertas ya se reactiva con Editar y el interruptor (conflicto 26, HU15.4). **Fondos y Plantillas: aplicado el 2026-11-17** con el diseño de Figma (botón en el detalle del inactivo y modal de confirmación; una plantilla vencida pasa por Editar Plantilla para elegir una fecha fin nueva). Faltan Activos, Pasivos, Metas y Movimientos, que no tienen diseño ni regla que lo pida | diseño | no |
 | Todos | Mensajes de confirmación de crear, editar y desactivar (por ejemplo HU09.1 paso 14, HU09.3 paso 13, HU09.4 paso 12). **Aplicados el 2026-11-17** con el diseño de Figma en Fondos, Movimientos, Plantillas, Activos, Pasivos, Metas, Alertas y Usuario, en Pagos (pago y aporte; reemplaza el aviso que salía en el historial) y en Autenticación ("¡Cuenta creada!" y "Contraseña actualizada", 2026-11-22). Ver [guía](guia-migracion.md) | diseño | no |
-| Todos | La ruta de página no encontrada ("*") sigue con el texto temporal "Página en construcción": el prototipo no tiene diseño de error 404 | diseño | no |
 
 ## Números en pantalla que no son calculados
 

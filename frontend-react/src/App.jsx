@@ -32,6 +32,7 @@ import DetalleMeta from './paginas/metas/DetalleMeta.jsx'
 import EditarMeta from './paginas/metas/EditarMeta.jsx'
 import MisMetas from './paginas/metas/MisMetas.jsx'
 import NuevaMeta from './paginas/metas/NuevaMeta.jsx'
+import PaginaNoEncontrada from './paginas/PaginaNoEncontrada.jsx'
 import DetalleMovimiento from './paginas/movimientos/DetalleMovimiento.jsx'
 import EditarMovimiento from './paginas/movimientos/EditarMovimiento.jsx'
 import MisMovimientos from './paginas/movimientos/MisMovimientos.jsx'
@@ -44,7 +45,6 @@ import DetallePasivo from './paginas/pasivos/DetallePasivo.jsx'
 import EditarPasivo from './paginas/pasivos/EditarPasivo.jsx'
 import MisPasivos from './paginas/pasivos/MisPasivos.jsx'
 import RegistrarPasivo from './paginas/pasivos/RegistrarPasivo.jsx'
-import Placeholder from './paginas/Placeholder.jsx'
 import DetallePlantilla from './paginas/plantillas/DetallePlantilla.jsx'
 import EditarPlantilla from './paginas/plantillas/EditarPlantilla.jsx'
 import MisPlantillas from './paginas/plantillas/MisPlantillas.jsx'
@@ -145,9 +145,10 @@ export default function App() {
         <Route path="/reportes/:id" element={<DetalleReporte />} />
 
         <Route path="/asistente" element={<Asistente />} />
-
-        <Route path="*" element={<Placeholder titulo="Página no encontrada" subtitulo="La dirección no existe" claseBody="" />} />
       </Route>
+
+      {/* Cualquier otra direccion: pagina 404 de Figma, sin barra lateral. */}
+      <Route path="*" element={<PaginaNoEncontrada />} />
     </Routes>
   )
 }

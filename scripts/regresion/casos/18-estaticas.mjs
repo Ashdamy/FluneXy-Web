@@ -20,6 +20,21 @@ ok('Iniciar sesión', location.pathname === '/autenticacion/iniciar-sesion')`,
     js: `clic($('.hero-actions .btn')); await espera(() => location.pathname === '/autenticacion/registro')
 ok('Comenzar gratis va a Registro', location.pathname === '/autenticacion/registro')`,
   },
+  {
+    // Figma "Sistema · 404 Página no encontrada (Escritorio)".
+    nombre: 'Página no encontrada (404)', ruta: '/esta-ruta-no-existe', titulo: 'Página no encontrada', body: 'mod-sistema', h1: 'Página no encontrada', app: false,
+    js: `ok('sin barra lateral', !$('.barra-lateral'))
+ok('código 404 y texto de Figma', txt('.pne-codigo') === '404' && txt('.pne-texto').startsWith('La página que buscas no existe o fue movida.'))
+await espera(() => $('.pne-logo')?.complete)
+ok('logo cargado', $('.pne-logo').naturalWidth > 0)
+ok('pie', txt('.pne-pie') === 'Error 404 · FluneXy')
+clic('.pne-boton'); await espera(() => location.pathname === '/home')
+ok('Volver al Inicio lleva a /home', location.pathname === '/home', location.pathname)`,
+  },
+  {
+    nombre: 'Ruta inexistente dentro de un módulo', ruta: '/fondos/1/no-existe', h1: 'Página no encontrada', app: false,
+    js: `ok('también sale la 404, sin barra lateral', $('.pagina-no-encontrada') && !$('.barra-lateral'))`,
+  },
   { nombre: 'Preguntas frecuentes (estática)', ruta: '/soporte/preguntas-frecuentes.html', app: false, js: estatica + `\nok('formulario de soporte', $('#soporteForm'))` },
   { nombre: 'Política de datos (estática)', ruta: '/legal/politicas.html', app: false, js: estatica },
 ]

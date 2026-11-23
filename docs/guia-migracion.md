@@ -362,3 +362,15 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 **Concepto de React:** *datos en lugar de nueve componentes.* Los nueve paneles comparten la misma base. `PanelMarca` guarda cada variante como un objeto (colores, etiqueta, título, texto y una función que dibuja el contenido del centro) y la base se escribe una sola vez. Los colores viajan como variables de CSS (`--acento`, `--brillo-1`) en el `style` del panel. Cada página elige la variante según su estado, por ejemplo `variante={error ? 'error' : 'inicio'}`.
 
 **Concepto de CSS:** `display: contents`. En celular, la columna nueva (`.auth-columna-formulario`) "desaparece" para el CSS y sus hijos se comportan como si estuvieran directo en `<main>`. Por eso las pantallas pequeñas quedan exactamente como el prototipo.
+
+## Página no encontrada (404)
+**Archivos nuevos:** `paginas/PaginaNoEncontrada.jsx`. **Cambiados:** `App.jsx`, `ajustes-react.css` (bloque "Página no encontrada") y el caso `18-estaticas.mjs`. **Borrado:** `paginas/Placeholder.jsx`, la página temporal que ya solo usaba la 404.
+
+**Por qué:** el prototipo no tenía página de error y la ruta `*` mostraba "Página en construcción" dentro de la aplicación. Figma ya tiene el diseño ("Sistema · 404 Página no encontrada (Escritorio)"): logo arriba a la izquierda, el ícono de lupa, "404", el texto, el botón "Volver al Inicio" y el pie "Error 404 · FluneXy".
+
+**Qué cambia:**
+- La ruta `*` sale de `LayoutApp` y va sola al final de `<Routes>`, para que la página se vea a pantalla completa, sin barra lateral, como en Figma.
+- "Volver al Inicio" lleva a `/home` (ver [decisiones](decisiones-implementacion.md)).
+- En celular el mismo diseño se ajusta: el número y el título se achican y el botón ocupa el ancho disponible.
+
+**Concepto de React:** *el orden y el lugar de las rutas.* `path="*"` atrapa cualquier dirección que ninguna otra ruta reconoció. React Router elige la ruta más específica, así que `*` solo se usa cuando nada más coincide. Antes estaba dentro de `<Route element={<LayoutApp />}>`, por eso salía con la barra lateral. Ahora es hermana de las demás, y no hereda ningún layout.

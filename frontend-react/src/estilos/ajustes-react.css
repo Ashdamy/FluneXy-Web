@@ -1296,3 +1296,151 @@ body.mod-detalle-movimiento .hero-movimiento .chip-estado.inactivo {
 body.mod-detalle-movimiento .hero-movimiento .chip-estado.inactivo::before {
   background-color: var(--slate-400);
 }
+
+/* ===== Página no encontrada (404) =====
+   Figma "Sistema · 404 Página no encontrada (Escritorio)". Pantalla completa,
+   sin barra lateral. */
+body.mod-sistema {
+  margin: 0;
+  background-color: #0c0f40;
+}
+
+.pagina-no-encontrada {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 16px;
+  box-sizing: border-box;
+  background-color: #0c0f40;
+  text-align: center;
+}
+
+.pagina-no-encontrada .pne-brillo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background-color: #818cf8;
+  opacity: 0.1;
+  filter: blur(120px);
+  transform: translate(-50%, -55%);
+  pointer-events: none;
+}
+
+.pagina-no-encontrada .pne-logo {
+  position: absolute;
+  top: 48px;
+  left: 64px;
+  width: 115px;
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.pagina-no-encontrada .pne-contenido {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pagina-no-encontrada .pne-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  background-color: rgba(129, 140, 248, 0.14);
+  color: #818cf8;
+  font-size: 40px;
+}
+
+.pagina-no-encontrada .pne-codigo {
+  margin: 22px 0 0;
+  font-family: var(--font-heading);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 121px;
+  color: #818cf8;
+}
+
+.pagina-no-encontrada h1 {
+  margin: 9px 0 0;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: #f1f5fa;
+}
+
+.pagina-no-encontrada .pne-texto {
+  max-width: 520px;
+  margin: 16px 0 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 19px;
+  color: #94a3b8;
+}
+
+.pagina-no-encontrada .pne-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 320px;
+  max-width: 100%;
+  height: 56px;
+  margin-top: 58px;
+  border-radius: 14px;
+  background-color: #818cf8;
+  color: #f1f5fa;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pagina-no-encontrada .pne-boton i {
+  font-size: 20px;
+}
+
+.pagina-no-encontrada .pne-boton:hover {
+  background-color: #6366f1;
+}
+
+.pagina-no-encontrada .pne-pie {
+  position: absolute;
+  bottom: 45px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .pagina-no-encontrada .pne-logo {
+    top: 24px;
+    left: 16px;
+  }
+
+  .pagina-no-encontrada .pne-codigo {
+    font-size: 72px;
+    line-height: 90px;
+  }
+
+  .pagina-no-encontrada h1 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}

@@ -50,6 +50,7 @@ Decisiones tomadas en la migración a React donde la documentación no da una re
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
 |---|---|---|---|
+| Página no encontrada (404) | — | Cualquier dirección que no existe, también dentro de un módulo (`/fondos/1/no-existe`), muestra la 404 de Figma a pantalla completa, sin barra lateral. "Volver al Inicio" lleva a `/home` | Claude. Figma no dice a dónde va el botón; `/home` es el inicio de la aplicación. Sin login real no se puede saber si la persona inició sesión; con el backend, quien no haya iniciado sesión debería ir a la página de bienvenida (`/`) |
 | Mensaje de confirmación: dónde sale | HU04.1, HU04.3, HU04.4, HU05.1, HU06.x, HU07.x, HU08.x, HU09.x, HU02.5, HU02.6 | Al crear, editar o desactivar se muestra el toast de Figma. También al editar un movimiento y en Alertas, aunque la documentación no lo pide ahí, para que todos los módulos se comporten igual | Claude. Los demás casos de uso sí lo piden |
 | Mensaje de confirmación: textos | Mismas HU | El título es el de la documentación ("Fondo creado correctamente"). La segunda línea de "Meta creada" es la de Figma; las demás las escribió Claude con el mismo estilo. Todos están en `utilidades/mensajes.js` | Claude. La documentación solo da el título. Revisar |
 | Mensaje de confirmación: duración | — | Se cierra solo a los 5 segundos o con la X | Claude. Figma no lo define |
