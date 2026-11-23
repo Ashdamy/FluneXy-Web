@@ -6,6 +6,58 @@ ok('menú marca Movimientos', txt('.navegacion-barra a.activo') === 'Movimientos
 clic($$('.fila-movimiento')[0].querySelector('[title="Ver detalle"]')); await espera(() => /^\\/movimientos\\/\\d+$/.test(location.pathname))
 ok('ver detalle navega', /^\\/movimientos\\/\\d+$/.test(location.pathname), location.pathname)`,
   },
+  {
+    // Figma "MOD05 · S1 · Mis Movimientos (Filtros abiertos)". RN05.5.3: filtrar por tipo.
+    nombre: 'Filtros de movimientos', ruta: '/movimientos', h1: 'Mis Movimientos',
+    js: `const filas = () => $$('.fila-movimiento')
+const nombres = () => filas().map((f) => txt(f.querySelector('.nombre-movimiento'))).join(',')
+const hoy = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') })()
+ok('pestañas Todos, Ingresos y Gastos, con Todos elegida', $$('.filtros button').map((b) => b.textContent).join(',') === 'Todos,Ingresos,Gastos' && $('.filtros .filtro-activo').textContent === 'Todos')
+clic(boton('Ingresos', '.filtros button')); await pausa(50)
+ok('Ingresos: solo los 2 ingresos', filas().length === 2 && filas().every((f) => f.classList.contains('ingreso')), nombres())
+clic(boton('Gastos', '.filtros button')); await pausa(50)
+ok('Gastos: los 3 gastos', filas().length === 3 && filas().every((f) => f.classList.contains('gasto')), nombres())
+ok('los totales no cambian con el filtro', txt('.tile-movimiento.ingreso strong') === '+$4.500.000', txt('.tile-movimiento.ingreso strong'))
+clic(boton('Todos', '.filtros button')); await pausa(50)
+ok('sin número en Filtros', !$('.contador-filtros'))
+clic('.boton-filtros'); await espera(() => $('.panel-filtros-movimientos'))
+ok('panel con título y Limpiar filtros', txt('.pfm-encabezado h4') === 'Filtrar movimientos' && txt('.pfm-limpiar') === 'Limpiar filtros')
+const panel = $('.panel-filtros-movimientos').getBoundingClientRect(), b = $('.boton-filtros').getBoundingClientRect()
+ok('panel 8 px debajo y alineado a la derecha del botón', Math.round(panel.top - b.bottom) === 8 && Math.round(panel.right) === Math.round(b.right), Math.round(panel.top - b.bottom) + ' ' + Math.round(panel.right - b.right))
+ok('categorías de los dos tipos con Todos', $$('#filtro-categoria option').length === 11, $$('#filtro-categoria option').length)
+escribir('#filtro-fondo', '2'); await pausa(30)
+ok('nada cambia hasta aplicar', filas().length === 5)
+clic('.pfm-cancelar'); await pausa(50)
+ok('Cancelar cierra sin aplicar', !$('.panel-filtros-movimientos') && filas().length === 5)
+clic('.boton-filtros'); await espera(() => $('.panel-filtros-movimientos'))
+ok('al abrir otra vez no queda el borrador cancelado', $('#filtro-fondo').value === '')
+escribir('#filtro-fondo', '2'); await pausa(30); clic('.pfm-aplicar'); await pausa(50)
+ok('Fondo 2: Netflix y Transporte', nombres() === 'Netflix,Transporte', nombres())
+ok('Filtros muestra 1', txt('.contador-filtros') === '1')
+clic('.boton-filtros'); await espera(() => $('.panel-filtros-movimientos'))
+clic($$('.pfm-tipo')[2]); await pausa(30)
+ok('con Gastos solo hay categorías de gasto', $$('#filtro-categoria option').length === 6)
+escribir('#filtro-categoria', 'Transporte'); await pausa(30); clic('.pfm-aplicar'); await pausa(50)
+ok('Fondo + Gastos + Transporte', nombres() === 'Transporte' && txt('.contador-filtros') === '2' && $('.filtros .filtro-activo').textContent === 'Gastos', nombres())
+clic('.boton-filtros'); await espera(() => $('.panel-filtros-movimientos'))
+clic($$('.pfm-tipo')[1]); await pausa(30)
+ok('pasar a Ingresos borra la categoría de gasto', $('#filtro-categoria').value === '')
+clic('.pfm-limpiar'); await pausa(30)
+ok('Limpiar filtros vuelve todo al inicio', $('#filtro-fondo').value === '' && $$('.pfm-tipo')[0].classList.contains('elegido'))
+escribir($$('.pfm-fechas input')[0], hoy); escribir($$('.pfm-fechas input')[1], '2020-01-01'); await pausa(30)
+ok('desde después de hasta: no se puede aplicar', $('.pfm-aplicar').disabled && $('.pfm-error'))
+escribir($$('.pfm-fechas input')[1], hoy); await pausa(30); clic('.pfm-aplicar'); await pausa(50)
+ok('rango de hoy: los 2 de hoy', filas().length === 2 && txt('.contador-filtros') === '1', nombres())
+escribir('.busqueda input', 'zzz'); await pausa(50)
+ok('sin resultados: mensaje', filas().length === 0 && txt('.sin-resultados-movimientos') === 'No hay movimientos que coincidan con la búsqueda o los filtros.')
+escribir('.busqueda input', ''); await pausa(30)
+clic('.boton-filtros'); await espera(() => $('.panel-filtros-movimientos'))
+document.querySelector('h1').dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); await pausa(50)
+ok('clic afuera cierra', !$('.panel-filtros-movimientos'))
+clic('.boton-filtros'); await espera(() => $('.panel-filtros-movimientos'))
+document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await pausa(50)
+ok('Escape cierra', !$('.panel-filtros-movimientos'))`,
+  },
   { nombre: 'Nuevo ingreso', ruta: '/movimientos/nuevo?tipo=ingreso', titulo: 'Nuevo Movimiento | Ingreso', body: 'mod-form-movimiento', h1: 'Nuevo Movimiento' },
   {
     nombre: 'Nuevo gasto saldo insuficiente', ruta: '/movimientos/nuevo?tipo=gasto', titulo: 'Nuevo Movimiento | Gasto', h1: 'Nuevo Movimiento',

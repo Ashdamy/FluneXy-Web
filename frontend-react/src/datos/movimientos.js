@@ -68,6 +68,29 @@ export function errorSaldo(nuevo, anterior) {
   return ''
 }
 
+// Filtros del listado (panel "Filtrar movimientos" de Figma). fondoId va como
+// texto porque viene de un <select>; las fechas son "AAAA-MM-DD" o ''.
+export const FILTROS_VACIOS = { tipo: 'todos', fondoId: '', categoria: '', desde: '', hasta: '' }
+
+export function filtrarMovimientos(lista, { tipo, fondoId, categoria, desde, hasta }) {
+  return lista.filter((movimiento) => {
+    const dia = movimiento.fecha.slice(0, 10)
+    if (tipo !== 'todos' && movimiento.tipo !== tipo) return false // RN05.5.3
+    if (fondoId && movimiento.fondoId !== Number(fondoId)) return false
+    if (categoria && movimiento.categoria !== categoria) return false
+    if (desde && dia < desde) return false
+    if (hasta && dia > hasta) return false
+    return true
+  })
+}
+
+// Numero del boton "Filtros": cuantos filtros del panel estan puestos. El tipo
+// no cuenta porque ya se ve en las pestañas Todos / Ingresos / Gastos, y el
+// rango de fechas cuenta como uno.
+export function contarFiltros({ fondoId, categoria, desde, hasta }) {
+  return [fondoId, categoria, desde || hasta].filter(Boolean).length
+}
+
 // Mas recientes primero.
 export function listarMovimientos() {
   return [...movimientos].sort((a, b) => b.fecha.localeCompare(a.fecha))

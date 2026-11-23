@@ -1,8 +1,16 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
 import { obtenerFondo, TIPOS_FONDO } from '../../datos/fondos.js'
-import { desactivarMovimiento, iconoCategoria, listarMovimientos, tituloMovimiento } from '../../datos/movimientos.js'
+import {
+  contarFiltros,
+  desactivarMovimiento,
+  FILTROS_VACIOS,
+  filtrarMovimientos,
+  iconoCategoria,
+  listarMovimientos,
+  tituloMovimiento,
+} from '../../datos/movimientos.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useMensaje from '../../hooks/useMensaje.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
@@ -10,6 +18,13 @@ import { MENSAJES } from '../../utilidades/mensajes.js'
 import { etiquetaDia, formatoHora } from '../../utilidades/fecha.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
 import ModalDesactivarMovimiento from './ModalDesactivarMovimiento.jsx'
+import PanelFiltrosMovimientos from './PanelFiltrosMovimientos.jsx'
+
+const TIPOS = [
+  ['todos', 'Todos'],
+  ['ingreso', 'Ingresos'],
+  ['gasto', 'Gastos'],
+]
 
 function FilaMovimiento({ movimiento, onVer, onEditar, onDesactivar }) {
   const fondo = obtenerFondo(movimiento.fondoId)
@@ -46,6 +61,17 @@ export default function MisMovimientos() {
   const [movimientos, setMovimientos] = useState(listarMovimientos)
   const [busqueda, setBusqueda] = useState('')
   const [aDesactivar, setADesactivar] = useState(null)
+  // Filtros aplicados (el panel trabaja con su propio borrador).
+  const [filtros, setFiltros] = useState(FILTROS_VACIOS)
+  const [panelAbierto, setPanelAbierto] = useState(false)
+  // useCallback: la misma funcion en cada render, para que el useEffect del
+  // panel no vuelva a registrar sus listeners cada vez.
+  const cerrarPanel = useCallback(() => setPanelAbierto(false), [])
+
+  function aplicar(nuevos) {
+    setFiltros(nuevos)
+    setPanelAbierto(false)
+  }
 
   // RN05.5.4: los inactivos no aparecen en el listado.
   const activos = movimientos.filter((m) => m.activo)
@@ -90,10 +116,13 @@ export default function MisMovimientos() {
   const ingresos = sumar('ingreso')
   const gastos = sumar('gasto')
 
-  // Filtra por el buscador y agrupa por dia: [{ dia: 'HOY · 3 Jun 2025', items: [...] }, ...]
+  // Filtra por el panel y el buscador, y agrupa por dia:
+  // [{ dia: 'HOY · 3 Jun 2025', items: [...] }, ...]. Los totales de arriba
+  // siguen siendo de todos los movimientos activos.
   const texto = busqueda.trim().toLowerCase()
+  const cantidadFiltros = contarFiltros(filtros)
   const grupos = []
-  for (const movimiento of activos) {
+  for (const movimiento of filtrarMovimientos(activos, filtros)) {
     if (!`${tituloMovimiento(movimiento)} ${movimiento.categoria}`.toLowerCase().includes(texto)) continue
     const dia = etiquetaDia(movimiento.fecha)
     if (grupos.at(-1)?.dia !== dia) grupos.push({ dia, items: [] })
@@ -134,8 +163,34 @@ export default function MisMovimientos() {
             onChange={(evento) => setBusqueda(evento.target.value)}
           />
         </div>
-        {/* ponytail: filtro decorativo como en el prototipo; RN05.5.3 se conecta cuando haya un diseño del menú */}
-        <button type="button" className="filtro-todos">Todos <i className="ph ph-caret-down"></i></button>
+        {/* Pestañas de tipo (RN05.5.3): se aplican al instante y son el mismo
+            filtro que "Tipo" en el panel. */}
+        <div className="filtros" role="group" aria-label="Tipo de movimiento">
+          {TIPOS.map(([clave, texto]) => (
+            <button
+              key={clave}
+              type="button"
+              className={filtros.tipo === clave ? 'filtro-activo' : 'filtro'}
+              aria-pressed={filtros.tipo === clave}
+              onClick={() => setFiltros({ ...filtros, tipo: clave })}
+            >
+              {texto}
+            </button>
+          ))}
+        </div>
+        <div className="contenedor-filtros-movimiento">
+          <button
+            type="button"
+            className={panelAbierto ? 'filtro-todos boton-filtros abierto' : 'filtro-todos boton-filtros'}
+            aria-expanded={panelAbierto}
+            onClick={() => setPanelAbierto(!panelAbierto)}
+          >
+            Filtros
+            {cantidadFiltros > 0 && <span className="contador-filtros">{cantidadFiltros}</span>}
+            <i className="ph ph-caret-down"></i>
+          </button>
+          {panelAbierto && <PanelFiltrosMovimientos filtros={filtros} onAplicar={aplicar} onCerrar={cerrarPanel} />}
+        </div>
         <button type="button" className="boton-nuevo-movimiento" onClick={() => navigate('/movimientos/nuevo?tipo=ingreso')}>
           <i className="ph ph-plus"></i> Nuevo Movimiento
         </button>
@@ -167,6 +222,7 @@ export default function MisMovimientos() {
             ))}
           </Fragment>
         ))}
+        {grupos.length === 0 && <p className="sin-resultados-movimientos">No hay movimientos que coincidan con la búsqueda o los filtros.</p>}
       </section>
       {aDesactivar && (
         <ModalDesactivarMovimiento

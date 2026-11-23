@@ -1573,3 +1573,254 @@ body.mod-lista-metas .barra-metas .selector-estado-lista {
     margin-left: 0;
   }
 }
+
+/* ===== Mis Movimientos: pestañas de tipo y panel de filtros =====
+   Figma "MOD05 · S1 · Mis Movimientos (Filtros abiertos)". Las pestañas usan
+   .filtros / .filtro / .filtro-activo del prototipo. */
+body.mod-lista-movimientos .barra-movimientos .busqueda {
+  flex: 1 1 auto;
+  max-width: none;
+  min-width: 0;
+}
+
+body.mod-lista-movimientos .barra-movimientos .filtros {
+  gap: 8px;
+}
+
+body.mod-lista-movimientos .barra-movimientos .filtros .filtro,
+body.mod-lista-movimientos .barra-movimientos .filtros .filtro-activo {
+  border-radius: 10px;
+}
+
+.contenedor-filtros-movimiento {
+  position: relative;
+  display: flex;
+}
+
+body.mod-lista-movimientos .barra-movimientos .boton-filtros {
+  gap: 8px;
+}
+
+body.mod-lista-movimientos .barra-movimientos .boton-filtros i {
+  margin-left: 0;
+  transition: transform 0.2s;
+}
+
+body.mod-lista-movimientos .barra-movimientos .boton-filtros.abierto {
+  border-color: var(--indigo);
+}
+
+body.mod-lista-movimientos .barra-movimientos .boton-filtros.abierto i {
+  transform: rotate(180deg);
+}
+
+.boton-filtros .contador-filtros {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background-color: var(--indigo);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.panel-filtros-movimientos {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: 400px;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background-color: #12162e;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  font-family: var(--font-body);
+  text-align: left;
+}
+
+.panel-filtros-movimientos .pfm-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.panel-filtros-movimientos h4 {
+  margin: 0;
+  color: #f1f5fa;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.panel-filtros-movimientos .pfm-limpiar {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--indigo);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel-filtros-movimientos .pfm-etiqueta {
+  display: block;
+  margin: 14px 0 8px;
+  color: var(--slate-400);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.panel-filtros-movimientos .pfm-tipos {
+  display: flex;
+  gap: 8px;
+}
+
+.panel-filtros-movimientos .pfm-tipo {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--slate-300);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.panel-filtros-movimientos .pfm-tipo.elegido {
+  border-color: transparent;
+  background-color: var(--indigo);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.panel-filtros-movimientos .pfm-campo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.panel-filtros-movimientos .pfm-campo > i {
+  position: absolute;
+  left: 14px;
+  color: var(--slate-400);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.panel-filtros-movimientos .pfm-campo > i.pfm-flecha {
+  left: auto;
+  right: 14px;
+}
+
+.panel-filtros-movimientos select,
+.panel-filtros-movimientos input[type="date"] {
+  width: 100%;
+  height: 44px;
+  padding: 0 38px 0 40px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #f1f5fa;
+  font-family: var(--font-body);
+  font-size: 14px;
+  appearance: none;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.panel-filtros-movimientos input[type="date"] {
+  padding-right: 10px;
+}
+
+.panel-filtros-movimientos input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.panel-filtros-movimientos select:focus,
+.panel-filtros-movimientos input[type="date"]:focus {
+  border-color: var(--indigo);
+}
+
+.panel-filtros-movimientos select option {
+  background-color: #12162e;
+  color: #f1f5fa;
+}
+
+.panel-filtros-movimientos .pfm-fechas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.panel-filtros-movimientos .pfm-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.panel-filtros-movimientos .pfm-acciones button {
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel-filtros-movimientos .pfm-cancelar {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #f1f5fa;
+}
+
+.panel-filtros-movimientos .pfm-aplicar {
+  background-color: var(--indigo);
+  color: #ffffff;
+}
+
+.panel-filtros-movimientos .pfm-aplicar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.panel-filtros-movimientos .pfm-error {
+  margin: 10px 0 0;
+}
+
+.tabla-movimientos .sin-resultados-movimientos {
+  margin: 0;
+  padding: 32px 24px;
+  color: var(--slate-400);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 1400px) {
+  body.mod-lista-movimientos .barra-movimientos .filtros > * {
+    flex: 1;
+  }
+
+  .contenedor-filtros-movimiento {
+    width: 100%;
+  }
+
+  .panel-filtros-movimientos {
+    left: 0;
+    width: auto;
+  }
+}

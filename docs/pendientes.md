@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 55 pendientes (21 conflictos, 1 error, 31 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
+Total: 54 pendientes (21 conflictos, 1 error, 30 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -14,7 +14,6 @@ Total: 55 pendientes (21 conflictos, 1 error, 31 de diseño, 1 de backend, 1 de 
 | Fondos | Fondo inactivo (conflicto 19, resuelto): agregar a las precondiciones de HU04.3 que el fondo debe estar activo | documentación | no |
 | Fondos | Datos de ejemplo de la BD (`bd/02_insert_data.sql`): desde el 2026-11-15 el saldo final de los 12 fondos cuadra (conflicto 05). Queda la cronología: los fondos 1 y 3 pasan por saldo negativo a mitad del historial (la nómina de junio llega después de los pagos y aportes), y los fondos 1 y 11 tienen pagos con fecha anterior a su creación (pago 7; pagos 5 y 6). Además los datos de prueba de la aplicación (`frontend-react/src/datos/fondos.js`) no traen su movimiento de "Saldo inicial" (ver conflicto 04). Lo decide quien maneja la BD | error | no |
 | Fondos, Activos, Pasivos, Metas | El botón "Todos" o "Todas" de los listados es decorativo, como en el prototipo: falta el diseño del menú | diseño | no |
-| Movimientos | El filtro de Mis Movimientos (RN05.5.3) es decorativo, como en el prototipo: falta el diseño del menú de filtros | diseño | no |
 | Plantillas | [09](conflictos/09-descripcion-plantilla.md): descripción de plantillas sin campo en el prototipo (RN06.1.7) | conflicto | no |
 | Plantillas | Las ejecuciones automáticas (RN06.0.9) necesitan un proceso del backend; hoy los contadores son datos fijos | diseño | no |
 | Pasivos | [01](conflictos/01-fecha-inicio-pasivo.md): fecha de inicio de un pasivo ya amortizado (RN08.1.7, RN08.1.11) | conflicto | no |

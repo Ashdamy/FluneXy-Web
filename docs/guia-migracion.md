@@ -389,3 +389,20 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 **Concepto de React:** *un componente, cuatro páginas.* `FiltroEstado` no sabe nada de fondos ni de metas: recibe el valor elegido (`valor`) y una función para cambiarlo (`onCambiar`). El estado vive en cada página (`const [estado, setEstado] = useState('todos')`) y la lista visible se calcula en cada render con `filtrarPorEstado(filtrarPorNombre(lista, busqueda), estado)`. El menú abierto o cerrado sí es estado propio del componente, porque a la página no le importa.
 
 **Concepto de CSS:** el nombre `.filtro-estado` ya existía en el CSS original para otra pantalla y le ponía fondo y padding al contenedor nuevo. Por eso el contenedor se llama `.selector-estado-lista`: antes de inventar una clase, conviene buscarla en `global.css`.
+
+## Filtros de Mis Movimientos
+**Archivos nuevos:** `paginas/movimientos/PanelFiltrosMovimientos.jsx`. **Cambiados:** `MisMovimientos.jsx`, `datos/movimientos.js` (`FILTROS_VACIOS`, `filtrarMovimientos`, `contarFiltros`), `ajustes-react.css` y el caso `03-movimientos.mjs`.
+
+**Por qué:** RN05.5.3 pide filtrar el historial por tipo (Todos, Ingresos o Gastos), y el botón "Todos" del prototipo no hacía nada. Figma ya diseñó los filtros ("MOD05 · S1 · Mis Movimientos (Filtros abiertos)").
+
+**Qué cambia:**
+- **Pestañas Todos / Ingresos / Gastos** junto al buscador: filtran al instante.
+- **Botón "Filtros"** con un número de cuántos filtros hay puestos. Abre el panel "Filtrar movimientos": tipo, fondo, categoría y rango de fechas, con "Limpiar filtros", "Cancelar" y "Aplicar filtros".
+- **Las categorías dependen del tipo:** con Gastos solo salen las de gasto. Si se cambia el tipo y la categoría elegida no es de ese tipo, vuelve a "Todas las categorías".
+- **El rango de fechas no acepta** una fecha inicial posterior a la final.
+- **Sin resultados** sale un mensaje en la tabla.
+- Las medidas se tomaron de la imagen de Figma; falta compararlas nodo por nodo cuando el plugin se vuelva a conectar.
+
+**Concepto de React:** *borrador y valor aplicado.* La página guarda los filtros aplicados (`filtros`). El panel guarda su propio `borrador` con `useState(filtros)`. Como el panel solo existe mientras está abierto (`{panelAbierto && <Panel… />}`), cada vez que se abre empieza con lo aplicado; "Cancelar" simplemente lo desmonta y el borrador se pierde. "Aplicar" le pasa el borrador a la página con `onAplicar(borrador)`.
+
+**Concepto de React:** *`useEffect` con limpieza y `useCallback`.* El panel escucha `mousedown` y `keydown` en todo el documento para cerrarse con un clic afuera o con Escape. El `return` del efecto quita esos listeners cuando el panel se cierra. La página pasa `onCerrar` envuelta en `useCallback`, para que sea la misma función en cada render y el efecto no se repita sin necesidad.
