@@ -1824,3 +1824,529 @@ body.mod-lista-movimientos .barra-movimientos .boton-filtros.abierto i {
     width: auto;
   }
 }
+
+/* ===== Detalle de Meta: diseño v2 de Figma (escritorio) =====
+   "MOD09 · S3 · Detalle de Meta (5 datos, sin Fecha creación)", "S3b (Sin
+   aportes)" y "S3c (Vencida)". Cambia la tarjeta principal (el progreso pasa
+   debajo del nombre), los colores a violeta, y los recuadros: 3 arriba y 2
+   anchos abajo. Solo desde 1401 px: debajo de eso el prototipo apila todo
+   (responsive.css) y se deja igual. */
+@media (min-width: 1401px) {
+  body.mod-meta-detalle .hero-card {
+    border-color: transparent;
+    background-color: rgba(167, 139, 250, 0.07);
+  }
+
+  body.mod-meta-detalle .hero-icono {
+    background-color: rgba(167, 139, 250, 0.14);
+  }
+
+  body.mod-meta-detalle .hero-titulo {
+    top: 34px;
+  }
+
+  body.mod-meta-detalle .badge-tipo {
+    top: 70px;
+    gap: 8px;
+    padding: 0 14px;
+    border: none;
+    background-color: rgba(167, 139, 250, 0.14);
+    color: var(--violet);
+    font-size: 12px;
+  }
+
+  body.mod-meta-detalle .badge-tipo i {
+    font-size: 16px;
+  }
+
+  body.mod-meta-detalle .chip-estado {
+    right: 40px;
+    border-color: transparent;
+    background-color: rgba(129, 140, 248, 0.1);
+  }
+
+  body.mod-meta-detalle .hero-label {
+    left: 120px;
+    top: 118px;
+    letter-spacing: 0;
+  }
+
+  body.mod-meta-detalle .hero-valor {
+    left: 120px;
+    top: 136px;
+    color: var(--violet);
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  body.mod-meta-detalle .hero-detalle {
+    left: 400px;
+    top: 140px;
+    color: var(--slate-50);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+
+  body.mod-meta-detalle .hero-faltan {
+    left: 400px;
+    top: 162px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  body.mod-meta-detalle .calc-card {
+    margin-top: 20px;
+    border-color: transparent;
+    background-color: rgba(167, 139, 250, 0.07);
+  }
+
+  body.mod-meta-detalle .calc-card .c-icono {
+    border-radius: 14px;
+    background-color: rgba(167, 139, 250, 0.16);
+  }
+
+  body.mod-meta-detalle .calc-card .c-info {
+    margin-left: 18px;
+  }
+
+  body.mod-meta-detalle .c-info .c-label,
+  body.mod-meta-detalle .c-info .c-fecha {
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  body.mod-meta-detalle .c-info .c-valor {
+    font-size: 26px;
+    line-height: 33px;
+  }
+
+  body.mod-meta-detalle .c-der {
+    right: 40px;
+    top: 28px;
+    align-items: center;
+  }
+
+  body.mod-meta-detalle .c-der strong {
+    color: var(--violet);
+    font-size: 26px;
+    line-height: 31px;
+  }
+
+  body.mod-meta-detalle .c-der span {
+    font-size: 11px;
+    line-height: 13px;
+  }
+
+  /* 6 columnas: los 3 primeros recuadros ocupan 2 cada uno y los 2 últimos, 3. */
+  body.mod-meta-detalle .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 20px;
+  }
+
+  body.mod-meta-detalle .tile {
+    grid-column: span 2;
+    padding: 18px;
+  }
+
+  body.mod-meta-detalle .tile:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  body.mod-meta-detalle .fila-tile {
+    gap: 12px;
+  }
+
+  body.mod-meta-detalle .fila-tile i {
+    color: var(--slate-50);
+  }
+
+  body.mod-meta-detalle .tile strong {
+    margin-top: 4px;
+    font-size: 16px;
+  }
+
+  body.mod-meta-detalle .aporte-banner {
+    padding: 16px 20px;
+    background-color: rgba(52, 211, 153, 0.07);
+  }
+
+  body.mod-meta-detalle .a-icono {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  body.mod-meta-detalle .a-info {
+    margin-left: 16px;
+  }
+
+  body.mod-meta-detalle .a-info span {
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  body.mod-meta-detalle .a-arr {
+    right: 38px;
+    border-radius: 10px;
+  }
+
+  body.mod-meta-detalle .acciones-detalle {
+    margin-top: 20px;
+  }
+}
+
+/* ===== Nueva y Editar Meta: "espaciado y campos corregidos" de Figma =====
+   "MOD09 · S2 · Nueva Meta (Espaciado y campos corregidos)" y "MOD09 · S4b ·
+   Editar Meta (Con fondo)". Etiquetas en mayúscula 24 px arriba del campo,
+   campos de 52 px sin borde, ayuda 12 px debajo, 21 px entre grupos (32 sin
+   ayuda), filas de fondo de 56 px con check solo en el elegido. */
+body.mod-meta-form .grupo-campo {
+  margin: 0 0 21px;
+}
+
+body.mod-meta-form .grupo-campo.campo-nombre:not(:has(small)) {
+  margin-bottom: 32px;
+}
+
+body.mod-meta-form .grupo-campo > label {
+  margin: 0 0 9px;
+  color: var(--slate-400);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 15px;
+}
+
+body.mod-meta-form .grupo-campo > small {
+  margin-top: 12px;
+}
+
+body.mod-meta-form .grupo-campo input#nombre-meta {
+  height: 52px;
+  padding: 0 18px;
+  border-color: transparent;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+body.mod-meta-form .grupo-campo input#nombre-meta:focus,
+body.mod-meta-form .campo-monto:focus-within,
+body.mod-meta-form .campo-fecha-meta-input:focus-within {
+  border-color: var(--indigo);
+}
+
+body.mod-meta-form .campo-monto {
+  height: 52px;
+  padding: 0 16px;
+  border-color: transparent;
+}
+
+body.mod-meta-form .prefijo-monto {
+  margin-right: 8px;
+  color: var(--slate-500);
+}
+
+body.mod-meta-form .campo-monto input,
+body.mod-meta-form .campo-monto input[type="text"] {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+body.mod-meta-form .campo-fecha-meta-input {
+  height: 52px;
+  padding: 0 17px;
+  gap: 9px;
+  border-color: transparent;
+}
+
+body.mod-meta-form .campo-fecha-meta-input input[type="date"] {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+body.mod-meta-form .lista-fondos {
+  gap: 12px;
+}
+
+body.mod-meta-form .fila-fondo {
+  height: 56px;
+  padding: 0 18px;
+  gap: 12px;
+  border-color: transparent;
+}
+
+body.mod-meta-form .fila-fondo.activa {
+  border-color: transparent;
+  background-color: rgba(167, 139, 250, 0.1);
+}
+
+body.mod-meta-form .fila-fondo > i:first-child,
+body.mod-meta-form .fila-fondo.activa > i:first-child {
+  color: #ffffff;
+}
+
+body.mod-meta-form .check-fondo {
+  margin-left: auto;
+  font-size: 24px;
+  color: transparent;
+}
+
+body.mod-meta-form .fila-fondo.activa .check-fondo {
+  color: #ffffff;
+}
+
+body.mod-meta-form .grupo-campo.campo-fondos {
+  margin-bottom: 32px;
+}
+
+body.mod-meta-form .acciones-formulario {
+  gap: 20px;
+}
+
+body.mod-meta-form .btn-cancelar,
+body.mod-meta-form .btn-guardar {
+  font-size: 15px;
+}
+
+body.mod-meta-form .btn-cancelar {
+  border-color: transparent;
+}
+
+body.mod-meta-form .btn-cancelar i {
+  font-size: 16px;
+}
+
+/* Vista previa (Nueva) y Estado actual (Editar). */
+body.mod-meta-form .meta-panel-previa {
+  border-color: rgba(167, 139, 250, 0.25);
+  background-color: rgba(167, 139, 250, 0.07);
+}
+
+body.mod-meta-editar .meta-panel-previa {
+  border-color: transparent;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Editar: chips debajo de la fecha y tarjeta "Nuevo cálculo automático" con el
+   ícono y el título en la misma fila. */
+body.mod-meta-editar .chips-meta {
+  margin: 0 0 28px;
+}
+
+body.mod-meta-editar .meta-calc-card {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 16px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: rgba(167, 139, 250, 0.08);
+}
+
+body.mod-meta-editar .meta-calc-card .c-icono {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: rgba(167, 139, 250, 0.16);
+}
+
+body.mod-meta-editar .meta-calc-card .c-titulo {
+  margin: 0;
+  color: var(--violet);
+  font-size: 13px;
+}
+
+body.mod-meta-editar .meta-calc-card .c-monto,
+body.mod-meta-editar .meta-calc-card .c-texto {
+  grid-column: 1 / -1;
+}
+
+body.mod-meta-editar .meta-calc-card .c-monto {
+  margin-top: 16px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 30px;
+}
+
+body.mod-meta-editar .meta-calc-card .c-texto {
+  margin: 2px 0 0;
+  color: var(--slate-500);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* Las reglas del prototipo para Nueva Meta (body.mod-meta-crear) son más
+   específicas y ponen gap: 28px y márgenes de 16px entre grupos; estas las
+   reemplazan para que los dos formularios tengan las medidas de Figma:
+   columna de 660 px, 32 px hasta el panel derecho y 32 px bajo el título. */
+@media (min-width: 1401px) {
+  body.mod-meta-form .meta-form-layout.meta-form-layout {
+    gap: 32px;
+    margin: 32px 40px 0;
+  }
+
+  body.mod-meta-form .acciones-formulario.acciones-formulario {
+    margin: 0 40px;
+  }
+}
+
+body.mod-meta-form .meta-form-layout .meta-form-col {
+  gap: 0;
+}
+
+body.mod-meta-form .meta-form-layout .meta-form-col > .grupo-campo {
+  margin: 0 0 21px;
+}
+
+body.mod-meta-form .meta-form-layout .meta-form-col > .grupo-campo.campo-nombre:not(:has(small)),
+body.mod-meta-form .meta-form-layout .meta-form-col > .grupo-campo.campo-fondos {
+  margin-bottom: 32px;
+}
+
+
+/* Editar: 32 px entre la franja "Editando" y el nombre. El campo de monto mide
+   52 px en los dos formularios (Editar traía 58 y el texto de 24 px estiraba
+   el de Nueva). */
+body.mod-meta-editar .meta-form-layout .meta-form-col > :first-child:not(.grupo-campo) {
+  margin-bottom: 32px;
+}
+
+body.mod-meta-form .meta-form-layout .campo-monto {
+  height: 52px;
+  min-height: 0;
+}
+
+body.mod-meta-form .meta-form-layout .campo-monto input {
+  height: 30px;
+  line-height: 30px;
+}
+
+/* Check solo en el fondo elegido y fondo violeta en esa fila; el monto sin la
+   caja interior que traía Nueva Meta. Selectores más específicos que los del
+   prototipo (body.mod-meta-crear ...). */
+body.mod-meta-form .lista-fondos .fila-fondo .check-fondo.check-fondo {
+  color: transparent;
+}
+
+body.mod-meta-form .lista-fondos .fila-fondo.activa .check-fondo.check-fondo {
+  color: #ffffff;
+}
+
+body.mod-meta-form .lista-fondos .fila-fondo.fila-fondo {
+  border-color: transparent;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+body.mod-meta-form .lista-fondos .fila-fondo.fila-fondo.activa {
+  background-color: rgba(167, 139, 250, 0.1);
+}
+
+body.mod-meta-form .meta-form-layout .campo-monto input.campo-monto-input,
+body.mod-meta-form .meta-form-layout .campo-monto input[type="text"] {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+body.mod-meta-editar .monto-saldo-franja.monto-saldo-franja {
+  font-size: 15px;
+}
+
+/* Vista previa de Nueva Meta con las distancias de Figma (408 x 409):
+   título 20 px arriba, ícono 56 px, nombre, línea, montos, chips y nota. */
+body.mod-meta-crear .meta-form-layout .meta-panel-previa {
+  gap: 0;
+  padding: 20px 24px 15px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-header h2 {
+  line-height: 15px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-icono {
+  margin-top: 17px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-contenido h3 {
+  margin: 14px 0 0;
+  font-size: 20px;
+  line-height: 25px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-subtipo {
+  margin-top: 1px;
+  line-height: 15px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-divider {
+  width: 100%;
+  margin: 21px 0 0;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-divider + .meta-previa-label {
+  margin-top: 20px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-label {
+  line-height: 15px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-monto {
+  margin-top: 3px;
+  font-size: 26px;
+  line-height: 33px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-monto + .meta-previa-label {
+  margin-top: 9px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-aporte {
+  margin-top: 3px;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-chips {
+  margin-top: 16px;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-pie {
+  margin-top: 12px;
+  padding-top: 0;
+  border-top: none;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-pie p {
+  margin: 0;
+  line-height: 16px;
+}
+
+body.mod-meta-crear .meta-form-layout .meta-panel-previa .meta-previa-contenido {
+  gap: 0;
+}
+
+body.mod-meta-crear .meta-panel-previa .meta-previa-contenido > * {
+  margin-bottom: 0;
+}
+
+/* Debajo de 1401 px se conservan los márgenes del prototipo; solo se separa el
+   formulario del subtítulo, que quedaba pegado a la primera etiqueta. */
+@media (max-width: 1400px) {
+  body.mod-meta-form .meta-form-layout.meta-form-layout {
+    margin-top: 24px;
+  }
+}

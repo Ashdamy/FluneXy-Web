@@ -45,12 +45,14 @@ export default function DetalleMeta() {
 
   // RN09.2.2: nombre, montos, progreso, ahorro mensual, fondo, fecha objetivo y estado.
   // La BD no guarda fecha de creacion, asi que ese recuadro del prototipo no se muestra.
+  // Iconos de Figma "MOD09 · S3 · Detalle de Meta (5 datos, sin Fecha creación)".
   const tiles = [
     ['ph-target', 'MONTO OBJETIVO', formatoPesos(meta.montoObjetivo)],
-    ['ph-piggy-bank', 'MONTO AHORRADO', formatoPesos(meta.montoAhorrado)],
-    ['ph-wallet', 'FONDO ASOCIADO', fondo.nombre],
+    ['ph-money', 'MONTO AHORRADO', formatoPesos(meta.montoAhorrado)],
+    ['ph-bank', 'FONDO ASOCIADO', fondo.nombre],
     ['ph-calendar-blank', 'FECHA OBJETIVO', mesAnio],
   ]
+  const vencida = estado.clave === 'vencida'
 
   return (
     <>
@@ -58,8 +60,8 @@ export default function DetalleMeta() {
       <section className="hero-card">
         <div className="hero-icono"><i className="ph ph-target"></i></div>
         <h2 className="hero-titulo">{meta.nombre}</h2>
-        <span className="badge-tipo">Meta Financiera</span>
-        <span className={estado.clave === 'vencida' ? 'chip-estado vencida' : 'chip-estado'}>{estado.etiqueta}</span>
+        <span className="badge-tipo"><i className="ph ph-target"></i> Meta Financiera</span>
+        <span className={vencida ? 'chip-estado vencida' : 'chip-estado'}>{estado.etiqueta}</span>
         <span className="hero-label">PROGRESO DE AHORRO</span>
         <strong className="hero-valor">{progreso}%</strong>
         <span className="hero-detalle">{formatoPesos(meta.montoAhorrado)} de {formatoPesos(meta.montoObjetivo)}</span>
@@ -67,7 +69,7 @@ export default function DetalleMeta() {
       </section>
       {/* Figma "MOD09 · S3c · Detalle de Meta (Vencida)". RN09.3.5 pide una fecha
           futura al editar, asi que editar es la forma de darle un plazo nuevo (conflicto 20). */}
-      {estado.clave === 'vencida' && (
+      {vencida && (
         <div className="aviso-ambar aviso-meta-vencida" role="status">
           <span className="icono-aviso-ambar"><i className="ph ph-warning"></i></span>
           <div>
@@ -77,18 +79,18 @@ export default function DetalleMeta() {
         </div>
       )}
       <section className="calc-card">
-        <div className="c-icono"><i className="ph ph-coins"></i></div>
+        <div className="c-icono"><i className="ph ph-calculator"></i></div>
         <div className="c-info">
           <span className="c-label">Ahorro Mensual Requerido</span>
           <strong className="c-valor">{formatoPesos(ahorroMensual(meta))}</strong>
-          <span className="c-fecha">Para cumplir en {mesAnio}</span>
+          {/* Vencida: Figma S3c dice "Fecha objetivo: …", porque ya no hay plazo para cumplir. */}
+          <span className="c-fecha">{vencida ? `Fecha objetivo: ${mesAnio}` : `Para cumplir en ${mesAnio}`}</span>
         </div>
         <div className="c-der">
           <strong>{diasRestantes(meta.fechaObjetivo)}</strong>
           <span>días restantes</span>
         </div>
       </section>
-      <h3 className="info-titulo">INFORMACIÓN</h3>
       <section className="tiles">
         {tiles.map(([icono, etiqueta, valor]) => (
           <div key={etiqueta} className="tile">
@@ -101,11 +103,11 @@ export default function DetalleMeta() {
         ))}
         <div className="tile tile-indigo">
           <div className="fila-tile">
-            <i className="ph ph-check-circle"></i>
+            <i className="ph ph-chart-bar"></i>
             <span className="tile-label">ESTADO</span>
           </div>
           {/* Como en Figma: los demas estados muestran el codigo (EN_PROCESO) y la vencida dice "Vencida" en rojo. */}
-          {estado.clave === 'vencida' ? <strong className="estado-vencida-texto">{estado.etiqueta}</strong> : <strong>{estado.codigo}</strong>}
+          {vencida ? <strong className="estado-vencida-texto">{estado.etiqueta}</strong> : <strong>{estado.codigo}</strong>}
         </div>
       </section>
       {/* RN09.2.5: Registrar Aporte lleva al modulo Pagos. RN09.4.4: una meta
@@ -114,7 +116,7 @@ export default function DetalleMeta() {
       {meta.activo && (
         <>
           <Link className="aporte-banner" to={`/pagos/registrar-aporte?meta=${meta.id}`}>
-            <span className="a-icono"><i className="ph ph-plus"></i></span>
+            <span className="a-icono"><i className="ph ph-money"></i></span>
             <div className="a-info">
               <strong>Registrar Aporte</strong>
               <span>{ultimo ? `Último aporte: ${formatoPesos(ultimo.monto)} ${haceCuanto(ultimo.fecha)}` : 'Aún no hay aportes registrados'}</span>

@@ -103,7 +103,6 @@ function FormularioEditar({ meta }) {
                     setMonto(evento.target.value)
                   }}
                 />
-                <span className="badge-campo">META</span>
               </div>
               <small>Cambiar el monto recalculará el ahorro mensual requerido</small>
             </section>
@@ -120,7 +119,7 @@ function FormularioEditar({ meta }) {
             {/* Conflicto 16: el fondo se puede cambiar (RN09.3.7), con la misma lista de Nueva Meta. */}
             {fondos.length > 0 && (
               <section className="grupo-campo campo-fondos">
-                <label>FONDO DE AHORRO</label>
+                <label>FONDO ASOCIADO</label>
                 <ListaFondosMeta fondos={fondos} elegido={fondoId} onElegir={setFondoId} />
               </section>
             )}
@@ -156,8 +155,8 @@ function FormularioEditar({ meta }) {
           </div>
         </section>
         <section className="acciones-formulario">
-          <button type="button" className="btn-cancelar" onClick={() => navigate('/metas')}>Cancelar</button>
-          <button type="submit" className="btn-guardar"><i className="ph ph-floppy-disk"></i>Guardar Cambios</button>
+          <button type="button" className="btn-cancelar" onClick={() => navigate('/metas')}><i className="ph ph-x"></i>Cancelar</button>
+          <button type="submit" className="btn-guardar">Guardar Cambios</button>
         </section>
       </form>
     </>

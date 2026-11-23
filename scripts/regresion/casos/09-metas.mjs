@@ -184,4 +184,44 @@ ok('detalle: 0 días restantes', txt('.c-der strong') === '0')`,
     nombre: 'Meta sin vencer no muestra el aviso', ruta: '/metas/2', h1: 'Detalle de Meta',
     js: `ok('sin aviso ni chip vencida', !$('.aviso-meta-vencida') && !$('.chip-estado.vencida'))`,
   },
+  {
+    // Figma "MOD09 · S3 · Detalle de Meta (5 datos, sin Fecha creación)" y "S3b (Sin aportes)".
+    nombre: 'Detalle de meta con el diseño v2', ruta: '/metas/1', h1: 'Detalle de Meta',
+    js: `const y = (s) => Math.round($(s).getBoundingClientRect().top + scrollY)
+ok('sin el título INFORMACIÓN', !$('.info-titulo'))
+ok('Meta Financiera con ícono', $('.badge-tipo .ph-target'))
+ok('posiciones de Figma: tarjeta 100, cálculo 300, recuadros 410 y 520, banner 640, botones 736', [y('.hero-card'), y('.calc-card'), y('.tile'), y('.tile:nth-child(4)'), y('.aporte-banner'), y('.acciones-detalle')].join() === '100,300,410,520,640,736', [y('.hero-card'), y('.calc-card'), y('.tile'), y('.tile:nth-child(4)'), y('.aporte-banner'), y('.acciones-detalle')].join())
+const anchos = $$('.tile').map((t) => Math.round(t.getBoundingClientRect().width))
+ok('3 recuadros arriba y 2 anchos abajo', anchos[0] === anchos[2] && anchos[3] === anchos[4] && anchos[3] > anchos[0] * 1.4, anchos.join())
+ok('íconos de Figma', ['ph-target', 'ph-money', 'ph-bank', 'ph-calendar-blank', 'ph-chart-bar'].every((c, i) => $$('.tile')[i].querySelector('.' + c)))
+const m = await import('/src/datos/metas.js'); const n = m.crearMeta({ nombre: 'Sin aportes', montoObjetivo: 12000000, fechaObjetivo: '2030-01-01', fondoId: 2 })
+history.pushState({}, '', '/metas/' + n.id); dispatchEvent(new PopStateEvent('popstate')); await espera(() => txt('.hero-titulo') === 'Sin aportes')
+ok('sin aportes: 0% y Faltan todo', txt('.hero-valor') === '0%' && txt('.hero-faltan') === 'Faltan $12.000.000')
+ok('sin aportes: el banner lo dice', txt('.a-info span') === 'Aún no hay aportes registrados')`,
+  },
+  {
+    nombre: 'Detalle vencida: fecha objetivo en el cálculo', ruta: '/metas', h1: 'Mis Metas',
+    js: `const m = await import('/src/datos/metas.js'); m.actualizarMeta(1, { ...m.obtenerMeta(1), fechaObjetivo: '2020-08-15' })
+history.pushState({}, '', '/metas/1'); dispatchEvent(new PopStateEvent('popstate')); await espera(() => $('.c-fecha'))
+ok('dice "Fecha objetivo: …" (Figma S3c)', /^Fecha objetivo: /.test(txt('.c-fecha')), txt('.c-fecha'))`,
+  },
+  {
+    // Figma "MOD09 · S2 · Nueva Meta (Espaciado y campos corregidos)".
+    nombre: 'Nueva meta con el diseño v2', ruta: '/metas/nueva', h1: 'Nueva Meta',
+    js: `const y = (s) => Math.round($(s).getBoundingClientRect().top + scrollY)
+ok('etiquetas de Figma', $$('.grupo-campo > label').map((l) => l.textContent).join() === 'NOMBRE DE LA META,MONTO OBJETIVO,FECHA OBJETIVO,FONDO ASOCIADO')
+ok('sin la etiqueta META en el monto', !$('.badge-campo'))
+ok('posiciones de Figma: nombre 116, monto 240, fondos 512, botones 736', [y('.campo-nombre label'), y('.campo-valor label'), y('.fila-fondo'), y('.acciones-formulario')].join() === '116,240,512,736', [y('.campo-nombre label'), y('.campo-valor label'), y('.fila-fondo'), y('.acciones-formulario')].join())
+ok('campos de 52 px', [$('#nombre-meta'), $('.campo-monto'), $('.campo-fecha-meta-input')].every((e) => Math.round(e.getBoundingClientRect().height) === 52))
+const visible = (f) => getComputedStyle(f.querySelector('.check-fondo')).color !== 'rgba(0, 0, 0, 0)'
+ok('check solo en el fondo elegido', visible($$('.fila-fondo')[0]) && !visible($$('.fila-fondo')[1]))
+ok('Cancelar con X', $('.btn-cancelar .ph-x'))`,
+  },
+  {
+    // Figma "MOD09 · S4b · Editar Meta (Con fondo)".
+    nombre: 'Editar meta con el diseño v2', ruta: '/metas/1/editar', h1: 'Editar Meta',
+    js: `const y = (s) => Math.round($(s).getBoundingClientRect().top + scrollY)
+ok('posiciones de Figma: nombre 216, monto 348, fecha 448, chips 572, fondo 632, botones 880', [y('.campo-nombre label'), y('.campo-monto'), y('.campo-fecha-meta label'), y('.chips-meta'), y('.campo-fondos label'), y('.acciones-formulario')].join() === '216,348,448,572,632,880', [y('.campo-nombre label'), y('.campo-monto'), y('.campo-fecha-meta label'), y('.chips-meta'), y('.campo-fondos label'), y('.acciones-formulario')].join())
+ok('FONDO ASOCIADO y Guardar Cambios sin ícono', txt('.campo-fondos label') === 'FONDO ASOCIADO' && !$('.btn-guardar i'))`,
+  },
 ]

@@ -406,3 +406,31 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 **Concepto de React:** *borrador y valor aplicado.* La página guarda los filtros aplicados (`filtros`). El panel guarda su propio `borrador` con `useState(filtros)`. Como el panel solo existe mientras está abierto (`{panelAbierto && <Panel… />}`), cada vez que se abre empieza con lo aplicado; "Cancelar" simplemente lo desmonta y el borrador se pierde. "Aplicar" le pasa el borrador a la página con `onAplicar(borrador)`.
 
 **Concepto de React:** *`useEffect` con limpieza y `useCallback`.* El panel escucha `mousedown` y `keydown` en todo el documento para cerrarse con un clic afuera o con Escape. El `return` del efecto quita esos listeners cuando el panel se cierra. La página pasa `onCerrar` envuelta en `useCallback`, para que sea la misma función en cada render y el efecto no se repita sin necesidad.
+
+## Metas: detalle, Nueva y Editar con el diseño v2 de Figma
+**Archivos:** `DetalleMeta.jsx`, `NuevaMeta.jsx`, `EditarMeta.jsx`, `CamposMeta.jsx`, `ajustes-react.css` y el caso `09-metas.mjs`.
+
+**Por qué:** Figma tiene versiones nuevas de las tres pantallas en "Cambios v2 · MOD09 - Metas". Según el método, las pantallas con diseño v2 toman de Figma su aspecto:
+- "S3 · Detalle de Meta (5 datos, sin Fecha creación)", "S3b (Sin aportes)" y "S3c (Vencida)".
+- "S2 · Nueva Meta (Espaciado y campos corregidos)".
+- "S4b · Editar Meta (Con fondo)".
+
+**Detalle de Meta:**
+- **Tarjeta principal:** el progreso pasa debajo del nombre, a la izquierda, y el monto ("$6.000.000 de $12.000.000") queda al lado. Los colores pasan a violeta.
+- **Sin el título "INFORMACIÓN".** Los recuadros quedan 3 arriba y 2 anchos abajo, con los íconos de Figma (dinero, banco, gráfica).
+- **Banner "Registrar Aporte"** con el ícono de billete. Sin aportes dice "Aún no hay aportes registrados", como en S3b (eso ya funcionaba).
+- **Meta vencida:** la tarjeta del cálculo dice "Fecha objetivo: …" en lugar de "Para cumplir en …".
+- Las posiciones coinciden con Figma: tarjeta en 100, cálculo en 300, recuadros en 410 y 520, banner en 640 y botones en 736.
+
+**Nueva y Editar Meta:**
+- **Etiquetas en mayúscula,** 24 px arriba de cada campo. "Fondo de ahorro" pasa a ser "FONDO ASOCIADO".
+- **Campos de 52 px sin borde.** El monto se escribe grande, sin la etiqueta "META", y la fecha va en una sola caja.
+- **Filas de fondo de 56 px,** con el check solo en el fondo elegido.
+- **Botones:** Cancelar lleva una X; Guardar Meta lleva el ícono de meta y Guardar Cambios no lleva ícono.
+- **Editar:** la tarjeta "Nuevo cálculo automático" pone el ícono y el título en la misma fila.
+- **Vista previa de Nueva:** se ajustaron sus distancias a las de Figma.
+- Las posiciones de Editar coinciden con Figma: 216, 348, 448, 572, 632 y 880.
+
+**Solo escritorio:** las medidas nuevas van desde 1401 px. Debajo de eso el prototipo apila todo y se deja igual, con los textos nuevos.
+
+**Concepto de CSS:** *especificidad.* Las reglas del prototipo para Nueva Meta (`body.mod-meta-crear .meta-form-col .grupo-campo`) tienen más clases que las nuevas, así que ganaban aunque estuvieran antes en el archivo. Para reemplazarlas hay que escribir un selector con más clases, por ejemplo `body.mod-meta-form .meta-form-layout .meta-form-col > .grupo-campo`. Ganar con más clases es mejor que usar `!important`, porque se puede seguir sobrescribiendo después.

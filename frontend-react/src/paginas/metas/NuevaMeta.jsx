@@ -56,7 +56,7 @@ function FormularioMeta({ fondos }) {
         <section className="meta-form-layout">
           <div className="meta-form-col">
             <section className="grupo-campo campo-nombre">
-              <label htmlFor="nombre-meta">Nombre de la meta</label>
+              <label htmlFor="nombre-meta">NOMBRE DE LA META</label>
               <input
                 type="text"
                 id="nombre-meta"
@@ -73,7 +73,7 @@ function FormularioMeta({ fondos }) {
               <small>Dale un nombre claro que te motive a cumplirla</small>
             </section>
             <section className="grupo-campo campo-valor">
-              <label htmlFor="monto-meta">Monto objetivo</label>
+              <label htmlFor="monto-meta">MONTO OBJETIVO</label>
               <div className="campo-monto">
                 <span className="prefijo-monto">$</span>
                 <input
@@ -91,17 +91,16 @@ function FormularioMeta({ fondos }) {
                     setMonto(evento.target.value)
                   }}
                 />
-                <span className="badge-campo">META</span>
               </div>
               <small>¿Cuánto dinero necesitas para cumplir esta meta?</small>
             </section>
             <section className="grupo-campo campo-fecha-meta">
-              <label htmlFor="fecha-meta">Fecha objetivo</label>
+              <label htmlFor="fecha-meta">FECHA OBJETIVO</label>
               <CampoFecha clase="campo-fecha-meta-input" id="fecha-meta" valor={fecha} onCambiar={setFecha} min={diaISO()} />
               <small>¿Cuándo quieres tener el dinero completo?</small>
             </section>
             <section className="grupo-campo campo-fondos">
-              <label>Fondo de ahorro</label>
+              <label>FONDO ASOCIADO</label>
               <ListaFondosMeta fondos={fondos} elegido={fondoId} onElegir={setFondoId} />
             </section>
           </div>
@@ -131,8 +130,8 @@ function FormularioMeta({ fondos }) {
           </aside>
         </section>
         <section className="acciones-formulario">
-          <button type="button" className="btn-cancelar" onClick={() => navigate('/metas')}>Cancelar</button>
-          <button type="submit" className="btn-guardar"><i className="ph ph-check"></i>Guardar Meta</button>
+          <button type="button" className="btn-cancelar" onClick={() => navigate('/metas')}><i className="ph ph-x"></i>Cancelar</button>
+          <button type="submit" className="btn-guardar"><i className="ph ph-target"></i>Guardar Meta</button>
         </section>
       </form>
     </>
