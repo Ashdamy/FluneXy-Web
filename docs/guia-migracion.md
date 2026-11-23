@@ -357,7 +357,7 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 - **Recuperar contraseña:** habla de "código" y no de "enlace".
 - **Nueva contraseña y Cambiar contraseña:** dicen los requisitos completos (conflicto 06).
 - **Al guardar la nueva contraseña:** sale el mensaje "Contraseña actualizada correctamente".
-- **Botones de redes:** dicen "Google" y "Apple", como Figma. No hacen nada, y su uso quedó como conflicto 29.
+- **Botones de redes:** se quitaron (conflicto 29, decidido por Santiago): RN01.1.1 dice que se entra solo con correo y contraseña. En Figma todavía están; los quita el diseñador.
 
 **Concepto de React:** *datos en lugar de nueve componentes.* Los nueve paneles comparten la misma base. `PanelMarca` guarda cada variante como un objeto (colores, etiqueta, título, texto y una función que dibuja el contenido del centro) y la base se escribe una sola vez. Los colores viajan como variables de CSS (`--acento`, `--brillo-1`) en el `style` del panel. Cada página elige la variante según su estado, por ejemplo `variante={error ? 'error' : 'inicio'}`.
 

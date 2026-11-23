@@ -5,11 +5,10 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 57 pendientes (21 conflictos, 1 error, 33 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
+Total: 56 pendientes (20 conflictos, 1 error, 33 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
-| Autenticación | [29](conflictos/29-inicio-con-google-apple.md): botones "Google" y "Apple" sin función; RN01.1.1 solo habla de correo y contraseña | conflicto | no |
 | Fondos, Movimientos | [04](conflictos/04-movimientos-automaticos-fondo.md): movimientos de saldo inicial y ajuste frente a `ck_monto_movimiento`. Además, hoy esos movimientos se suman como ingresos y gastos en Flujo de Caja, Inicio y el reporte de Flujo | conflicto | no |
 | Fondos | Saldo de los fondos (conflicto 05, resuelto): en el backend, guardar cada movimiento, pago o aporte y actualizar `saldo_actual` en una misma transacción | backend | no |
 | Fondos | Fondo inactivo (conflicto 19, resuelto): agregar a las precondiciones de HU04.3 que el fondo debe estar activo | documentación | no |

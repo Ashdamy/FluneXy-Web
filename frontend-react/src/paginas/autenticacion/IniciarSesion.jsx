@@ -70,17 +70,8 @@ export default function IniciarSesion() {
             <button type="submit" className={error ? 'boton-primario boton-reintentar' : 'boton-primario'}>
               {error ? 'Intentar de nuevo' : 'Iniciar sesión'}
             </button>
-            {/* El estado de error de Figma no muestra la fila de redes. Google y Apple
-                no hacen nada y RN01.1.1 solo habla de correo y contrasena (conflicto 29). */}
-            {!error && (
-              <>
-                <p className="separador-social">o continúa con</p>
-                <div className="inicio-sesion-redes">
-                  <button type="button" className="boton-social boton-google">Google</button>
-                  <button type="button" className="boton-social boton-apple">Apple</button>
-                </div>
-              </>
-            )}
+            {/* Conflicto 29 (opcion 1): sin "o continúa con" ni botones de Google y Apple.
+                RN01.1.1: el inicio de sesion es solo con correo y contrasena. */}
           </form>
           <div className="enlace-secundario">
             <Link to="/autenticacion/registro">¿No tienes cuenta? Regístrate</Link>

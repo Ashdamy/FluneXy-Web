@@ -26,3 +26,9 @@ Calcula lo que falta por ahorrar dividido entre los meses completos restantes (o
 
 ## Estado
 Decidido por Santiago el 2026-11-12: opción 1.
+
+## Corrección pendiente en la documentación (equipo)
+La decisión contradice el texto de RN09.1.5, así que hay que corregirlo (anotado el 2026-11-22):
+1. **RN09.1.5** (`Documentacion_Casos_de_Uso_Financiero_SENA .docx`, HU09.1): cambiar "dividiendo el monto objetivo entre los meses completos restantes" por "dividiendo lo que falta por ahorrar (monto objetivo menos monto ahorrado) entre los meses completos restantes".
+2. **Comentario de `bd/consultas/03_11_metas.sql`** (HU09.1 - RN09.1.5): dice "monto_objetivo dividido entre meses restantes"; debe decir "(monto_objetivo − monto_ahorrado) dividido entre meses restantes". No hay consulta que cambiar: el cálculo se hace en la aplicación.
+3. RN09.1.6 y RN09.3.6 no cambian.

@@ -24,6 +24,7 @@ export default [
   {
     nombre: 'Registro sin código (conflicto 03)', ruta: '/autenticacion/registro', app: false,
     js: `const llenar = (correo) => { escribir('#nombre', 'Laura'); escribir('#apellido', 'Gómez'); escribir('#correo', correo); escribir('#contrasena', 'Clave#Segura1'); escribir('#confirmar-contrasena', 'Clave#Segura1') }
+ok('sin Google ni Apple en Registro', !$('.boton-social'))
 ok('texto de ayuda nuevo', txt('#ayuda-correo') === 'Lo usarás para iniciar sesión.', txt('#ayuda-correo'))
 llenar('ANAMILENA@ejemplo.com'); clic('.boton-primario'); await pausa(80)
 ok('correo ya registrado no pasa (RN02.1.5)', location.pathname === '/autenticacion/registro')
@@ -45,7 +46,7 @@ ok('no entra con un correo no registrado (RN01.1.2)', location.pathname === '/au
 ok('solo el mensaje general (RN01.5.1, RN01.5.4)', txt('.aviso-error-acceso') === 'Correo o contraseña incorrectos. Verifica tus datos e intenta de nuevo.', txt('.aviso-error-acceso'))
 ok('sin errores por campo', !$('.mensaje-campo-error'))
 ok('botón Intentar de nuevo', txt('.boton-primario') === 'Intentar de nuevo')
-ok('sin fila de redes en el error', !$('.inicio-sesion-redes'))
+ok('sin Google ni Apple (conflicto 29)', !$('.inicio-sesion-redes') && !$('.separador-social'))
 ok('panel de error', txt('.pm-etiqueta') === 'NO PUDIMOS ENTRAR')
 escribir('#correo', 'anamilena@ejemplo.com'); clic('.boton-primario'); await espera(() => location.pathname === '/home')
 ok('con el correo del usuario de prueba entra', location.pathname === '/home')`,

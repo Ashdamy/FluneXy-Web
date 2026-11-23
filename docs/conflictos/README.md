@@ -23,7 +23,6 @@ No se registra aquí el trabajo pendiente, es decir, lo que la documentación pi
 | [24](24-indicadores-sin-definir.md) | Indicadores sin definición | RN14.1.1, RN13.6.1 | Indicadores | Abierto |
 | [25](25-que-se-proyecta-en-el-flujo.md) | Qué se proyecta en el flujo de caja | RN12.2.1, RN12.3.1, RN12.5.1 | Flujo de caja | Decidido (opción 1, derivado); una parte depende del 04 |
 | [27](27-tipos-de-alerta.md) | Tipos de alerta | RN15.2.1, RN15.3.2, `tipo_alerta` | Alertas | Abierto |
-| [29](29-inicio-con-google-apple.md) | Inicio de sesión con Google o Apple | RN01.1.1 | Autenticación | Abierto |
 | [28](28-asistente-ia-o-preguntas.md) | Asistente con IA o con preguntas registradas | OE08 (IEEE), RN17.3.4, RN17.4.1 | Asistente | Abierto |
 
 ## Resueltos
@@ -34,10 +33,11 @@ Conflictos ya decididos y aplicados en la aplicación. Se guardan en [resueltos/
 | [03](resueltos/03-registro-verificacion-codigo.md) | Registro con verificación de código | Registro sin código de verificación; correo repetido no pasa | — (texto del correo, aviso de correo repetido y mensaje de cuenta creada aplicados el 2026-11-22) |
 | [05](resueltos/05-saldo-fondo-calculado.md) | Saldo del fondo calculado o almacenado | Saldo guardado; datos de ejemplo cuadrados; consulta de control | Transacción en el backend |
 | [06](resueltos/06-texto-requisitos-contrasena.md) | Texto de requisitos de la contraseña | La pantalla dice lo que se valida (regla completa) | — |
+| [29](resueltos/29-inicio-con-google-apple.md) | Inicio de sesión con Google o Apple | Se quitan: solo correo y contraseña (RN01.1.1) | Quitarlos también en Figma (diseñador) |
 | [07](resueltos/07-plantilla-vencida.md) | Plantilla vencida o inactiva | Queda inactiva en los datos y se muestra "Vencida" | Aclaración opcional en MOD06 (documentación) |
 | [08](resueltos/08-tipo-al-editar.md) | Cambiar el tipo al editar un movimiento o una plantilla | El tipo se cambia al editar movimientos y plantillas | — |
 | [13](resueltos/13-fondo-del-aporte.md) | Fondo de un aporte | El aporte sale siempre del fondo de la meta (decidido por Claude, por revisar) | — |
-| [15](resueltos/15-ahorro-mensual-meta.md) | Cálculo del ahorro mensual de una meta | Ahorro mensual = lo que falta ÷ meses restantes | — |
+| [15](resueltos/15-ahorro-mensual-meta.md) | Cálculo del ahorro mensual de una meta | Ahorro mensual = lo que falta ÷ meses restantes | Corregir RN09.1.5 y la consulta 03_11_metas.sql (documentación) |
 | [16](resueltos/16-editar-fondo-meta.md) | Cambiar el fondo al editar una meta | El fondo de la meta se cambia en Editar Meta | — |
 | [19](resueltos/19-ajuste-fondo-inactivo.md) | Ajuste de saldo en un fondo inactivo | Un fondo inactivo no se edita | Agregar "el fondo debe estar activo" a HU04.3 (documentación) |
 | [26](resueltos/26-activar-alerta.md) | Activar una alerta inactiva | Una alerta inactiva se edita para reactivarla | — |

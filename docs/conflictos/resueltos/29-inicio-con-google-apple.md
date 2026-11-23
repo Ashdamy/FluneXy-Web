@@ -12,7 +12,7 @@
 - **BD:** no tiene columnas para un proveedor externo.
 
 ## Qué hace hoy la aplicación
-Muestra los botones "Google" y "Apple", como Figma, pero no hacen nada. En el estado de error de inicio de sesión no aparecen, igual que en Figma.
+*Antes de aplicar la decisión:* mostraba los botones "Google" y "Apple", como Figma, pero no hacían nada.
 
 *Encontrado el 2026-11-22, al revisar si las decisiones siguen la documentación.*
 
@@ -24,4 +24,9 @@ Muestra los botones "Google" y "Apple", como Figma, pero no hacen nada. En el es
 **Recomendación (no es una decisión):** opción 1, porque el alcance del proyecto no incluye proveedores externos y botones que no hacen nada confunden al usuario.
 
 ## Estado
-Abierto hasta que el equipo decida.
+Decidido por Santiago el 2026-11-22: opción 1 ("quita google y apple"). **Aplicado el 2026-11-22.**
+
+## Cambios aplicados
+1. **Aplicación:** `paginas/autenticacion/IniciarSesion.jsx` ya no tiene "o continúa con" ni los botones. Regresión en `casos/01-autenticacion.mjs`.
+2. **Figma (pendiente, lo hace el diseñador):** quitar la fila "o continúa con" y los botones de "MOD01 · S1 · Iniciar Sesión (Rediseño)" (3186:8034) y de "MOD01 · S1b · Iniciar Sesión (Cuenta Creada) (Rediseño)" (3186:8159).
+3. **Documentación y BD:** ninguno; RN01.1.1 ya dice correo y contraseña.

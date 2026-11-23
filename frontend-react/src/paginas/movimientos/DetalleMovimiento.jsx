@@ -26,9 +26,12 @@ export default function DetalleMovimiento() {
   const esIngreso = movimiento.tipo === 'ingreso'
   const icono = iconoCategoria(movimiento.tipo, movimiento.categoria)
 
+  // HU05.4 paso 13: "muestra el mensaje … y actualiza el detalle del
+  // movimiento": se queda aqui y el detalle pasa a mostrarlo inactivo.
   function confirmarDesactivar() {
     desactivarMovimiento(movimiento.id)
-    mostrarMensaje(MENSAJES.movimientoDesactivado, '/movimientos')
+    setConfirmando(false)
+    mostrarMensaje(MENSAJES.movimientoDesactivado)
   }
 
   return (
@@ -46,7 +49,7 @@ export default function DetalleMovimiento() {
           <span className="etiqueta-monto">MONTO</span>
           <strong>{esIngreso ? '+' : '-'}{formatoPesos(movimiento.monto)}</strong>
         </div>
-        <span className="chip-estado">{movimiento.activo ? 'Activo' : 'Inactivo'}</span>
+        <span className={movimiento.activo ? 'chip-estado' : 'chip-estado inactivo'}>{movimiento.activo ? 'Activo' : 'Inactivo'}</span>
       </section>
       <section className="grid-detalle row">
         {[

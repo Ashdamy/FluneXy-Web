@@ -43,6 +43,16 @@ ok('al pasar a gasto la etiqueta vuelve a rojo', txt('.badge-tipo') === 'GASTO' 
 ok('el banner sigue mostrando lo guardado', $('.banner-editar.banner-ingreso'))`,
   },
   {
+    // HU05.4 paso 13: "muestra el mensaje … y actualiza el detalle del movimiento".
+    nombre: 'Desactivar desde el detalle se queda en el detalle', ruta: '/movimientos/3', h1: 'Detalle del Movimiento',
+    js: `clic(boton('Desactivar')); await espera(() => $('.boton-peligro'))
+clic('.boton-peligro'); await espera(() => $('.mensaje-confirmacion'))
+ok('se queda en el detalle', location.pathname === '/movimientos/3', location.pathname)
+ok('mensaje de desactivado', txt('.mensaje-confirmacion strong') === 'Movimiento desactivado correctamente')
+ok('el detalle lo muestra inactivo, con el chip gris', $('.chip-estado.inactivo') && txt('.chip-estado') === 'Inactivo')
+ok('ya no tiene Editar ni Desactivar (RN05.4.6)', !$('.acciones-detalle'))`,
+  },
+  {
     nombre: 'Editar un gasto sigue en rojo', ruta: '/movimientos/2/editar', h1: 'Editar Movimiento',
     js: `ok('banner sin la clase de ingreso', !$('.banner-ingreso'))
 ok('monto actual en rojo', getComputedStyle($('.monto-banner strong')).color === 'rgb(248, 113, 113)', getComputedStyle($('.monto-banner strong')).color)`,

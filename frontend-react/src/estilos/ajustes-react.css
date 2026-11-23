@@ -857,7 +857,7 @@ body.mod-meta-detalle .aviso-meta-vencida {
 
 .panel-marca .pm-chip-verde {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 6px;
   padding: 4px 12px;
   border-radius: 12px;
   background-color: rgba(52, 211, 153, 0.12);
@@ -1282,4 +1282,17 @@ body.mod-auth .grupo-formulario input.con-error {
   margin-top: 6px;
   color: var(--red);
   font-size: 13px;
+}
+
+/* Detalle de un movimiento inactivo: chip gris, como el de Fondos y Plantillas
+   (componente "chip Activo / Inactivo" de Figma). Desde que desactivar se
+   queda en el detalle (HU05.4), este estado se ve justo despues de confirmar. */
+body.mod-detalle-movimiento .hero-movimiento .chip-estado.inactivo {
+  border-color: rgba(148, 163, 184, 0.25);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: var(--slate-400);
+}
+
+body.mod-detalle-movimiento .hero-movimiento .chip-estado.inactivo::before {
+  background-color: var(--slate-400);
 }
