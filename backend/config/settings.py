@@ -98,6 +98,9 @@ DATABASES = {
         "PASSWORD": os.environ.get("DB_PASSWORD", ""),
         "HOST": os.environ.get("DB_HOST", "localhost"),
         "PORT": os.environ.get("DB_PORT", "5432"),
+        # Supabase exige SSL (DB_SSLMODE=require). "prefer" usa SSL si el
+        # servidor lo ofrece, asi una base de datos local sin SSL sigue funcionando.
+        "OPTIONS": {"sslmode": os.environ.get("DB_SSLMODE", "prefer")},
     }
 }
 

@@ -20,18 +20,31 @@ backend/
 
 ## Base de datos
 
-PostgreSQL. SQLite no esta configurado ni se utiliza en este proyecto.
+PostgreSQL, alojado en Supabase. SQLite no esta configurado ni se utiliza en
+este proyecto.
 
-## Puesta en marcha (cuando se empiece a desarrollar)
+Las tablas de FluneXy se crean con los scripts de `bd/` (ver el README
+principal), no con las migraciones de Django. Por eso todavia **no se ejecuta
+`python manage.py migrate`**: crearia las tablas propias de Django (`auth_user`,
+sesiones, etc.) junto a las de FluneXy, y antes hay que decidir como convive el
+usuario de Django con la tabla `usuarios` (ver `docs/pendientes.md`).
+
+## Puesta en marcha
+
+Requiere Python 3.12.
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate        # Windows
 pip install -r requirements.txt
 copy .env.example .env         # y completar los valores
-python manage.py migrate
+python manage.py check         # debe decir "System check identified no issues"
 python manage.py runserver
 ```
+
+En `.env`, para Supabase se usan los datos de **Connect > Session pooler**
+(puerto 5432) y `DB_SSLMODE=require`. La contrasena de la base de datos se pide
+al responsable del proyecto y nunca se sube al repositorio.
 
 ## Modulos
 

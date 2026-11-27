@@ -434,3 +434,22 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 **Solo escritorio:** las medidas nuevas van desde 1401 px. Debajo de eso el prototipo apila todo y se deja igual, con los textos nuevos.
 
 **Concepto de CSS:** *especificidad.* Las reglas del prototipo para Nueva Meta (`body.mod-meta-crear .meta-form-col .grupo-campo`) tienen más clases que las nuevas, así que ganaban aunque estuvieran antes en el archivo. Para reemplazarlas hay que escribir un selector con más clases, por ejemplo `body.mod-meta-form .meta-form-layout .meta-form-col > .grupo-campo`. Ganar con más clases es mejor que usar `!important`, porque se puede seguir sobrescribiendo después.
+
+## Base de datos en Supabase
+**Archivos nuevos:** `bd/supabase/01_rls.sql`. **Cambiados:** `backend/config/settings.py` (opción SSL), `backend/.env.example`, el README principal, `backend/README.md`, `docs/decisiones-implementacion.md` y `docs/pendientes.md`. Los scripts `bd/01_create_tables.sql` y `bd/02_insert_data.sql` no cambiaron.
+
+**Por qué:** la base de datos solo existía como scripts y en el PostgreSQL local de cada uno. Ahora hay una copia en la nube (Supabase) a la que el equipo y el backend se pueden conectar. La base local se conserva como ejemplo.
+
+**Qué se hizo, en orden:**
+1. Se creó el proyecto en Supabase (PostgreSQL 17.12, región Canadá).
+2. Se ejecutó `bd/01_create_tables.sql` en una sola transacción: 16 tablas, 24 claves foráneas, 13 CHECK y 2 UNIQUE, igual que el script.
+3. Se activó RLS en las 16 tablas con `bd/supabase/01_rls.sql`, antes de cargar datos.
+4. Se ejecutó `bd/02_insert_data.sql`: 198 filas, los contadores de ID quedaron como los deja el script y la consulta de control de saldos no muestra descuadres.
+5. Se probaron las 119 consultas SELECT de `bd/consultas/`: todas funcionan.
+6. Se conectó Django: `python manage.py check` sin problemas, conexión cifrada (TLS 1.3) y lectura de las tablas de FluneXy.
+
+**Conceptos:**
+- *Pooler.* Supabase no deja conectarse directo a la base de datos por IPv4 en el plan gratuito; se pasa por un intermediario, el "Session pooler" (`aws-1-ca-central-1.pooler.supabase.com`, puerto 5432). Por eso el usuario es `postgres.<id-del-proyecto>`: el pooler usa ese id para saber a qué proyecto llevar la conexión.
+- *SSL.* Cifra los datos entre el computador y Supabase. Django lo pide con `DB_SSLMODE=require`; con la base local (sin SSL) se deja en `prefer`.
+- *RLS (Row Level Security).* Supabase publica una API REST con las tablas. RLS sin políticas cierra esa puerta: nadie entra por ahí. Django no la usa, porque se conecta como dueño de las tablas.
+- *`.env`.* Guarda la contraseña y la `SECRET_KEY`. Está en `.gitignore` y nunca se sube; cada integrante crea el suyo a partir de `backend/.env.example`.

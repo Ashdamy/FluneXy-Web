@@ -2,6 +2,20 @@
 
 Decisiones tomadas en la migración a React donde la documentación no da una respuesta. Cada una indica la regla relacionada. Los conflictos entre documentos están en [conflictos/](conflictos/README.md).
 
+## Base de datos en Supabase
+
+Migración hecha el 2026-11-26. La base de datos de FluneXy quedó en un proyecto de Supabase (PostgreSQL 17.12, región `ca-central-1`).
+
+| Decisión | Regla relacionada | Qué se hizo | Por qué |
+|---|---|---|---|
+| Supabase solo como base de datos | IEEE (arquitectura), README | Supabase aloja el PostgreSQL. El backend sigue siendo Django con SimpleJWT; no se usan Supabase Auth ni su API REST desde React | Decidió Santiago el 2026-11-26 (opción A). Es la arquitectura documentada |
+| Qué se migró | — | Solo los scripts del repositorio, sin modificarlos: `bd/01_create_tables.sql` (16 tablas, 24 claves foráneas, 13 CHECK, 2 UNIQUE) y `bd/02_insert_data.sql` (198 filas). La consulta de control de saldos de `03_05_fondos.sql` no muestra descuadres | Decidió Santiago el 2026-11-26 |
+| Base de datos local | — | No se borró ni se modificó: se conserva como ejemplo | Lo pidió Santiago |
+| Protección de las tablas (RLS) | RNF de seguridad (IEEE 3.13.1) | RLS activo en las 16 tablas, sin políticas (`bd/supabase/01_rls.sql`). La API pública de Supabase no puede leer ni escribir; Django, dueño de las tablas, no se ve afectado | Claude. Sin RLS, cualquiera con la clave pública del proyecto podría leer los datos |
+| Conexión desde Django | — | Por el "Session pooler" (puerto 5432), porque la conexión directa del plan gratuito solo funciona por IPv6. SSL configurable con `DB_SSLMODE`: `require` en Supabase y `prefer` por defecto, para que la base de datos local siga funcionando | Claude. Supabase exige SSL; la base local no lo tiene |
+| Migraciones de Django | — | No se ejecutó `python manage.py migrate`: las tablas de FluneXy vienen de los scripts y las propias de Django esperan a que se decida la autenticación (ver [pendientes](pendientes.md)) | Claude |
+| Las consultas de `bd/consultas/` | — | Las 119 consultas SELECT funcionan en Supabase sin cambios. Los INSERT, UPDATE y DELETE no se ejecutaron, para no alterar los datos de prueba | Claude |
+
 ## Autenticación
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |

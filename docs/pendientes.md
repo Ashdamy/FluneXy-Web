@@ -5,12 +5,14 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 54 pendientes (21 conflictos, 1 error, 30 de diseño, 1 de backend, 1 de documentación). Bloquean: 0.
+Total: 55 pendientes (20 conflictos, 1 error, 30 de diseño, 3 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
 | Fondos, Movimientos | [04](conflictos/04-movimientos-automaticos-fondo.md): movimientos de saldo inicial y ajuste frente a `ck_monto_movimiento`. Además, hoy esos movimientos se suman como ingresos y gastos en Flujo de Caja, Inicio y el reporte de Flujo | conflicto | no |
 | Fondos | Saldo de los fondos (conflicto 05, resuelto): en el backend, guardar cada movimiento, pago o aporte y actualizar `saldo_actual` en una misma transacción | backend | no |
+| Usuario, Autenticación | Base de datos en Supabase: todavía no se ejecuta `python manage.py migrate`. Antes hay que decidir cómo convive el usuario de Django (`auth_user`) con la tabla `usuarios` de FluneXy, por ejemplo con un modelo de usuario propio sobre `usuarios` | backend | no |
+| Usuario, Autenticación | Las contraseñas de `bd/02_insert_data.sql` son hashes de ejemplo (`$2b$12$hashusuario01xxx…`): con el login real nadie podrá entrar con ellas. Para probar habrá que registrar usuarios nuevos o generar hashes válidos | backend | no |
 | Fondos | Fondo inactivo (conflicto 19, resuelto): agregar a las precondiciones de HU04.3 que el fondo debe estar activo | documentación | no |
 | Fondos | Datos de ejemplo de la BD (`bd/02_insert_data.sql`): desde el 2026-11-15 el saldo final de los 12 fondos cuadra (conflicto 05). Queda la cronología: los fondos 1 y 3 pasan por saldo negativo a mitad del historial (la nómina de junio llega después de los pagos y aportes), y los fondos 1 y 11 tienen pagos con fecha anterior a su creación (pago 7; pagos 5 y 6). Además los datos de prueba de la aplicación (`frontend-react/src/datos/fondos.js`) no traen su movimiento de "Saldo inicial" (ver conflicto 04). Lo decide quien maneja la BD | error | no |
 | Fondos, Activos, Pasivos, Metas | El botón "Todos" o "Todas" de los listados es decorativo, como en el prototipo: falta el diseño del menú | diseño | no |
