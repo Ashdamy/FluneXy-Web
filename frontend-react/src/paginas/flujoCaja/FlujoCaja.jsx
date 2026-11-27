@@ -1,19 +1,13 @@
+import { useSearchParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
-import { flujoDelMes, nombreMes } from '../../datos/flujoCaja.js'
+import { flujoDelMes, mesActual, nombreMes } from '../../datos/flujoCaja.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
+import SelectorPeriodo from './SelectorPeriodo.jsx'
 
-// Selector del periodo. ponytail: decorativo como en el prototipo (muestra el mes actual).
-function SelectorPeriodo({ mes, clase = 'selector-periodo' }) {
-  return (
-    <div className={clase}>
-      <span className="icono-periodo"><i className="ph ph-calendar"></i></span>
-      <span className="texto-periodo">{nombreMes(mes)}</span>
-      <span className="flecha-periodo">▾</span>
-    </div>
-  )
-}
+// '+$4.500.000' o '-$478.200'; en cero, solo '$0' (sin signo).
+const conSigno = (signo, monto) => (monto > 0 ? signo : '') + formatoPesos(monto)
 
 function Componente({ clase, icono, nombre, sub, monto }) {
   return (
@@ -31,7 +25,12 @@ function Componente({ clase, icono, nombre, sub, monto }) {
 export default function FlujoCaja() {
   useClaseBody('mod-flujo-caja')
   useTituloPagina('Flujo de Caja')
-  const flujo = flujoDelMes()
+  // El periodo va en la URL (?mes=2026-06): asi se conserva al recargar.
+  // Si falta o no tiene la forma AAAA-MM, se usa el mes actual.
+  const [parametros, setParametros] = useSearchParams()
+  const mes = /^\d{4}-(0[1-9]|1[0-2])$/.test(parametros.get('mes') ?? '') ? parametros.get('mes') : mesActual()
+  const cambiarMes = (nuevo) => setParametros(nuevo === mesActual() ? {} : { mes: nuevo })
+  const flujo = flujoDelMes(mes)
   const encabezado = <EncabezadoPagina titulo="Flujo de Caja" subtitulo="Proyección de ingresos y egresos" />
 
   // RN12.6.5: sin informacion del periodo no se calcula y se explica por que.
@@ -40,7 +39,7 @@ export default function FlujoCaja() {
     return (
       <>
         {encabezado}
-        <SelectorPeriodo mes={flujo.mes} clase="selector-periodo selector-vacio" />
+        <SelectorPeriodo mes={flujo.mes} onCambiar={cambiarMes} clase="selector-periodo selector-vacio" />
         <section className="estado-vacio flujo-vacio">
           <div className="ilustracion-estado-vacio">
             <div className="circulo-estado-vacio"></div>
@@ -66,15 +65,15 @@ export default function FlujoCaja() {
             <span className={`pill-saldo ${positivo ? 'positivo' : 'negativo'}`}>{positivo ? 'Positivo' : 'Negativo'}</span>
           </div>
         </section>
-        <SelectorPeriodo mes={flujo.mes} />
+        <SelectorPeriodo mes={flujo.mes} onCambiar={cambiarMes} />
       </div>
       <section className="componentes-flujo">
         <h3>COMPONENTES DEL FLUJO</h3>
         <div className="lista-componentes">
-          <Componente clase="ingreso" icono="ph-currency-circle-dollar" nombre="Ingresos Estimados" sub="RN12.2 · proyección de movimientos" monto={`+${formatoPesos(flujo.ingresos)}`} />
-          <Componente clase="gasto" icono="ph-shopping-cart" nombre="Gastos Estimados" sub="RN12.3 · proyección de movimientos" monto={`-${formatoPesos(flujo.gastos)}`} />
-          <Componente clase="deuda" icono="ph-credit-card" nombre="Cuotas de Deuda" sub="RN12.4 · cuotas de pasivos activos" monto={`-${formatoPesos(flujo.cuotasDeuda)}`} />
-          <Componente clase="ahorro" icono="ph-target" nombre="Ahorro de Metas" sub="RN12.5 · aportes programados" monto={`-${formatoPesos(flujo.ahorroMetas)}`} />
+          <Componente clase="ingreso" icono="ph-currency-circle-dollar" nombre="Ingresos Estimados" sub="RN12.2 · proyección de movimientos" monto={conSigno('+', flujo.ingresos)} />
+          <Componente clase="gasto" icono="ph-shopping-cart" nombre="Gastos Estimados" sub="RN12.3 · proyección de movimientos" monto={conSigno('-', flujo.gastos)} />
+          <Componente clase="deuda" icono="ph-credit-card" nombre="Cuotas de Deuda" sub="RN12.4 · cuotas de pasivos activos" monto={conSigno('-', flujo.cuotasDeuda)} />
+          <Componente clase="ahorro" icono="ph-target" nombre="Ahorro de Metas" sub="RN12.5 · aportes programados" monto={conSigno('-', flujo.ahorroMetas)} />
         </div>
       </section>
     </>

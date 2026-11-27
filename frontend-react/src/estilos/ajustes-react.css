@@ -2461,3 +2461,166 @@ body.mod-lista-movimientos .barra-movimientos .boton-filtros.abierto {
     flex-shrink: 0;
   }
 }
+
+/* ===== Flujo de Caja: selector de periodo y saldo negativo =====
+   Figma "MOD12 · S1 · Flujo de Caja (Selector de periodo abierto)" y
+   "S1c (Saldo proyectado negativo)". El selector del prototipo era decorativo;
+   ahora es un boton que abre el panel de mes y año (300 px, 8 px debajo,
+   alineado a la derecha). */
+.contenedor-periodo {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fila-flujo > .contenedor-periodo {
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+.contenedor-periodo:has(> .selector-vacio) {
+  width: fit-content;
+  margin: 24px 40px 0;
+}
+
+.contenedor-periodo > .selector-periodo {
+  margin: 0;
+  border: 1px solid transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.contenedor-periodo > .selector-periodo:hover,
+.contenedor-periodo > .selector-periodo.abierto {
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+.contenedor-periodo > .selector-periodo .flecha-periodo {
+  transition: transform 0.2s;
+}
+
+.contenedor-periodo > .selector-periodo.abierto .flecha-periodo {
+  transform: rotate(180deg);
+}
+
+.panel-periodo {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: 300px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background-color: #12162e;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  font-family: var(--font-body);
+}
+
+.panel-periodo .pp-anio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-periodo .pp-anio strong {
+  color: #f1f5fa;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.panel-periodo .pp-flecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--slate-300);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.panel-periodo .pp-etiqueta {
+  margin: 14px 0 11px;
+  color: var(--slate-400);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.04em;
+}
+
+.panel-periodo .pp-meses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.panel-periodo .pp-mes {
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--slate-400);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.panel-periodo .pp-mes:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.panel-periodo .pp-mes.elegido {
+  background-color: var(--indigo);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.panel-periodo .pp-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 0;
+}
+
+.panel-periodo .pp-acciones button {
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel-periodo .pp-cancelar {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--slate-400);
+}
+
+.panel-periodo .pp-aplicar {
+  background-color: var(--indigo);
+  color: #ffffff;
+}
+
+/* "Negativo" no tenía estilo en el prototipo. */
+.pill-saldo.negativo {
+  background-color: rgba(248, 113, 113, 0.1);
+  color: var(--red);
+}
+
+/* Figma pone la fila del saldo a 100 px del borde superior (el prototipo, a 108). */
+@media (min-width: 1401px) {
+  body.mod-flujo-caja .fila-flujo {
+    margin-top: 16px;
+  }
+}

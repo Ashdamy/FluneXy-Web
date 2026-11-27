@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 55 pendientes (20 conflictos, 1 error, 30 de diseño, 3 de backend, 1 de documentación). Bloquean: 0.
+Total: 53 pendientes (20 conflictos, 1 error, 28 de diseño, 3 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -39,8 +39,6 @@ Total: 55 pendientes (20 conflictos, 1 error, 30 de diseño, 3 de backend, 1 de 
 | Indicadores | [23](conflictos/23-indicadores-almacenados.md): la documentación dice que los indicadores se almacenan, pero la BD no tiene tabla; se calculan cada vez. Decidido por Claude (derivado de 05 y 22), por revisar: los indicadores se calculan siempre, no se guardan | conflicto | no |
 | Indicadores | [24](conflictos/24-indicadores-sin-definir.md): solo el endeudamiento tiene fórmula; liquidez, ahorro mensual, cobertura de deuda y el índice de salud muestran los valores fijos del prototipo | conflicto | no |
 | Flujo de caja | [25](conflictos/25-que-se-proyecta-en-el-flujo.md): "información proyectada" y "aportes programados" no están definidos y la BD no tiene aportes programados. Decidido por Claude (derivado de 10), por revisar: ahorro de metas = ahorro mensual; ingresos y gastos = lo real del mes + plantillas pendientes | conflicto | no |
-| Flujo de caja | El selector de periodo es decorativo, como en el prototipo: siempre muestra el mes actual (RN12.1.1 pide elegir el periodo). Falta el diseño del menú | diseño | no |
-| Flujo de caja | Saldo proyectado negativo: la etiqueta dice "Negativo" pero el CSS solo tiene el estilo de "Positivo" (`pill-saldo.positivo`) | diseño | no |
 | Alertas | [27](conflictos/27-tipos-de-alerta.md): los 3 tipos del prototipo no son los 5 de los datos de ejemplo de la BD, y la documentación no da la lista ni el rango del umbral | conflicto | no |
 | Alertas | Antes se había acordado que Alertas lo haría un compañero en otra rama. Se migró aquí por la nueva instrucción; hay que revisarlo antes de unir esa rama para no duplicar el trabajo | conflicto | no |
 | Alertas | La generación automática de alertas (RN15.6) y su notificación son del backend; el historial de prueba es fijo. El contador "3" de Alertas en la barra lateral también es fijo | diseño | no |
@@ -90,7 +88,6 @@ Para que el equipo sepa qué cifras no salen de los datos. **Fijo:** el valor es
 | Inicio | Largo de las barras del resumen | Copiado del prototipo |
 | Reportes | En la vista previa de Indicadores: liquidez, ahorro mensual, cobertura e índice de salud | Mismos valores fijos de Indicadores |
 | Reportes | Periodo del reporte (siempre el mes actual) | El selector es decorativo |
-| Flujo de caja | Periodo (siempre el mes actual) | El selector es decorativo |
 | Plantillas | Motivo de "última falla" | Lo registrará el backend al ejecutar |
 | Autenticación | Contador de reenvío del código de verificación | Hasta que exista la API |
 | Landing | Cifras de la maqueta ("$ 2,540,000", "+12.4 %", tabla de movimientos) | Ilustración del prototipo |

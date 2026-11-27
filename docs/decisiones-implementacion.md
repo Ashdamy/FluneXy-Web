@@ -63,6 +63,14 @@ Migración hecha el 2026-11-26. La base de datos de FluneXy quedó en un proyect
 | Reactivar una plantilla vencida | RN06.0.6 (conflicto 07) | Si la fecha fin ya pasó, "Reactivar" abre Editar Plantilla (`?reactivar=1`) con la fecha fin mínima en hoy; al guardar queda activa. Si no está vencida, se reactiva directo | Claude. El modal de Figma avisa "tendrás que elegir una nueva fecha fin", pero no hay pantalla para eso; reactivarla sin fecha nueva la dejaría inactiva otra vez |
 | Actividad y transacciones del fondo | RN04.2.1, RN04.2.3, RN04.1.4, RN04.3.4, RN05.4.5 | "Transacciones" cuenta los movimientos activos del fondo, incluidos "Saldo inicial" y "Ajuste de saldo"; "Actividad reciente" muestra los 3 más recientes, como el prototipo | RN05.4.5: los movimientos inactivos no participan en los cálculos financieros |
 
+## Flujo de Caja
+
+| Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
+|---|---|---|---|
+| Elegir el periodo | RN12.1.1 | El botón del periodo abre el panel de Figma: año con flechas y los 12 meses. El mes elegido solo se aplica con "Aplicar"; "Cancelar", Escape o un clic afuera lo descartan. El periodo queda en la URL (`/flujo-caja?mes=2027-01`); si falta o no es válido, se usa el mes actual | Claude, con el diseño de Figma ("MOD12 · S1 · Flujo de Caja (Selector de periodo abierto)"). Antes el selector era decorativo |
+| Flujo de otro mes | RN12.2.1, RN12.3.1, RN12.4.1, RN12.5.1 | Ingresos y gastos: movimientos activos de ese mes más las ejecuciones de plantillas activas de ese mes que todavía no ocurren. Cuotas: las que vencen ese mes. Ahorro de metas: el ahorro mensual que piden hoy las metas en progreso, porque no hay historial de cómo eran en otro mes | Claude, por revisar. Es la misma regla del mes actual (conflicto 25); la BD solo guarda el estado actual de las metas |
+| Montos en cero | — | Un componente en cero se muestra "$0", sin "+" ni "−" | Claude. "−$0" confunde |
+
 ## Otros módulos
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |

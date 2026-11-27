@@ -460,3 +460,17 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 **Por qué:** el panel se había hecho con la imagen de Figma porque el plugin estaba desconectado. Con el plugin conectado se tomaron las medidas reales del nodo ("MOD05 · S1 · Mis Movimientos (Filtros abiertos)").
 
 **Qué cambia:** buscador de 360 px; pestañas de radio 14; "Filtros" a 12 px de las pestañas; "Nuevo Movimiento" de 230 px; panel de radio 16 con 21 px de relleno; etiquetas a 16 px del grupo anterior; tipo con borde indigo; campos con borde indigo suave que se resalta cuando tienen un valor elegido; botones de 44 px con 8 px entre ellos. Medido en el navegador, todo queda en la misma posición que en Figma (diferencias de 1 a 2 px dentro del panel).
+
+## Flujo de Caja: selector de periodo y saldo negativo
+**Archivos nuevos:** `paginas/flujoCaja/SelectorPeriodo.jsx`. **Cambiados:** `FlujoCaja.jsx`, `ajustes-react.css` y el caso `12-flujo-caja.mjs`.
+
+**Por qué:** RN12.1.1 pide elegir el periodo, y el selector del prototipo era decorativo. Figma ya tiene el panel ("MOD12 · S1 · Flujo de Caja (Selector de periodo abierto)") y el estado negativo ("S1c · Saldo proyectado negativo"), y el CSS del prototipo no tenía estilo para "Negativo".
+
+**Qué cambia:**
+- El botón del periodo abre un panel de 300 px, 8 px debajo y alineado a la derecha: el año con flechas, "SELECCIONA EL MES" y los 12 meses. El mes aplicado sale resaltado.
+- El mes elegido es un borrador: el flujo solo cambia con "Aplicar". "Cancelar", Escape o un clic afuera cierran sin cambiar nada.
+- El periodo queda en la URL (`?mes=2027-01`), así se conserva al recargar o al compartir el enlace.
+- "Negativo" sale en rojo, como en Figma.
+- Un componente en cero dice "$0" en lugar de "−$0".
+
+**Concepto de React:** *el estado en la URL.* En lugar de `useState`, el mes vive en `useSearchParams`: leerlo es `parametros.get('mes')` y cambiarlo es `setParametros({ mes })`. React Router vuelve a dibujar la página cuando cambia la URL, igual que con un estado. La ventaja es que el periodo sobrevive a una recarga.
