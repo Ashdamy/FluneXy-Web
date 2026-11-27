@@ -12,19 +12,20 @@ import { formatoPesos } from '../utilidades/moneda.js'
 
 const decimal = (valor) => (Number.isInteger(valor) ? String(valor) : valor.toFixed(1))
 
-// "supera" (>=) o "baja de" (<=) el umbral; "origen" es el modulo de donde sale el valor.
+// "supera" (>=) o "baja de" (<=) el umbral; "origen" es el modulo de donde sale el valor;
+// "categoria" es la etiqueta del detalle (Figma "MOD15 · S3 · Detalle de Alerta").
 export const TIPOS_ALERTA = {
   endeudamiento: {
-    nombre: 'Endeudamiento', icono: 'ph-chart-line-down', acento: 'alerta-acento-indigo', simbolo: '≥', origen: 'Balance',
+    nombre: 'Endeudamiento', icono: 'ph-chart-line-down', acento: 'alerta-acento-indigo', simbolo: '≥', origen: 'Balance', categoria: 'Indicador financiero',
     unidad: '%', formato: (v) => `${decimal(v)}%`, valorActual: () => indiceEndeudamiento().porcentaje,
   },
   liquidez: {
-    nombre: 'Liquidez', icono: 'ph-drop-half', acento: 'alerta-acento-violeta', simbolo: '≤', origen: 'Indicadores',
+    nombre: 'Liquidez', icono: 'ph-drop-half', acento: 'alerta-acento-violeta', simbolo: '≤', origen: 'Indicadores', categoria: 'Indicador financiero',
     // ponytail: liquidez fija del prototipo hasta que se defina su formula (conflicto 21)
     unidad: 'x', formato: (v) => `${v.toFixed(1)}x`, valorActual: () => 1.6,
   },
   gasto: {
-    nombre: 'Gasto Mensual', icono: 'ph-shopping-cart', acento: 'alerta-acento-verde', simbolo: '≥', origen: 'Movimientos',
+    nombre: 'Gasto Mensual', icono: 'ph-shopping-cart', acento: 'alerta-acento-verde', simbolo: '≥', origen: 'Movimientos', categoria: 'Control de gastos',
     unidad: '$', formato: (v) => formatoPesos(v), valorActual: () => flujoDelMes().gastos,
   },
 }

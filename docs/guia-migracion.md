@@ -474,3 +474,21 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 - Un componente en cero dice "$0" en lugar de "−$0".
 
 **Concepto de React:** *el estado en la URL.* En lugar de `useState`, el mes vive en `useSearchParams`: leerlo es `parametros.get('mes')` y cambiarlo es `setParametros({ mes })`. React Router vuelve a dibujar la página cuando cambia la URL, igual que con un estado. La ventaja es que el periodo sobrevive a una recarga.
+
+## Alertas: filtro por rango de fechas y detalle con los textos de Figma
+**Archivos nuevos:** `componentes/SelectorRangoFechas.jsx`. **Cambiados:** `HistorialAlertas.jsx`, `DetalleAlerta.jsx`, `datos/alertas.js` (categoría de cada tipo), `utilidades/fecha.js` (`textoRango`), `ajustes-react.css` y el caso `13-alertas.mjs`.
+
+**Por qué:** RN15.7.3 pide filtrar el historial por fechas y el prototipo no lo tenía. Figma ya tiene el panel ("MOD15 · S4") y corrige el detalle ("MOD15 · S3 · 5 datos, textos de alerta"), que decía "Meta Financiera" y "En Progreso", textos copiados de Metas.
+
+**Historial:**
+- Botón de 240 px a la derecha de "Alertas Generadas". Muestra "Todas las fechas" o el rango aplicado, por ejemplo "1 May – 15 Jun 2026".
+- Panel de 360 px con los atajos, dos meses (celdas de 40 x 36), los recuadros Desde/Hasta y Cancelar/Aplicar. Medido en el navegador, cada parte queda a 1 px de Figma.
+- Si en el rango no hay alertas, sale "No hay alertas generadas en ese rango de fechas."
+- `SelectorRangoFechas` está en `componentes/` porque sirve para otras pantallas con filtro de fechas.
+
+**Detalle:**
+- Subtítulo y etiqueta con la categoría del tipo ("Endeudamiento · Indicador financiero").
+- Chip con el estado frente al umbral, en verde, rojo o gris.
+- Los recuadros de la segunda fila (Origen y Estado) quedan anchos, como en Metas. Posiciones a 1 px de Figma.
+
+**Concepto de React:** *un componente que no sabe de dónde vienen los datos.* `SelectorRangoFechas` recibe `desde`, `hasta` y `onCambiar`; no sabe que filtra alertas. La página decide qué hacer con el rango (filtrar el historial y guardarlo en la URL). Por eso el mismo componente se podría usar en Movimientos o Reportes.

@@ -66,3 +66,12 @@ export function etiquetaDia(iso) {
   const prefijo = dia === diaISO() ? 'HOY · ' : dia === diaISO(ayer) ? 'AYER · ' : ''
   return prefijo + formatoFecha(iso)
 }
+
+// Texto del boton: "1 May – 15 Jun 2026" (sin repetir el año si es el mismo).
+export function textoRango(desde, hasta) {
+  if (!desde) return 'Todas las fechas'
+  if (!hasta || desde === hasta) return formatoFecha(desde)
+  const mismoAnio = desde.slice(0, 4) === hasta.slice(0, 4)
+  const inicio = formatoFecha(desde)
+  return `${mismoAnio ? inicio.slice(0, inicio.lastIndexOf(' ')) : inicio} – ${formatoFecha(hasta)}`
+}

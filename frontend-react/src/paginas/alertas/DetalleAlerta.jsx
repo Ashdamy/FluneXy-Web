@@ -20,6 +20,18 @@ function distancia(alerta, actual) {
   return `Faltan ${formatoPesos(falta)} para el umbral`
 }
 
+// Chip del estado frente al umbral. Figma: "Bajo el umbral" en verde cuando una
+// alerta que se dispara al superar el umbral todavia no llega a el. En rojo
+// cuando la condicion de la alerta se cumple; gris si la alerta esta inactiva.
+function estadoUmbral(alerta, actual) {
+  if (!alerta.activo) return { texto: 'Inactiva', clase: 'inactiva' }
+  const tipo = tipoDe(alerta)
+  const sube = tipo.simbolo === '≥'
+  const alcanzado = sube ? actual >= alerta.umbral : actual <= alerta.umbral
+  if (sube) return alcanzado ? { texto: 'Umbral superado', clase: 'alcanzado' } : { texto: 'Bajo el umbral', clase: 'seguro' }
+  return alcanzado ? { texto: 'Bajo el umbral', clase: 'alcanzado' } : { texto: 'Sobre el umbral', clase: 'seguro' }
+}
+
 export default function DetalleAlerta() {
   const navigate = useNavigate()
   const mostrarMensaje = useMensaje()
@@ -36,6 +48,7 @@ export default function DetalleAlerta() {
   const generadas = listarHistorial(alerta.id)
   const [ultima] = generadas
   const esteMes = delMesActual(generadas).length
+  const estado = estadoUmbral(alerta, actual)
 
   function confirmarDesactivar() {
     desactivarAlerta(alerta.id)
@@ -53,12 +66,13 @@ export default function DetalleAlerta() {
 
   return (
     <>
-      {/* ponytail: "Meta Financiera" y "En Progreso" son textos del prototipo (copiados de Metas) */}
-      <EncabezadoPagina titulo="Detalle de Alerta" subtitulo={`${tipo.nombre} · Meta Financiera`} />
+      {/* Textos de Figma "MOD15 · S3 · Detalle de Alerta (5 datos, textos de alerta)".
+          El prototipo decia "Meta Financiera" y "En Progreso", copiados de Metas. */}
+      <EncabezadoPagina titulo="Detalle de Alerta" subtitulo={`${tipo.nombre} · ${tipo.categoria}`} />
       <section className="hero-card">
         <div className="hero-icono"><i className={`ph ${tipo.icono}`}></i></div>
-        <span className="badge-tipo">Meta Financiera</span>
-        <span className="chip-estado">En Progreso</span>
+        <span className="badge-tipo">{tipo.categoria}</span>
+        <span className={`chip-estado ${estado.clase}`}>{estado.texto}</span>
         <h2 className="hero-titulo">{tipo.nombre}</h2>
         <span className="hero-label">Estado Actual</span>
         <strong className="hero-valor">{tipo.formato(actual)}</strong>

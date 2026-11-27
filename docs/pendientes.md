@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 53 pendientes (20 conflictos, 1 error, 28 de diseño, 3 de backend, 1 de documentación). Bloquean: 0.
+Total: 51 pendientes (20 conflictos, 1 error, 26 de diseño, 3 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -42,9 +42,7 @@ Total: 53 pendientes (20 conflictos, 1 error, 28 de diseño, 3 de backend, 1 de 
 | Alertas | [27](conflictos/27-tipos-de-alerta.md): los 3 tipos del prototipo no son los 5 de los datos de ejemplo de la BD, y la documentación no da la lista ni el rango del umbral | conflicto | no |
 | Alertas | Antes se había acordado que Alertas lo haría un compañero en otra rama. Se migró aquí por la nueva instrucción; hay que revisarlo antes de unir esa rama para no duplicar el trabajo | conflicto | no |
 | Alertas | La generación automática de alertas (RN15.6) y su notificación son del backend; el historial de prueba es fijo. El contador "3" de Alertas en la barra lateral también es fijo | diseño | no |
-| Alertas | El historial no tiene filtro por rango de fechas (RN15.7.3): el prototipo no lo diseña | diseño | no |
 | Alertas | Los chips "Riesgo alto" y "Tiempo real" del formulario son fijos. (El menú de "Tipo de alerta" y el estado OFF ya tienen el diseño de Figma, aplicado el 2026-11-22. El desplegable y las tarjetas siguen eligiendo lo mismo, como en Figma.) | diseño | no |
-| Alertas | El detalle muestra "Meta Financiera" y "En Progreso", textos que el prototipo copió de Metas. Tampoco tiene el recuadro "Fecha creación", que no existe en la BD (5 recuadros en vez de 6) | diseño | no |
 | Alertas | Historial: una alerta sin notificar (`notificado = false`) dice "Sin notificar"; el prototipo solo tiene "Notificado". "Últimos 30 días" es fijo, mientras el número cuenta el mes calendario | diseño | no |
 | Reportes | La exportación real a PDF y Excel (RN16.4, RN16.5) no se hace: los botones "Exportar Excel" y "Descargar PDF" de la vista previa son decorativos, como en el prototipo. Generar los archivos necesita una librería (no permitida) o el backend | diseño | no |
 | Reportes | El periodo del reporte es decorativo, como en el prototipo: siempre el mes actual (RN16.3.1). Los valores son los de hoy aunque el periodo sea otro (ver conflictos 22 y 25) | diseño | no |

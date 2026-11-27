@@ -2624,3 +2624,369 @@ body.mod-lista-movimientos .barra-movimientos .boton-filtros.abierto {
     margin-top: 16px;
   }
 }
+
+/* ===== Historial de Alertas: filtro por rango de fechas =====
+   Figma "MOD15 · S4 · Historial de Alertas (Filtro por rango de fechas)".
+   Boton de 240 x 40 y panel de 360 px, 8 px debajo y alineado a la derecha:
+   atajos, dos meses (celdas de 40 x 36), Desde/Hasta y Cancelar/Aplicar. */
+.contenedor-rango {
+  position: relative;
+}
+
+.boton-rango {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  height: 40px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #f1f5fa;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-rango span {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boton-rango i {
+  font-size: 16px;
+}
+
+.boton-rango .rf-flecha {
+  transition: transform 0.2s;
+}
+
+.boton-rango.abierto,
+.boton-rango.con-filtro {
+  border-color: rgba(129, 140, 248, 0.6);
+  background-color: rgba(129, 140, 248, 0.14);
+}
+
+.boton-rango.abierto .rf-flecha {
+  transform: rotate(180deg);
+}
+
+.panel-rango {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: 360px;
+  padding: 21px;
+  box-sizing: border-box;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 20px;
+  background-color: #161b5e;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-body);
+  color: #f1f5fa;
+}
+
+.panel-rango .rf-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+}
+
+.panel-rango h4 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: #f1f5fa;
+}
+
+.panel-rango .rf-cerrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #f1f5fa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.panel-rango .rf-atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.panel-rango .rf-atajo {
+  display: inline-flex;
+  align-items: center;
+  height: 27px;
+  padding: 0 11px;
+  box-sizing: border-box;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 100px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--slate-300);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.panel-rango span.rf-atajo {
+  cursor: default;
+}
+
+.panel-rango .rf-atajo.elegido {
+  border-color: transparent;
+  background-color: var(--indigo);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.panel-rango .rf-mes {
+  margin-top: 20px;
+}
+
+.panel-rango .rf-mes + .rf-mes {
+  margin-top: 24px;
+}
+
+.panel-rango .rf-mes-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+}
+
+.panel-rango .rf-mes-encabezado strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.panel-rango .rf-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #f1f5fa;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.panel-rango .rf-semana,
+.panel-rango .rf-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 40px);
+  justify-content: space-between;
+}
+
+.panel-rango .rf-semana {
+  margin-top: 12px;
+}
+
+.panel-rango .rf-semana span {
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  color: var(--slate-500);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.panel-rango .rf-dias {
+  row-gap: 4px;
+  margin-top: 12px;
+}
+
+.panel-rango .rf-dia {
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  color: #f1f5fa;
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.panel-rango .rf-dia:hover {
+  background-color: rgba(129, 140, 248, 0.2);
+}
+
+.panel-rango .rf-dia.en-rango {
+  background-color: rgba(129, 140, 248, 0.12);
+}
+
+.panel-rango .rf-dia.hoy {
+  border-color: var(--indigo);
+}
+
+.panel-rango .rf-dia.extremo {
+  border-radius: 20px;
+  background-color: var(--indigo);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.panel-rango .rf-dia.vacio {
+  cursor: default;
+}
+
+.panel-rango .rf-resumen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.panel-rango .rf-caja {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 50px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.panel-rango .rf-caja span {
+  color: var(--slate-400);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.panel-rango .rf-caja strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.panel-rango .rf-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.panel-rango .rf-acciones button {
+  height: 41px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel-rango .rf-cancelar {
+  border: 1px solid var(--indigo);
+  background: none;
+  color: var(--indigo);
+}
+
+.panel-rango .rf-aplicar {
+  border: none;
+  background-color: var(--indigo);
+  color: #ffffff;
+}
+
+.panel-rango .rf-aplicar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.panel-rango .rf-quitar {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--slate-400);
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+body.mod-alertas .alerta-sin-resultados {
+  margin: 24px 40px 0;
+  color: var(--slate-400);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  body.mod-alertas .alerta-fila-titulo {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .panel-rango {
+    right: auto;
+    left: 0;
+    width: min(360px, calc(100vw - 32px));
+  }
+}
+
+/* El panel de rango es más alto que la pantalla: mientras está abierto, el fondo
+   de la página toma el color del contenido para que no se vea una franja oscura
+   al bajar. */
+body:has(.panel-rango) {
+  background-color: var(--bg-card);
+}
+
+/* ===== Detalle de Alerta: textos y recuadros de Figma =====
+   "MOD15 · S3 · Detalle de Alerta (5 datos, textos de alerta)". El chip dice
+   cómo está el valor frente al umbral: verde si la alerta no se dispara, rojo
+   si su condición se cumple y gris si está inactiva. Los recuadros quedan 3
+   arriba (353 px) y 2 anchos abajo (540 px). */
+body.mod-alertas-detalle .chip-estado.seguro {
+  background-color: rgba(52, 211, 153, 0.15);
+  color: var(--green);
+}
+
+body.mod-alertas-detalle .chip-estado.alcanzado {
+  background-color: rgba(248, 113, 113, 0.15);
+  color: var(--red);
+}
+
+body.mod-alertas-detalle .chip-estado.inactiva {
+  background-color: rgba(148, 163, 184, 0.15);
+  color: var(--slate-400);
+}
+
+@media (min-width: 1401px) {
+  body.mod-alertas-detalle .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  body.mod-alertas-detalle .tile {
+    grid-column: span 2;
+  }
+
+  body.mod-alertas-detalle .tile:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}

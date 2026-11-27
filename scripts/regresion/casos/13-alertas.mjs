@@ -105,4 +105,63 @@ ok('chip Inactiva en gris', txt('.info-chip.gris') === 'Inactiva')
 clic('.alerta-input-toggle'); await pausa(50)
 ok('vuelve a ON', !$('.alerta-input-toggle.apagado') && txt('.info-chip.indigo') === 'Activa')`,
   },
+  {
+    // Figma "MOD15 · S4 · Historial de Alertas (Filtro por rango de fechas)". RN15.7.3.
+    nombre: 'Historial: filtro por rango de fechas', ruta: '/alertas/historial', h1: 'Historial de Alertas',
+    js: `const { listarHistorial, delMesActual } = await import('/src/datos/alertas.js')
+const todas = listarHistorial().length, delMes = delMesActual(listarHistorial()).length
+const tarjetas = () => $$('.alerta-tarjeta').length
+ok('sin filtro: "Todas las fechas" y todas las alertas', txt('.boton-rango span') === 'Todas las fechas' && tarjetas() === todas, tarjetas())
+clic('.boton-rango'); await espera(() => $('.panel-rango'))
+const p = $('.panel-rango').getBoundingClientRect(), b = $('.boton-rango').getBoundingClientRect()
+ok('panel de 360 px, 8 px debajo y alineado a la derecha', Math.round(p.width) === 360 && Math.round(p.top - b.bottom) === 8 && Math.round(p.right) === Math.round(b.right))
+ok('7 atajos y dos meses', $$('.rf-atajo').length === 7 && $$('.rf-mes').length === 2)
+clic(boton('Mes', '.rf-atajo')); await pausa(50)
+ok('el atajo Mes marca del 1 a hoy', $('.rf-atajo.elegido').textContent === 'Mes' && txt('.rf-caja strong').startsWith('1 '), txt('.rf-caja strong'))
+clic('.rf-cancelar'); await pausa(50)
+ok('Cancelar no filtra', !$('.panel-rango') && tarjetas() === todas && location.search === '')
+clic('.boton-rango'); await espera(() => $('.panel-rango'))
+clic(boton('Mes', '.rf-atajo')); await pausa(30); clic('.rf-aplicar'); await pausa(80)
+ok('Aplicar Mes: solo las del mes', tarjetas() === delMes && /desde=\\d{4}-\\d{2}-01/.test(location.search), tarjetas() + ' ' + location.search)
+ok('el botón muestra el rango', txt('.boton-rango span') !== 'Todas las fechas' && $('.boton-rango.con-filtro'))
+clic('.boton-rango'); await espera(() => $('.panel-rango'))
+for (let i = 0; i < 24; i++) clic($('.rf-chevron[aria-label="Mes anterior"]'))
+await pausa(30)
+const dias = () => $$('.rf-mes')[0].querySelectorAll('.rf-dia:not(.vacio)')
+clic(dias()[0]); await pausa(30)
+ok('un clic elige el inicio y pasa a Personalizado', $('.rf-atajo.elegido').textContent === 'Personalizado' && $$('.rf-dia.extremo').length === 1)
+clic(dias()[1]); await pausa(30)
+ok('el segundo clic elige el final', $$('.rf-dia.extremo').length === 2)
+clic('.rf-aplicar'); await pausa(80)
+ok('rango sin alertas: mensaje', tarjetas() === 0 && txt('.alerta-sin-resultados') === 'No hay alertas generadas en ese rango de fechas.', tarjetas())
+clic('.boton-rango'); await espera(() => $('.rf-quitar'))
+clic('.rf-quitar'); await pausa(80)
+ok('Ver todas las fechas quita el filtro', tarjetas() === todas && location.search === '' && txt('.boton-rango span') === 'Todas las fechas')
+clic('.boton-rango'); await espera(() => $('.panel-rango'))
+document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await pausa(50)
+ok('Escape cierra', !$('.panel-rango'))`,
+  },
+  {
+    nombre: 'Historial: rango desde la URL', ruta: '/alertas/historial?desde=2020-01-01&hasta=2020-01-31', h1: 'Historial de Alertas',
+    js: `ok('aplica el rango de la URL', $$('.alerta-tarjeta').length === 0 && txt('.boton-rango span') === '1 Ene – 31 Ene 2020', txt('.boton-rango span'))`,
+  },
+  {
+    // Figma "MOD15 · S3 · Detalle de Alerta (5 datos, textos de alerta)".
+    nombre: 'Detalle de alerta: textos de Figma', ruta: '/alertas/1', h1: 'Detalle de Alerta',
+    js: `const y = (s) => Math.round($(s).getBoundingClientRect().top + scrollY)
+ok('subtítulo y etiqueta: Indicador financiero', txt('.encabezado-pagina p, header p') !== null && txt('.badge-tipo') === 'Indicador financiero', txt('.badge-tipo'))
+ok('sin los textos copiados de Metas', !document.body.textContent.includes('Meta Financiera') && !document.body.textContent.includes('En Progreso'))
+ok('chip verde "Bajo el umbral" (6.3% de 35%)', txt('.chip-estado') === 'Bajo el umbral' && $('.chip-estado.seguro') && getComputedStyle($('.chip-estado')).color === 'rgb(52, 211, 153)', txt('.chip-estado'))
+const anchos = $$('.tile').map((t) => Math.round(t.getBoundingClientRect().width))
+ok('3 recuadros de 353 y 2 de 540', anchos.join() === '353,353,353,540,540', anchos.join())
+ok('posiciones de Figma (±1 px): 100, 306, 448, 524, 620, 728', [y('.hero-card'), y('.calc-card'), y('.tile'), y('.tile:nth-child(4)'), y('.aporte-banner'), y('.acciones-alerta')].every((v, i) => Math.abs(v - [100, 306, 448, 524, 620, 728][i]) <= 1), [y('.hero-card'), y('.calc-card'), y('.tile'), y('.tile:nth-child(4)'), y('.aporte-banner'), y('.acciones-alerta')].join())`,
+  },
+  {
+    nombre: 'Detalle de alerta de liquidez', ruta: '/alertas/2', h1: 'Detalle de Alerta',
+    js: `ok('liquidez 1.6x con umbral 1.0x: "Sobre el umbral" en verde', txt('.chip-estado') === 'Sobre el umbral' && $('.chip-estado.seguro'), txt('.chip-estado'))`,
+  },
+  {
+    nombre: 'Detalle de alerta inactiva', ruta: '/alertas/3', h1: 'Detalle de Alerta',
+    js: `ok('chip gris "Inactiva" y etiqueta Control de gastos', txt('.chip-estado') === 'Inactiva' && $('.chip-estado.inactiva') && txt('.badge-tipo') === 'Control de gastos', txt('.chip-estado') + ' / ' + txt('.badge-tipo'))`,
+  },
 ]

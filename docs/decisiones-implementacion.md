@@ -71,6 +71,15 @@ Migración hecha el 2026-11-26. La base de datos de FluneXy quedó en un proyect
 | Flujo de otro mes | RN12.2.1, RN12.3.1, RN12.4.1, RN12.5.1 | Ingresos y gastos: movimientos activos de ese mes más las ejecuciones de plantillas activas de ese mes que todavía no ocurren. Cuotas: las que vencen ese mes. Ahorro de metas: el ahorro mensual que piden hoy las metas en progreso, porque no hay historial de cómo eran en otro mes | Claude, por revisar. Es la misma regla del mes actual (conflicto 25); la BD solo guarda el estado actual de las metas |
 | Montos en cero | — | Un componente en cero se muestra "$0", sin "+" ni "−" | Claude. "−$0" confunde |
 
+## Alertas
+
+| Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
+|---|---|---|---|
+| Filtro por rango de fechas | RN15.7.3 | Botón "Todas las fechas" junto a "Alertas Generadas" que abre el panel de Figma: atajos, dos meses, Desde/Hasta y Cancelar/Aplicar. El primer clic en un día elige el inicio y el segundo el final (si es anterior, se invierten). El rango queda en la URL (`?desde=…&hasta=…`) | Claude, con el diseño de Figma ("MOD15 · S4 · Historial de Alertas (Filtro por rango de fechas)") |
+| Qué abarca cada atajo | RN15.7.3 | Desde el inicio del periodo calendario actual hasta hoy: Hoy, Semana (desde el lunes), Mes (desde el día 1), Trimestre, Semestre y Año (desde el 1 de enero). "Personalizado" se marca solo al elegir días a mano | Claude. Figma muestra los atajos sin decir qué fechas toman |
+| Quitar el filtro | — | Con un rango aplicado, el panel muestra "Ver todas las fechas" debajo de los botones. Los números del resumen (Este mes y Total) no cambian con el filtro | Claude. Figma no dibuja cómo volver a ver todo |
+| Etiqueta y chip del detalle | RN15.8.2 | La etiqueta dice la categoría del tipo: "Indicador financiero" (Endeudamiento y Liquidez) o "Control de gastos" (Gasto mensual). El chip dice cómo está el valor frente al umbral: "Bajo el umbral" o "Sobre el umbral" en verde si la alerta no se dispara, "Umbral superado" o "Bajo el umbral" en rojo si se cumple su condición, y "Inactiva" en gris | Figma solo muestra Endeudamiento ("Indicador financiero", "Bajo el umbral"); los demás textos los escribió Claude con el mismo estilo |
+
 ## Otros módulos
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |

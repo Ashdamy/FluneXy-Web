@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import EncabezadoPagina from '../../componentes/EncabezadoPagina.jsx'
+import SelectorRangoFechas from '../../componentes/SelectorRangoFechas.jsx'
 import { delMesActual, listarHistorial, obtenerAlerta, tipoDe } from '../../datos/alertas.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
@@ -8,8 +9,16 @@ import { formatoFecha, formatoHora } from '../../utilidades/fecha.js'
 export default function HistorialAlertas() {
   useClaseBody('mod-alertas mod-alertas-historial')
   useTituloPagina('Historial de Alertas')
-  // RN15.7.1: de la mas reciente a la mas antigua. RN15.7.3 (filtro por fechas) no tiene diseño.
+  // RN15.7.1: de la mas reciente a la mas antigua.
   const historial = listarHistorial()
+  // RN15.7.3: filtro por rango de fechas (Figma "MOD15 · S4"). El rango va en
+  // la URL (?desde=2026-05-01&hasta=2026-06-15) para conservarlo al recargar.
+  const [parametros, setParametros] = useSearchParams()
+  const esDia = (valor) => /^\d{4}-\d{2}-\d{2}$/.test(valor ?? '')
+  const desde = esDia(parametros.get('desde')) ? parametros.get('desde') : ''
+  const hasta = desde && esDia(parametros.get('hasta')) ? parametros.get('hasta') : desde
+  const visibles = desde ? historial.filter((item) => item.fecha.slice(0, 10) >= desde && item.fecha.slice(0, 10) <= hasta) : historial
+  const cambiarRango = (rango) => setParametros(rango.desde ? rango : {})
 
   return (
     <>
@@ -29,9 +38,10 @@ export default function HistorialAlertas() {
       </section>
       <div className="alerta-fila-titulo">
         <h3>Alertas Generadas</h3>
+        <SelectorRangoFechas desde={desde} hasta={hasta} onCambiar={cambiarRango} />
       </div>
       <section className="alerta-grid row">
-        {historial.map((item) => {
+        {visibles.map((item) => {
           const tipo = tipoDe(obtenerAlerta(item.alertaId))
           return (
             <div key={item.id} className="col-12 col-lg-6">
@@ -57,6 +67,7 @@ export default function HistorialAlertas() {
           )
         })}
       </section>
+      {visibles.length === 0 && <p className="alerta-sin-resultados">No hay alertas generadas en ese rango de fechas.</p>}
       <Link to="/alertas" className="alerta-boton-historial">
         <i className="ph ph-bell"></i> Ver Alertas Activas
       </Link>
