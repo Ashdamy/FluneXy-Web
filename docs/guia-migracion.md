@@ -453,3 +453,10 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 - *SSL.* Cifra los datos entre el computador y Supabase. Django lo pide con `DB_SSLMODE=require`; con la base local (sin SSL) se deja en `prefer`.
 - *RLS (Row Level Security).* Supabase publica una API REST con las tablas. RLS sin políticas cierra esa puerta: nadie entra por ahí. Django no la usa, porque se conecta como dueño de las tablas.
 - *`.env`.* Guarda la contraseña y la `SECRET_KEY`. Está en `.gitignore` y nunca se sube; cada integrante crea el suyo a partir de `backend/.env.example`.
+
+## Ajuste del panel de filtros de Movimientos con Figma
+**Archivos:** `PanelFiltrosMovimientos.jsx` y `ajustes-react.css`.
+
+**Por qué:** el panel se había hecho con la imagen de Figma porque el plugin estaba desconectado. Con el plugin conectado se tomaron las medidas reales del nodo ("MOD05 · S1 · Mis Movimientos (Filtros abiertos)").
+
+**Qué cambia:** buscador de 360 px; pestañas de radio 14; "Filtros" a 12 px de las pestañas; "Nuevo Movimiento" de 230 px; panel de radio 16 con 21 px de relleno; etiquetas a 16 px del grupo anterior; tipo con borde indigo; campos con borde indigo suave que se resalta cuando tienen un valor elegido; botones de 44 px con 8 px entre ellos. Medido en el navegador, todo queda en la misma posición que en Figma (diferencias de 1 a 2 px dentro del panel).

@@ -2350,3 +2350,114 @@ body.mod-meta-crear .meta-panel-previa .meta-previa-contenido > * {
     margin-top: 24px;
   }
 }
+
+/* Medidas exactas de Figma "MOD05 · S1 · Mis Movimientos (Filtros abiertos)"
+   (el panel se hizo primero con la imagen): buscador de 360 px, pestañas de
+   radio 14, panel de radio 16 con 21 px de relleno, bordes indigo y botones
+   de 44 px. Un campo con un valor elegido resalta su borde. */
+@media (min-width: 1401px) {
+  body.mod-lista-movimientos .barra-movimientos .busqueda {
+    flex: 0 0 360px;
+    max-width: 360px;
+  }
+
+  body.mod-lista-movimientos .barra-movimientos .filtros {
+    gap: 12px;
+  }
+
+  body.mod-lista-movimientos .barra-movimientos .filtros .filtro-activo {
+    min-width: 84px;
+  }
+
+  body.mod-lista-movimientos .barra-movimientos .filtros .filtro {
+    min-width: 110px;
+  }
+
+  body.mod-lista-movimientos .barra-movimientos .boton-nuevo-movimiento {
+    width: 230px;
+    margin-right: 0;
+  }
+}
+
+body.mod-lista-movimientos .barra-movimientos .filtros .filtro,
+body.mod-lista-movimientos .barra-movimientos .filtros .filtro-activo {
+  border-radius: 14px;
+}
+
+body.mod-lista-movimientos .barra-movimientos .boton-filtros.abierto {
+  border-color: rgba(129, 140, 248, 0.6);
+  background-color: rgba(129, 140, 248, 0.14);
+}
+
+.panel-filtros-movimientos {
+  padding: 21px;
+  border-radius: 16px;
+}
+
+.panel-filtros-movimientos .pfm-encabezado {
+  margin-bottom: 16px;
+}
+
+.panel-filtros-movimientos .pfm-limpiar {
+  font-size: 13px;
+}
+
+.panel-filtros-movimientos .pfm-etiqueta {
+  margin: 16px 0 8px;
+  line-height: 13px;
+}
+
+.panel-filtros-movimientos .pfm-encabezado + .pfm-etiqueta {
+  margin-top: 0;
+}
+
+.panel-filtros-movimientos .pfm-tipo {
+  height: 34px;
+  border-color: rgba(129, 140, 248, 0.15);
+  border-radius: 10px;
+}
+
+.panel-filtros-movimientos select,
+.panel-filtros-movimientos input[type="date"] {
+  border-color: rgba(129, 140, 248, 0.18);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.panel-filtros-movimientos .pfm-campo.con-valor select,
+.panel-filtros-movimientos .pfm-campo.con-valor input[type="date"] {
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+.panel-filtros-movimientos .pfm-campo:not(.con-valor) select {
+  color: var(--slate-400);
+}
+
+.panel-filtros-movimientos .pfm-acciones {
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.panel-filtros-movimientos .pfm-acciones button {
+  border-radius: 12px;
+}
+
+.panel-filtros-movimientos .pfm-cancelar {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--slate-400);
+}
+
+/* En Figma hay 16 px entre el buscador y las pestañas y 12 px entre las
+   pestañas y "Filtros"; "Nuevo Movimiento" no se encoge. */
+@media (min-width: 1401px) {
+  body.mod-lista-movimientos .barra-movimientos {
+    gap: 12px;
+  }
+
+  body.mod-lista-movimientos .barra-movimientos .busqueda {
+    margin-right: 4px;
+  }
+
+  body.mod-lista-movimientos .barra-movimientos .boton-nuevo-movimiento {
+    flex-shrink: 0;
+  }
+}

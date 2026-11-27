@@ -75,7 +75,7 @@ export default function PanelFiltrosMovimientos({ filtros, onAplicar, onCerrar }
       </div>
 
       <label className="pfm-etiqueta" htmlFor="filtro-fondo">FONDO</label>
-      <div className="pfm-campo">
+      <div className={borrador.fondoId ? 'pfm-campo con-valor' : 'pfm-campo'}>
         <i className="ph ph-wallet"></i>
         <select id="filtro-fondo" value={borrador.fondoId} onChange={(evento) => cambiar('fondoId', evento.target.value)}>
           <option value="">Todos los fondos</option>
@@ -89,7 +89,7 @@ export default function PanelFiltrosMovimientos({ filtros, onAplicar, onCerrar }
       </div>
 
       <label className="pfm-etiqueta" htmlFor="filtro-categoria">CATEGORÍA</label>
-      <div className="pfm-campo">
+      <div className={borrador.categoria ? 'pfm-campo con-valor' : 'pfm-campo'}>
         <i className="ph ph-tag"></i>
         <select
           id="filtro-categoria"
@@ -109,7 +109,7 @@ export default function PanelFiltrosMovimientos({ filtros, onAplicar, onCerrar }
       <p className="pfm-etiqueta">RANGO DE FECHAS</p>
       <div className="pfm-fechas">
         {/* min y max cruzados: "desde" no puede quedar despues de "hasta". */}
-        <div className="pfm-campo">
+        <div className={borrador.desde ? 'pfm-campo con-valor' : 'pfm-campo'}>
           <i className="ph ph-calendar"></i>
           <input
             type="date"
@@ -120,7 +120,7 @@ export default function PanelFiltrosMovimientos({ filtros, onAplicar, onCerrar }
             onClick={(evento) => evento.target.showPicker?.()}
           />
         </div>
-        <div className="pfm-campo">
+        <div className={borrador.hasta ? 'pfm-campo con-valor' : 'pfm-campo'}>
           <i className="ph ph-calendar"></i>
           <input
             type="date"
