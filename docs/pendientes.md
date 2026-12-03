@@ -5,7 +5,7 @@ Todo lo que quedó abierto durante la migración a React, para resolverlo al fin
 - **Tipo:** *error* (dato o lógica incorrectos), *diseño* (falta una pantalla, un estado o un criterio visual), *conflicto* (las fuentes se contradicen; el detalle está en [conflictos/](conflictos/README.md)), *backend* (necesita el servidor) o *documentación* (corrección que el equipo hace en los documentos originales).
 - **Bloquea:** *sí* si impide construir o usar una pantalla; *no* si la aplicación funciona con el comportamiento por defecto.
 
-Total: 51 pendientes (20 conflictos, 1 error, 26 de diseño, 3 de backend, 1 de documentación). Bloquean: 0.
+Total: 50 pendientes (20 conflictos, 1 error, 24 de diseño, 4 de backend, 1 de documentación). Bloquean: 0.
 
 | Módulo | Qué pasó | Tipo | Bloquea |
 |---|---|---|---|
@@ -45,9 +45,8 @@ Total: 51 pendientes (20 conflictos, 1 error, 26 de diseño, 3 de backend, 1 de 
 | Alertas | Los chips "Riesgo alto" y "Tiempo real" del formulario son fijos. (El menú de "Tipo de alerta" y el estado OFF ya tienen el diseño de Figma, aplicado el 2026-11-22. El desplegable y las tarjetas siguen eligiendo lo mismo, como en Figma.) | diseño | no |
 | Alertas | Historial: una alerta sin notificar (`notificado = false`) dice "Sin notificar"; el prototipo solo tiene "Notificado". "Últimos 30 días" es fijo, mientras el número cuenta el mes calendario | diseño | no |
 | Reportes | La exportación real a PDF y Excel (RN16.4, RN16.5) no se hace: los botones "Exportar Excel" y "Descargar PDF" de la vista previa son decorativos, como en el prototipo. Generar los archivos necesita una librería (no permitida) o el backend | diseño | no |
-| Reportes | El periodo del reporte es decorativo, como en el prototipo: siempre el mes actual (RN16.3.1). Los valores son los de hoy aunque el periodo sea otro (ver conflictos 22 y 25) | diseño | no |
-| Reportes | Solo la vista previa del Balance está diseñada; la de Flujo de Caja e Indicadores usa las mismas piezas (resumen y filas) | diseño | no |
-| Reportes | El selector "Tipo de Reporte" no despliega nada; se elige con "Otros Tipos Disponibles". El estilo de formato elegido se llama `rep-chip-pdf` y se usa también para Excel. El historial no tiene estado vacío diseñado | diseño | no |
+| Reportes | El periodo ya se elige (RN16.3.1). El reporte de Flujo de Caja usa el mes elegido, pero el Balance y los Indicadores muestran los valores de hoy: la BD no guarda cómo estaban en meses pasados (ver conflictos 22 y 25) | backend | no |
+| Reportes | El estilo de formato elegido se llama `rep-chip-pdf` y se usa también para Excel | diseño | no |
 | Asistente | [28](conflictos/28-asistente-ia-o-preguntas.md): el IEEE pide IA y las reglas piden responder solo con lo registrado; hoy responde con las preguntas frecuentes de la BD | conflicto | no |
 | Asistente | La conversación empieza solo con el saludo; el ejemplo de pregunta y respuesta del prototipo no se muestra. El texto de "no tengo respuesta" (RN17.2.2) no tiene diseño. Las consultas no se guardan (RN17.1.4 dice "podrá"; la BD no tiene tabla para ellas) | diseño | no |
 | Inicio | Fijos del prototipo porque la BD no guarda historial: "▲ +2.4% hoy", el gráfico de barras, las variaciones (+12 %, +5 %, +8 %) y el largo de las barras del resumen. "Deuda activa" muestra el endeudamiento como porcentaje | diseño | no |
@@ -85,7 +84,7 @@ Para que el equipo sepa qué cifras no salen de los datos. **Fijo:** el valor es
 | Inicio | Variaciones "+12 %", "+5 %" y "+8 %" del resumen | No hay mes anterior con qué comparar |
 | Inicio | Largo de las barras del resumen | Copiado del prototipo |
 | Reportes | En la vista previa de Indicadores: liquidez, ahorro mensual, cobertura e índice de salud | Mismos valores fijos de Indicadores |
-| Reportes | Periodo del reporte (siempre el mes actual) | El selector es decorativo |
+| Reportes | Balance e Indicadores de un periodo pasado | Muestran los valores de hoy; la BD no guarda su historial |
 | Plantillas | Motivo de "última falla" | Lo registrará el backend al ejecutar |
 | Autenticación | Contador de reenvío del código de verificación | Hasta que exista la API |
 | Landing | Cifras de la maqueta ("$ 2,540,000", "+12.4 %", tabla de movimientos) | Ilustración del prototipo |

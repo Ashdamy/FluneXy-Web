@@ -2990,3 +2990,197 @@ body.mod-alertas-detalle .chip-estado.inactiva {
     grid-column: span 3;
   }
 }
+
+/* ===== Reportes: selectores, vistas previas y historial vacío =====
+   Figma "MOD16 · S1 · Generar Reporte" (selector de tipo y de periodo
+   abiertos), "S2b"/"S2c" (vista previa de Flujo de Caja e Indicadores) y
+   "S0c" (historial vacío). */
+.contenedor-tipo-reporte {
+  position: relative;
+}
+
+.rep-selector.abierto,
+.contenedor-periodo > .rep-periodo.abierto,
+.contenedor-periodo > .rep-periodo:hover {
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+.rep-selector .rep-selector-flecha i {
+  transition: transform 0.2s;
+}
+
+.rep-selector.abierto .rep-selector-flecha i {
+  transform: rotate(180deg);
+}
+
+/* Menú del tipo: 660 px, 8 px debajo del campo. */
+.menu-tipo-reporte {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 9px;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background-color: #12162e;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.menu-tipo-reporte .mtr-opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--slate-300);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-tipo-reporte .mtr-opcion i {
+  font-size: 18px;
+}
+
+.menu-tipo-reporte .mtr-opcion:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menu-tipo-reporte .mtr-opcion.elegido {
+  background-color: rgba(129, 140, 248, 0.14);
+  color: var(--slate-50);
+}
+
+.menu-tipo-reporte .mtr-check {
+  margin-left: auto;
+  color: var(--indigo);
+}
+
+/* Periodo: el panel de Flujo de Caja alineado a la izquierda del campo. */
+.panel-periodo.panel-izquierda {
+  right: auto;
+  left: 0;
+}
+
+.contenedor-periodo > .rep-periodo {
+  font-family: var(--font-body);
+}
+
+/* Vista previa: chip del saldo y colores de las líneas. */
+.vp-doc-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vp-doc-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vp-doc-chip.verde {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.vp-doc-chip.rojo {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.vp-doc-linea strong.ambar { color: var(--amber); }
+.vp-doc-linea strong.gris { color: var(--slate-500); }
+
+/* Historial vacío. */
+.hist-lista:empty {
+  display: none;
+}
+
+.hist-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 330px;
+  margin-top: 20px;
+  box-sizing: border-box;
+  border: 1px dashed rgba(129, 140, 248, 0.25);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.04);
+  text-align: center;
+}
+
+.hist-vacio-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background-color: rgba(129, 140, 248, 0.14);
+  color: var(--indigo);
+  font-size: 30px;
+}
+
+.hist-vacio h2 {
+  margin: 20px 0 0;
+  color: var(--slate-50);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hist-vacio p {
+  width: 420px;
+  max-width: 100%;
+  margin: 8px 0 0;
+  color: var(--slate-400);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hist-vacio-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 240px;
+  height: 44px;
+  margin-top: 24px;
+  border-radius: 12px;
+  background-color: var(--indigo);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hist-vacio-boton:hover {
+  background-color: rgba(129, 140, 248, 0.85);
+}
+
+/* Sin reportes, la nota queda a la altura de la tarjeta vacía (en escritorio;
+   en pantallas más chicas las columnas se apilan). */
+@media (min-width: 1401px) {
+  .rep-columna-form:has(.hist-vacio) + .rep-columna-vista .hist-nota {
+    margin-top: 68px;
+  }
+}

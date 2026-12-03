@@ -492,3 +492,18 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 - Los recuadros de la segunda fila (Origen y Estado) quedan anchos, como en Metas. Posiciones a 1 px de Figma.
 
 **Concepto de React:** *un componente que no sabe de dónde vienen los datos.* `SelectorRangoFechas` recibe `desde`, `hasta` y `onCambiar`; no sabe que filtra alertas. La página decide qué hacer con el rango (filtrar el historial y guardarlo en la URL). Por eso el mismo componente se podría usar en Movimientos o Reportes.
+
+## Reportes: selectores de tipo y periodo, vistas previas e historial vacío de Figma
+**Archivos nuevos:** `hooks/useCerrarFuera.js`. **Movido:** `SelectorPeriodo.jsx` pasó de `paginas/flujoCaja/` a `componentes/` porque ahora lo usan dos pantallas. **Cambiados:** `GenerarReporte.jsx`, `VistaPreviaReporte.jsx`, `HistorialReportes.jsx`, `DetalleReporte.jsx`, `datos/reportes.js`, `SelectorRangoFechas.jsx`, `ajustes-react.css` y el caso `14-reportes.mjs`.
+
+**Por qué:** en el prototipo el tipo y el periodo eran decorativos, solo la vista previa del Balance tenía diseño y el historial no tenía estado vacío. Figma ya tiene las cinco pantallas.
+
+**Generar Reporte:**
+- Menú del tipo de 660 px, 8 px debajo del campo, con opciones de 44 px y un check en la elegida.
+- Periodo con el panel de mes y año de Flujo de Caja (300 px), alineado a la izquierda. El reporte se guarda con ese mes.
+
+**Vista previa:** Flujo de Caja (saldo con chip, ingresos, egresos y compromisos del mes del reporte) e Indicadores (índice, liquidez, endeudamiento calculado, ahorro y cobertura), con los textos de Figma.
+
+**Historial vacío:** tarjeta de 660 x 330 con borde punteado, icono, título, texto y botón "Generar mi primer reporte".
+
+**Concepto de React:** *un hook propio.* Los tres paneles (periodo, rango de fechas y tipo de reporte) tenían el mismo `useEffect` para cerrarse con un clic afuera o con Escape. Ahora está una sola vez en `useCerrarFuera(abierto, contenedor, cerrar)`. Un hook es una función que empieza con `use` y puede usar otros hooks; así se comparte comportamiento entre componentes sin copiar código. Además, `SelectorPeriodo` acepta `children`: lo que se escribe entre `<SelectorPeriodo>` y `</SelectorPeriodo>` se vuelve el contenido del botón, y así cada pantalla le pone su propio diseño.

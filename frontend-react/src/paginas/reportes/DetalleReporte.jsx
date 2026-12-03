@@ -44,7 +44,7 @@ export default function DetalleReporte() {
         <p className="det-aviso">FluneXy no almacena el archivo de los reportes generados anteriormente, solo su tipo, periodo y fecha de generación.</p>
         <div className="det-acciones">
           <Link to="/reportes" className="det-boton-volver"><i className="ph ph-caret-left"></i> Volver al Historial</Link>
-          <Link to={`/reportes/generar?tipo=${reporte.tipo}&formato=${reporte.formato}`} className="det-boton-generar">
+          <Link to={`/reportes/generar?tipo=${reporte.tipo}&formato=${reporte.formato}&periodo=${reporte.periodo}`} className="det-boton-generar">
             <i className="ph ph-arrows-clockwise"></i> Generar este reporte de nuevo
           </Link>
         </div>

@@ -20,26 +20,36 @@ function Fila({ titulo, lineas }) {
   )
 }
 
-// Contenido de cada tipo. Solo el Balance esta diseñado en el prototipo; Flujo
-// e Indicadores usan las mismas piezas (pendiente de diseño). Los valores salen
-// de los mismos calculos de sus pantallas (RN16.7.1 y RN16.7.4).
-function contenido(tipo) {
-  const endeudamiento = `${indiceEndeudamiento().porcentaje.toFixed(1)}%`
-  if (tipo === 'FLUJOCAJA') {
-    const f = flujoDelMes()
+const NIVELES = { bajo: ['Bajo', 'verde'], moderado: ['Moderado', 'ambar'], alto: ['Alto', 'rojo'] }
+const conSigno = (signo, monto) => (monto > 0 ? signo : '') + formatoPesos(monto)
+
+// Contenido de cada tipo. Balance del prototipo; Flujo de Caja e Indicadores de
+// Figma "MOD16 · S2b" y "S2c". Los valores salen de los mismos calculos de sus
+// pantallas (RN16.7.1 y RN16.7.4) y del periodo del reporte.
+function contenido(reporte) {
+  const endeudamiento = indiceEndeudamiento()
+  const porcentaje = `${endeudamiento.porcentaje.toFixed(1)}%`
+  if (reporte.tipo === 'FLUJOCAJA') {
+    const f = flujoDelMes(reporte.periodo)
     return {
-      resumen: ['Saldo Proyectado', formatoPesos(f.saldo)],
+      resumen: ['Saldo proyectado al cierre', formatoPesos(f.saldo), f.saldo >= 0 ? 'Positivo' : 'Negativo'],
       filas: [
-        ['INGRESOS', [['Ingresos Estimados', formatoPesos(f.ingresos), 'verde']]],
-        ['EGRESOS', [['Gastos Estimados', formatoPesos(f.gastos), 'rojo'], ['Cuotas de Deuda', formatoPesos(f.cuotasDeuda), 'rojo'], ['Ahorro de Metas', formatoPesos(f.ahorroMetas), 'rojo']]],
+        ['INGRESOS', [['Ingresos estimados', conSigno('+', f.ingresos), 'verde']]],
+        ['EGRESOS', [['Gastos estimados', conSigno('-', f.gastos), 'rojo']]],
+        ['COMPROMISOS', [['Cuotas de deuda', conSigno('-', f.cuotasDeuda)], ['Aportes a metas', conSigno('-', f.ahorroMetas)]]],
       ],
     }
   }
-  if (tipo === 'INDICADORES') {
+  if (reporte.tipo === 'INDICADORES') {
     // ponytail: valores fijos del prototipo salvo el endeudamiento (conflictos 21 y 24)
+    const [nivel, color] = NIVELES[endeudamiento.nivel]
     return {
-      resumen: ['Índice de Salud Financiera', '82 / 100'],
-      filas: [['INDICADORES', [['Liquidez', '1.6x'], ['Endeudamiento', endeudamiento], ['Ahorro Mensual', '33%'], ['Cobertura de Deuda', 'N/A']]]],
+      resumen: ['Índice de salud financiera', '82 / 100'],
+      filas: [
+        ['LIQUIDEZ', [['Capacidad de pago inmediato', '1.6x · Saludable', 'verde']]],
+        ['ENDEUDAMIENTO', [['Riesgo financiero', `${porcentaje} · ${nivel}`, color]]],
+        ['AHORRO Y COBERTURA', [['Ahorro mensual', '33%'], ['Cobertura de deuda', 'N/A · Sin datos', 'gris']]],
+      ],
     }
   }
   const activos = valorTotalActivos()
@@ -49,7 +59,7 @@ function contenido(tipo) {
     filas: [
       ['ACTIVOS', [['Total Activos', formatoPesos(activos), 'verde']]],
       ['PASIVOS', [['Total Pasivos', formatoPesos(pasivos), 'rojo']]],
-      ['INDICADORES', [['Liquidez', '1.6x'], ['Endeudamiento', endeudamiento]]],
+      ['INDICADORES', [['Liquidez', '1.6x'], ['Endeudamiento', porcentaje]]],
     ],
   }
 }
@@ -63,7 +73,7 @@ export default function VistaPreviaReporte() {
 
   const tipo = TIPOS_REPORTE[reporte.tipo]
   const periodo = textoPeriodo(reporte.periodo)
-  const { resumen, filas } = contenido(reporte.tipo)
+  const { resumen, filas } = contenido(reporte)
   return (
     <>
       {/* Esta pagina no usa EncabezadoPagina: en el prototipo su encabezado
@@ -94,7 +104,11 @@ export default function VistaPreviaReporte() {
           <section className="vp-doc-seccion">
             <span className="vp-doc-label">RESUMEN</span>
             <p className="vp-doc-sublabel">{resumen[0]}</p>
-            <strong className="vp-doc-valor-grande">{resumen[1]}</strong>
+            <div className="vp-doc-resumen">
+              <strong className="vp-doc-valor-grande">{resumen[1]}</strong>
+              {/* Figma S2b: chip del saldo, como en Flujo de Caja. */}
+              {resumen[2] && <span className={`vp-doc-chip ${resumen[2] === 'Positivo' ? 'verde' : 'rojo'}`}>{resumen[2]}</span>}
+            </div>
           </section>
           {filas.map(([titulo, lineas]) => <Fila key={titulo} titulo={titulo} lineas={lineas} />)}
           <footer className="vp-doc-footer">

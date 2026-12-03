@@ -80,6 +80,16 @@ Migración hecha el 2026-11-26. La base de datos de FluneXy quedó en un proyect
 | Quitar el filtro | — | Con un rango aplicado, el panel muestra "Ver todas las fechas" debajo de los botones. Los números del resumen (Este mes y Total) no cambian con el filtro | Claude. Figma no dibuja cómo volver a ver todo |
 | Etiqueta y chip del detalle | RN15.8.2 | La etiqueta dice la categoría del tipo: "Indicador financiero" (Endeudamiento y Liquidez) o "Control de gastos" (Gasto mensual). El chip dice cómo está el valor frente al umbral: "Bajo el umbral" o "Sobre el umbral" en verde si la alerta no se dispara, "Umbral superado" o "Bajo el umbral" en rojo si se cumple su condición, y "Inactiva" en gris | Figma solo muestra Endeudamiento ("Indicador financiero", "Bajo el umbral"); los demás textos los escribió Claude con el mismo estilo |
 
+## Reportes
+
+| Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
+|---|---|---|---|
+| Menú del tipo de reporte | RN16.2 | El campo "Tipo de Reporte" abre un menú con los tres tipos y un check en el elegido. Elegir uno lo aplica y cierra el menú; Escape o un clic afuera lo cierran sin cambiar. "Otros Tipos Disponibles" sigue funcionando igual | Figma "MOD16 · S1 · Generar Reporte (Selector de tipo abierto)" |
+| Periodo del reporte | RN16.3.1, RN16.3.3 | El campo "Periodo del Reporte" abre el mismo panel de mes y año de Flujo de Caja, alineado a la izquierda. El reporte se guarda con ese mes. "Generar este reporte de nuevo" también trae el periodo | Figma "MOD16 · S1 · Generar Reporte (Selector de periodo abierto)". Que traiga el periodo lo decidió Claude: la nota del historial dice que se genera "con el mismo tipo y periodo" |
+| Vista previa de Flujo de Caja | RN16.7.4 | Resumen "Saldo proyectado al cierre" con chip Positivo o Negativo; Ingresos, Egresos y Compromisos (cuotas de deuda y aportes a metas). Los valores son los de Flujo de Caja para el mes del reporte | Figma "MOD16 · S2b". El color del chip es el de Flujo de Caja |
+| Vista previa de Indicadores | RN16.7.1 | Resumen "Índice de salud financiera"; Liquidez, Endeudamiento (calculado, con su nivel y color) y Ahorro y cobertura | Figma "MOD16 · S2c". El color del endeudamiento cuando es Moderado (ámbar) o Alto (rojo) lo eligió Claude; Figma solo muestra "Bajo" en verde |
+| Historial vacío | RN16.6 | Sin reportes, la lista se cambia por una tarjeta con "Aún no has generado reportes" y el botón "Generar mi primer reporte". No sale "Reporte más reciente"; la nota "Sobre el historial" se queda | Figma "MOD16 · S0c". Ninguna pantalla borra reportes; las pruebas vacían el historial con `reiniciarHistorial()` de `datos/reportes.js`, como lo tendría un usuario nuevo |
+
 ## Otros módulos
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |

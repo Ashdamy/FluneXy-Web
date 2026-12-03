@@ -14,7 +14,7 @@
 - **Ingresos y gastos:** movimientos activos del mes más las ejecuciones de plantillas activas que aún no llegan, dentro del mes.
 - **Ahorro de metas:** la suma del ahorro mensual requerido de las metas activas sin cumplir.
 - **Cuotas:** las que vencen en el mes, de pasivos activos.
-- **Periodo:** solo el mes actual; el selector es decorativo, como en el prototipo.
+- **Periodo:** el mes que se elige en el selector (Figma "MOD12 · S1"); el reporte de Flujo de Caja usa el mes del reporte.
 
 ## Opciones
 1. **Dejarlo así:** lo real del mes más lo que falta por ejecutarse, y las metas con su ahorro mensual.

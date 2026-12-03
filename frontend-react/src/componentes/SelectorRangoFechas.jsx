@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+import useCerrarFuera from '../hooks/useCerrarFuera.js'
 import { diaISO, formatoFecha, textoRango } from '../utilidades/fecha.js'
 
 // Selector de rango de fechas. Figma "MOD15 · S4 · Historial de Alertas
@@ -91,17 +92,8 @@ export default function SelectorRangoFechas({ desde, hasta, onCambiar }) {
     setAbierto(true)
   }
 
-  useEffect(() => {
-    if (!abierto) return
-    const alPresionar = (evento) => !contenedor.current.contains(evento.target) && setAbierto(false)
-    const alTeclear = (evento) => evento.key === 'Escape' && setAbierto(false)
-    document.addEventListener('mousedown', alPresionar)
-    document.addEventListener('keydown', alTeclear)
-    return () => {
-      document.removeEventListener('mousedown', alPresionar)
-      document.removeEventListener('keydown', alTeclear)
-    }
-  }, [abierto])
+  const cerrar = useCallback(() => setAbierto(false), [])
+  useCerrarFuera(abierto, contenedor, cerrar)
 
   // Primer clic: "desde". Segundo clic: "hasta" (si es anterior, se invierten).
   function elegirDia(dia) {

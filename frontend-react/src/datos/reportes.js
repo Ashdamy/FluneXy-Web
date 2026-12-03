@@ -37,6 +37,13 @@ let reportes = [
   { id: 4, tipo: 'BALANCE', periodo: mesAtras(1), formato: 'PDF', fechaGeneracion: haceDias(10, '14:00') },
 ]
 
+// Deja el historial con la lista dada (vacio por defecto). Ninguna pantalla
+// borra reportes (RN16.6); lo usan las pruebas de regresion para ver el
+// historial vacio, como lo tendria un usuario nuevo.
+export function reiniciarHistorial(lista = []) {
+  reportes = lista
+}
+
 // Del mas reciente al mas antiguo.
 export function listarReportes() {
   return [...reportes].sort((a, b) => b.fechaGeneracion.localeCompare(a.fechaGeneracion))

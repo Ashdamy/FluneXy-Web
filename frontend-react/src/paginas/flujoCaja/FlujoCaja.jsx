@@ -4,7 +4,7 @@ import { flujoDelMes, mesActual, nombreMes } from '../../datos/flujoCaja.js'
 import useClaseBody from '../../hooks/useClaseBody.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
 import { formatoPesos } from '../../utilidades/moneda.js'
-import SelectorPeriodo from './SelectorPeriodo.jsx'
+import SelectorPeriodo from '../../componentes/SelectorPeriodo.jsx'
 
 // '+$4.500.000' o '-$478.200'; en cero, solo '$0' (sin signo).
 const conSigno = (signo, monto) => (monto > 0 ? signo : '') + formatoPesos(monto)

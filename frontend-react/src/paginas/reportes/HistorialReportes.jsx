@@ -20,6 +20,15 @@ export default function HistorialReportes() {
             <p className="hist-etiqueta">REPORTES GENERADOS</p>
             <Link to="/reportes/generar" className="hist-boton-nuevo"><i className="ph ph-plus"></i> Generar nuevo reporte</Link>
           </div>
+          {reportes.length === 0 && (
+            // Figma "MOD16 · S0c · Historial de Reportes (vacío)".
+            <section className="hist-vacio">
+              <span className="hist-vacio-icono"><i className="ph ph-clipboard-text"></i></span>
+              <h2>Aún no has generado reportes</h2>
+              <p>Cuando generes un reporte aparecerá aquí con su tipo, periodo y fecha de generación.</p>
+              <Link to="/reportes/generar" className="hist-vacio-boton"><i className="ph ph-plus"></i> Generar mi primer reporte</Link>
+            </section>
+          )}
           <ul className="hist-lista">
             {reportes.map((reporte) => {
               const tipo = TIPOS_REPORTE[reporte.tipo]
@@ -38,7 +47,7 @@ export default function HistorialReportes() {
           </ul>
         </div>
         <div className="rep-columna-vista">
-          <p className="hist-etiqueta">REPORTE MÁS RECIENTE</p>
+          {reciente && <p className="hist-etiqueta">REPORTE MÁS RECIENTE</p>}
           {reciente && (
             <article className="hist-destacado">
               <span className="hist-destacado-icono"><i className={`ph ${TIPOS_REPORTE[reciente.tipo].icono}`}></i></span>
