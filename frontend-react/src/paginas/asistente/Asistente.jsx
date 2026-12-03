@@ -5,8 +5,9 @@ import useClaseBody from '../../hooks/useClaseBody.js'
 import useTituloPagina from '../../hooks/useTituloPagina.js'
 
 const SALUDO = '¡Hola! Soy tu asistente financiero. Puedo ayudarte a resolver dudas sobre cómo usar FluneXy. ¿En qué te puedo ayudar hoy?'
-// RN17.2.2: si no hay respuesta se dice, sin inventar informacion.
-const SIN_RESPUESTA = 'No tengo una respuesta para esa pregunta. Prueba con una de las sugerencias o escribe tu duda con otras palabras.'
+// RN17.2.2: si no hay respuesta se dice, sin inventar informacion. Texto de
+// Figma "MOD17 · S1b · Asistente Inteligente (Sin respuesta)".
+const SIN_RESPUESTA = 'No tengo una respuesta para eso. Por ahora solo puedo ayudarte con dudas sobre cómo usar FluneXy: movimientos, fondos, metas, reportes y más. Prueba con otra pregunta o elige una de las sugeridas arriba.'
 
 export default function Asistente() {
   useClaseBody('mod-asistente')

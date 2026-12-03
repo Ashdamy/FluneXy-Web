@@ -3184,3 +3184,64 @@ body.mod-alertas-detalle .chip-estado.inactiva {
     margin-top: 68px;
   }
 }
+
+/* ===== Asistente: medidas de Figma =====
+   Figma "MOD17 · S1b · Asistente Inteligente (Sin respuesta)": columna de
+   760 px centrada, tres sugerencias del mismo ancho, burbujas más compactas
+   y la del usuario de 380 px. Solo en escritorio; en pantallas más chicas
+   sigue el diseño del prototipo. */
+@media (min-width: 1401px) {
+  body.mod-asistente .chat-contenedor,
+  body.mod-asistente .entrada-chat {
+    width: 760px;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.mod-asistente .chat-contenedor {
+    margin-top: 24px;
+    gap: 28px;
+  }
+
+  body.mod-asistente .chips-sugerencia {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  body.mod-asistente .chips-sugerencia .chip {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 16px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  body.mod-asistente .burbuja-mensaje {
+    line-height: 1.21;
+  }
+
+  body.mod-asistente .mensaje-usuario .burbuja-mensaje {
+    width: 380px;
+    max-width: none;
+  }
+
+  body.mod-asistente .entrada-chat {
+    gap: 16px;
+  }
+
+  /* El campo queda a 24 px del borde de abajo, como en Figma. */
+  body.mod-asistente .contenido-principal {
+    padding-bottom: 24px;
+  }
+
+  body.mod-asistente .entrada-chat input {
+    padding: 0 24px;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  body.mod-asistente .entrada-chat input::placeholder {
+    color: var(--slate-400);
+  }
+}

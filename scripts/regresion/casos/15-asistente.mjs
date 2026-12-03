@@ -15,4 +15,15 @@ ok('sin respuesta lo dice (RN17.2.2)', /^No tengo una respuesta/.test(burbujas()
 escribir('.entrada-chat input', '   '); clic('.boton-enviar'); await pausa(50)
 ok('consulta vacía no se envía (RN17.1.1)', burbujas().length === 7)`,
   },
+  {
+    // Figma "MOD17 · S1b · Asistente Inteligente (Sin respuesta)".
+    nombre: 'Asistente: sin respuesta con las medidas de Figma', ruta: '/asistente', h1: 'Asistente Inteligente',
+    js: `const caja = (s, i = 0) => { const b = $$(s)[i].getBoundingClientRect(); return [Math.round(b.left - 260), Math.round(b.top + scrollY), Math.round(b.width), Math.round(b.height)] }
+escribir('.entrada-chat input', '¿A cuánto está el dólar hoy?'); $('.entrada-chat').requestSubmit(); await pausa(50)
+ok('texto de Figma', txt('.mensaje-asistente:last-child .burbuja-mensaje p') === 'No tengo una respuesta para eso. Por ahora solo puedo ayudarte con dudas sobre cómo usar FluneXy: movimientos, fondos, metas, reportes y más. Prueba con otra pregunta o elige una de las sugeridas arriba.')
+ok('tres sugerencias de 243 px desde x 210, y 108', $$('.chip').every((c, i) => { const [x, y, w, h] = caja('.chip', i); return Math.abs(x - (210 + i * 259)) <= 1 && y === 108 && Math.abs(w - 243) <= 1 && h === 44 }), $$('.chip').map((c, i) => caja('.chip', i).join(' ')).join(' | '))
+ok('saludo de 480 px en 210, 180', caja('.mensaje-asistente .burbuja-mensaje').slice(0, 3).join() === '210,180,480', caja('.mensaje-asistente .burbuja-mensaje').join())
+ok('pregunta del usuario de 380 px alineada a la derecha (x 590)', caja('.mensaje-usuario .burbuja-mensaje').join() === '590,265,380,48', caja('.mensaje-usuario .burbuja-mensaje').join())
+ok('campo de 688 px y botón de 56 en y 820', caja('.entrada-chat input').join() === '210,820,688,56' && caja('.boton-enviar').join() === '914,820,56,56', caja('.entrada-chat input').join() + ' / ' + caja('.boton-enviar').join())`,
+  },
 ]

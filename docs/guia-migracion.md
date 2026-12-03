@@ -507,3 +507,15 @@ El orden de los estados es: inactiva → completada → **vencida** → requiere
 **Historial vacío:** tarjeta de 660 x 330 con borde punteado, icono, título, texto y botón "Generar mi primer reporte".
 
 **Concepto de React:** *un hook propio.* Los tres paneles (periodo, rango de fechas y tipo de reporte) tenían el mismo `useEffect` para cerrarse con un clic afuera o con Escape. Ahora está una sola vez en `useCerrarFuera(abierto, contenedor, cerrar)`. Un hook es una función que empieza con `use` y puede usar otros hooks; así se comparte comportamiento entre componentes sin copiar código. Además, `SelectorPeriodo` acepta `children`: lo que se escribe entre `<SelectorPeriodo>` y `</SelectorPeriodo>` se vuelve el contenido del botón, y así cada pantalla le pone su propio diseño.
+
+## Asistente: respuesta "sin respuesta" y medidas de Figma
+**Archivos cambiados:** `Asistente.jsx` (texto `SIN_RESPUESTA`), `ajustes-react.css` y el caso `15-asistente.mjs`.
+
+**Por qué:** RN17.2.2 pide decir que no hay respuesta, sin inventar. El prototipo no tenía diseño para eso; Figma ("MOD17 · S1b") trae el texto y las medidas de toda la conversación.
+
+**Qué cambió:**
+- El texto cuando no hay pregunta frecuente parecida es el de Figma.
+- En escritorio la conversación mide 760 px y queda centrada (antes 900 px pegada a la izquierda). Las tres sugerencias tienen el mismo ancho, las burbujas son más compactas y la del usuario mide 380 px. Medido en el navegador, todo queda a 1 px de Figma.
+- Las sugerencias siguen saliendo de las preguntas frecuentes de la BD (RN17.4.1), no de los ejemplos de Figma.
+
+**Concepto de React:** *una constante fuera del componente.* `SIN_RESPUESTA` está arriba del archivo, fuera de `Asistente()`. Como el texto nunca cambia, no hace falta crearlo de nuevo cada vez que el componente se dibuja, y queda fácil de encontrar para cambiarlo.

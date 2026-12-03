@@ -90,6 +90,13 @@ Migración hecha el 2026-11-26. La base de datos de FluneXy quedó en un proyect
 | Vista previa de Indicadores | RN16.7.1 | Resumen "Índice de salud financiera"; Liquidez, Endeudamiento (calculado, con su nivel y color) y Ahorro y cobertura | Figma "MOD16 · S2c". El color del endeudamiento cuando es Moderado (ámbar) o Alto (rojo) lo eligió Claude; Figma solo muestra "Bajo" en verde |
 | Historial vacío | RN16.6 | Sin reportes, la lista se cambia por una tarjeta con "Aún no has generado reportes" y el botón "Generar mi primer reporte". No sale "Reporte más reciente"; la nota "Sobre el historial" se queda | Figma "MOD16 · S0c". Ninguna pantalla borra reportes; las pruebas vacían el historial con `reiniciarHistorial()` de `datos/reportes.js`, como lo tendría un usuario nuevo |
 
+## Asistente
+
+| Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
+|---|---|---|---|
+| Respuesta cuando no hay pregunta frecuente parecida | RN17.2.2 | "No tengo una respuesta para eso. Por ahora solo puedo ayudarte con dudas sobre cómo usar FluneXy: movimientos, fondos, metas, reportes y más. Prueba con otra pregunta o elige una de las sugeridas arriba." | Figma "MOD17 · S1b · Asistente Inteligente (Sin respuesta)" |
+| Medidas de la conversación | — | En escritorio, columna de 760 px centrada: tres sugerencias del mismo ancho, burbujas del asistente de 480 px, las del usuario de 380 px y el campo a 24 px del borde de abajo. En pantallas más chicas sigue el diseño del prototipo | Figma "MOD17 · S1b". Las sugerencias de la BD son más largas que los ejemplos de Figma ("¿Cómo registro un nuevo movimiento?"), así que algunas ocupan dos líneas dentro del mismo alto de 44 px |
+
 ## Otros módulos
 
 | Decisión | Regla relacionada | Qué hace la aplicación | Por qué |
